@@ -79,7 +79,7 @@ class OrderFulfilmentService
             }
 
             $currentStatus = $lockedOrder->status;
-	    $hasOutstandingRefund = Refund::query()
+            $hasOutstandingRefund = Refund::query()
     ->where('order_id', $lockedOrder->id)
     ->whereIn('status', [
         'requested',
@@ -191,19 +191,19 @@ if ($hasOutstandingRefund) {
             'processing' => [
                 'type' => 'order_processing',
                 'subject' =>
-                    "Your Order Is Being Prepared {$order->number} | Made Exclusif",
+                    "Your Order Is Being Prepared {$order->number} | IVISION",
             ],
 
             'shipped' => [
                 'type' => 'order_dispatched',
                 'subject' =>
-                    "Your Order Has Been Dispatched {$order->number} | Made Exclusif",
+                    "Your Order Has Been Dispatched {$order->number} | IVISION",
             ],
 
             'delivered' => [
                 'type' => 'order_delivered',
                 'subject' =>
-                    "Your Order Has Been Delivered {$order->number} | Made Exclusif",
+                    "Your Order Has Been Delivered {$order->number} | IVISION",
             ],
 
             default => null,

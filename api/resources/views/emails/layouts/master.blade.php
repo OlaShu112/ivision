@@ -1,7 +1,7 @@
 @php
     $emailBusinessName =
         $businessName
-        ?? ($store?->name ?? 'Made Exclusif');
+        ?? ($store?->name ?? 'IVISION');
 
     $emailBusinessLogo =
         $store?->logo_url ?? null;
@@ -16,7 +16,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>@yield('title', 'Made Exclusif')</title>
+    <title>@yield('title', 'IVISION')</title>
 
     <style>
         body {

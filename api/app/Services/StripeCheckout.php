@@ -178,7 +178,7 @@ class StripeCheckout
                     ],
                     [
                         'idempotency_key' =>
-                            'made-exclusif-coupon-'
+                            'ivision-coupon-'
                             . $order->number,
                     ]
                 );
@@ -202,7 +202,7 @@ class StripeCheckout
                 $params,
                 [
                     'idempotency_key' =>
-                        'made-exclusif-checkout-'
+                        'ivision-checkout-'
                         . $order->number,
                 ]
             );

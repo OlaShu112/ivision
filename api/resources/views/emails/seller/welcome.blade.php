@@ -1,20 +1,20 @@
 @extends('emails.layouts.master')
 
-@section('title', 'Welcome to Made Exclusif for Business')
+@section('title', 'Welcome to IVISION for Business')
 
 @section('content')
 
-<h1>Welcome to Made Exclusif for Business!</h1>
+<h1>Welcome to IVISION for Business!</h1>
 
 <p>Dear {{ $recipientName ?? 'Business Partner' }},</p>
 
 <p>
     We are delighted to welcome you and your
-    business to the Made Exclusif marketplace.
+    business to the IVISION platform.
 </p>
 
 <p>
-    Made Exclusif brings independent businesses
+    IVISION brings independent businesses
     and customers together through a connected
     online shopping experience.
 </p>
@@ -61,7 +61,7 @@
 
 <p>
     Thank you for becoming part of the
-    Made Exclusif business community.
+    IVISION business community.
 </p>
 
 @endsection

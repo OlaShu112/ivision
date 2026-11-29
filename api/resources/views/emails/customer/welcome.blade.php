@@ -1,27 +1,27 @@
 @extends('emails.layouts.master')
 
-@section('title', 'Welcome to Made Exclusif')
+@section('title', 'Welcome to IVISION')
 
 @section('content')
 
-    <h1>Welcome to Made Exclusif!</h1>
+    <h1>Welcome to IVISION!</h1>
 
     <p>Dear {{ $user->name }},</p>
 
     <p>
-        Thank you for joining Made Exclusif.
+        Thank you for joining IVISION.
         We are delighted to welcome you to our growing
         community of customers and exceptional businesses.
     </p>
 
     <p>
         Your email address has been successfully verified,
-        and you can now enjoy your Made Exclusif account.
+        and you can now enjoy your IVISION account.
     </p>
 
     <h2>Discover Your Marketplace</h2>
 
-    <p>With your Made Exclusif account, you can:</p>
+    <p>With your IVISION account, you can:</p>
 
     <ul>
         <li>
@@ -51,7 +51,7 @@
 
     <div class="button-wrapper">
         <a href="{{ $shopUrl }}" class="button">
-            Explore Made Exclusif
+            Explore IVISION
         </a>
     </div>
 
@@ -62,7 +62,7 @@
     </p>
 
     <p>
-        Thank you for choosing Made Exclusif.
+        Thank you for choosing IVISION.
     </p>
 
 @endsection

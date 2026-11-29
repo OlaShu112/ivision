@@ -1,7 +1,6 @@
-
 @extends('emails.layouts.master')
 
-@section('title', 'Password Changed | Made Exclusif')
+@section('title', 'Password Changed | IVISION')
 
 @section('content')
 
@@ -13,7 +12,7 @@
 
 <p>
     We are writing to confirm that the password
-    associated with your Made Exclusif account
+    associated with your IVISION account
     has been successfully changed.
 </p>
 
@@ -41,7 +40,7 @@
 <p>
     If you made this change, no further action
     is required. You can continue using your
-    Made Exclusif account with your new password.
+    IVISION account with your new password.
 </p>
 
 <h3>Did you make this change?</h3>
@@ -70,7 +69,7 @@
 </p>
 
 <p>
-    Made Exclusif will never ask you to disclose
+    IVISION will never ask you to disclose
     your password or security credentials by email.
 </p>
 

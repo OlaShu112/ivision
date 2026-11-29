@@ -1,7 +1,7 @@
 
 @extends('emails.layouts.master')
 
-@section('title', 'Order Cancelled | Made Exclusif')
+@section('title', 'Order Cancelled | IVISION')
 
 @section('content')
 
@@ -13,7 +13,7 @@
 
 <p>
     We are writing to confirm that your order
-    with Made Exclusif has been cancelled.
+    with IVISION has been cancelled.
 </p>
 
 <div class="information-box">
@@ -27,7 +27,7 @@
 
     <p>
         <strong>Business:</strong>
-        {{ $store?->name ?? 'Made Exclusif' }}
+        {{ $store?->name ?? 'IVISION' }}
     </p>
 
     <p>
@@ -66,7 +66,7 @@
 </p>
 
 <p>
-    You are welcome to return to Made Exclusif
+    You are welcome to return to IVISION
     and place a new order whenever you are ready.
 </p>
 
@@ -82,7 +82,7 @@
 </div>
 
 <p>
-    Thank you for choosing Made Exclusif.
+    Thank you for choosing IVISION.
     We look forward to serving you again.
 </p>
 

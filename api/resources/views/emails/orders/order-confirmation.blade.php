@@ -11,7 +11,7 @@
 </p>
 
 <p>
-    Thank you for choosing Made Exclusif.
+    Thank you for choosing IVISION.
     We have received your order and are delighted
     that you have chosen to shop with us.
 </p>
@@ -63,7 +63,7 @@
 </p>
 
 <p>
-    Thank you for shopping with Made Exclusif.
+    Thank you for shopping with IVISION.
 </p>
 
 @endsection

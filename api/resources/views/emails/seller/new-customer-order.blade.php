@@ -13,7 +13,7 @@
 <p>
     Congratulations! A customer has successfully
     placed and paid for an order through your
-    Made Exclusif store.
+    IVISION store.
 </p>
 
 <div class="information-box">
@@ -86,7 +86,7 @@
 
 <p>
     Please ensure that the order is fulfilled
-    promptly and in accordance with Made Exclusif
+    promptly and in accordance with IVISION
     marketplace standards.
 </p>
 

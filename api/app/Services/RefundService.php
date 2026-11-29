@@ -102,7 +102,7 @@ class RefundService
                 'reference' => $reference,
 
                 'idempotency_key' =>
-                    'made-exclusif-' . $reference,
+                    'ivision-' . $reference,
 
                 'stripe_payment_intent' =>
                     $lockedOrder->stripe_payment_intent,

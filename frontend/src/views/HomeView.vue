@@ -36,7 +36,7 @@ onMounted(async () => {
       <div>
         <h2>Experience the next era of fragrance</h2>
         <h3>Composed in small batches</h3>
-        <p class="muted">MadeExlusif blends rare florals, resins and woods into perfumes that evolve on the skin from first spray to last trace. Every bottle is numbered and quality-checked before it ships.</p>
+        <p class="muted">Made Exclusif blends rare florals, resins and woods into perfumes that evolve on the skin from first spray to last trace. Every bottle is numbered and quality-checked before it ships.</p>
         <router-link class="btn btn--ghost" :to="{ name: 'shop' }">Discover the collection</router-link>
       </div>
       <div class="grid grid--3">

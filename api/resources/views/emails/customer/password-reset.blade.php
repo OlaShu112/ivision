@@ -1,4 +1,3 @@
-
 @extends('emails.layouts.master')
 
 @section('title', 'Reset Your Password')
@@ -12,7 +11,7 @@
 <p>
     We received a request to reset the password associated
     with your account through
-    {{ $businessName ?? 'Made Exclusif' }}.
+    {{ $businessName ?? 'IVISION' }}.
 </p>
 
 <p>
@@ -73,7 +72,7 @@
 
 <p>
     Thank you for choosing
-    {{ $businessName ?? 'Made Exclusif' }}.
+    {{ $businessName ?? 'IVISION' }}.
     We are committed to keeping your account secure.
 </p>
 

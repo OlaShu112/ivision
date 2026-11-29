@@ -15,7 +15,7 @@
 
 <p>
     Your store is now authorised to operate on
-    the Made Exclusif marketplace.
+    the IVISION platform.
 </p>
 
 <div class="information-box">

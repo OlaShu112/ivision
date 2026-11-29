@@ -9,12 +9,12 @@
     <p>Dear {{ $user->name }},</p>
 
     <p>
-        Thank you for registering with Made Exclusif.
+        Thank you for registering with IVISION.
         We are delighted to welcome you to our marketplace.
     </p>
 
     <p>
-        Made Exclusif brings exceptional products,
+        IVISION brings exceptional products,
         trusted businesses and a convenient shopping
         experience together in one place.
     </p>
@@ -39,7 +39,7 @@
         </p>
 
         <p>
-            If you did not register for a Made Exclusif
+            If you did not register for an IVISION
             account, you can safely disregard this email.
         </p>
     </div>

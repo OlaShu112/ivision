@@ -73,7 +73,7 @@ function load() {
 }
 
 /**
- * Made Exclusif shopping cart.
+ * IVISION shopping cart.
  *
  * Each checkout contains products from one store only.
  * Product prices and stock are verified again by Laravel.
@@ -341,4 +341,3 @@ export const useCartStore = defineStore('cart', {
     },
   },
 })
-

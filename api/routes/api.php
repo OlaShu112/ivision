@@ -42,7 +42,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Made Exclusif AI Chatbot
+| | IVISION AI Chatbot
 |--------------------------------------------------------------------------
 |
 | Customers can interact with the AI assistant without

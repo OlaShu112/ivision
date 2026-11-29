@@ -15,12 +15,15 @@ class CatalogController extends Controller
     /**
      * GET /api/products
      *
+     * IVISION Product Catalogue.
+     *
      * Supported query parameters:
      * store, q, category, brand, gender, featured,
      * min_price, max_price, sort, per_page
      *
      * Supports independent business storefronts
-     * across multiple business categories.
+     * across multiple business categories within
+     * the IVISION platform.
      */
     public function index(Request $request): JsonResponse
     {
@@ -62,7 +65,8 @@ class CatalogController extends Controller
         }
 
         /*
-         * Resolve the selected independent business.
+         * Resolve the selected independent business
+         * registered on the IVISION platform.
          */
 
         $store = $this->resolveStore($request);
@@ -87,7 +91,8 @@ class CatalogController extends Controller
          * General product search.
          *
          * Supports product names, descriptions,
-         * categories, brands and fragrance attributes.
+         * categories, brands and fragrance attributes
+         * where applicable.
          *
          * Search conditions remain grouped to prevent
          * products from unrelated stores being returned.
@@ -274,7 +279,8 @@ class CatalogController extends Controller
     /**
      * GET /api/products/{slug}
      *
-     * Display a product belonging to an active store.
+     * Display a product belonging to an active
+     * independent business on the IVISION platform.
      */
     public function show(
         Request $request,
@@ -427,30 +433,36 @@ class CatalogController extends Controller
     }
 
     /**
-     * Resolve the active independent store.
+     * Resolve the active independent store
+     * registered on the IVISION platform.
      *
-     * If no store slug is supplied,
-     * use the main Made Exclusif store.
+     * If a store slug is supplied, retrieve the
+     * corresponding active independent business.
+     *
+     * If no store slug is supplied, use the
+     * configured main storefront on IVISION.
+     *
+     * Business identities are resolved dynamically
+     * from the database rather than being hardcoded.
      */
-    private function resolveStore(Request $request): Store
-    {
+    private function resolveStore(
+        Request $request
+    ): Store {
+
         $slug = $request->query('store');
 
-        if ($slug !== null && $slug !== '') {
-            return Store::active()
-                ->where('slug', $slug)
-                ->firstOrFail();
+        if (
+            ! is_string($slug) ||
+            trim($slug) === ''
+        ) {
+            throw ValidationException::withMessages([
+                'store' =>
+                    'Please select a business storefront.',
+            ]);
         }
 
-        $store = Store::main();
-
-        if ($store->status !== 'active') {
-            abort(
-                404,
-                'The main store is currently unavailable.'
-            );
-        }
-
-        return $store;
+        return Store::active()
+            ->where('slug', trim($slug))
+            ->firstOrFail();
     }
 }

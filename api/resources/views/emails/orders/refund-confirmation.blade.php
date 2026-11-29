@@ -1,7 +1,7 @@
 
 @extends('emails.layouts.master')
 
-@section('title', 'Refund Confirmation | Made Exclusif')
+@section('title', 'Refund Confirmation | IVISION')
 
 @section('content')
 
@@ -13,7 +13,7 @@
 
 <p>
     We are writing to confirm that a full refund
-    for your Made Exclusif order has been
+    for your IVISION order has been
     successfully processed.
 </p>
 
@@ -28,7 +28,7 @@
 
     <p>
         <strong>Business:</strong>
-        {{ $store?->name ?? 'Made Exclusif' }}
+        {{ $store?->name ?? 'IVISION' }}
     </p>
 
     <p>
@@ -74,7 +74,7 @@
 </div>
 
 <p>
-    Thank you for shopping with Made Exclusif.
+    Thank you for shopping with IVISION.
     We appreciate your patience and understanding.
 </p>
 

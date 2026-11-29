@@ -131,7 +131,7 @@ class StoreAdminController extends Controller
 
                 throw ValidationException::withMessages([
                     'status' =>
-                        'The main Made Exclusif store must remain active.',
+                        'The main Ivision store must remain active.',
                 ]);
             }
 

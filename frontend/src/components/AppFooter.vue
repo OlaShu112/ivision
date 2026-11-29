@@ -3,7 +3,7 @@
     <div class="container">
       <div class="footer__grid">
         <div>
-          <div class="logo" style="color:#fff">MadeExlusif</div>
+          <div class="logo" style="color:#fff">Made Exclusif</div>
           <p style="margin-top:12px;max-width:300px">Exclusive fragrances, composed in small batches and made to be remembered.</p>
         </div>
         <div>
@@ -23,7 +23,7 @@
         </div>
       </div>
       <div class="footer__legal">
-        <span>© {{ new Date().getFullYear() }} MadeExlusif. All rights reserved.</span>
+        <span>© {{ new Date().getFullYear() }} Made Exclusif. All rights reserved.</span>
         <span>Privacy · Terms · Returns</span>
       </div>
     </div>

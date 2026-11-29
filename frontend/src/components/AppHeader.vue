@@ -7,10 +7,10 @@ import { useCartStore } from '@/stores/cart'
 import { useStorefrontStore } from '@/stores/storefront'
 
 /**
- * Made Exclusif - Application Header
+ * IVISION - Commerce and Storefront Header
  *
  * Supports:
- * - Main perfume store
+ * - Made Exclusif existing perfume storefront
  * - Independent seller storefronts
  * - Dynamic store branding
  * - Product search
@@ -253,7 +253,7 @@ async function logout() {
         </template>
 
         <template v-else>
-  <!-- Main Made Exclusif logo -->
+  <!-- Existing Made Exclusif seller logo -->
   <img
     src="/images/made-exclusif-logo.png"
     alt=""
@@ -470,4 +470,3 @@ async function logout() {
   }
 }
 </style>
-

@@ -74,7 +74,7 @@ return [
     | Stripe Currency
     |--------------------------------------------------------------------------
     |
-    | Made Exclusif currently accepts GBP payments.
+    | Ivision currently accepts GBP payments.
     |
     */
 

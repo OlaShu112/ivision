@@ -12,7 +12,7 @@
 
 <p>
     We are pleased to inform you that your
-    Made Exclusif order is now being prepared
+    IVISION order is now being prepared
     for dispatch.
 </p>
 
@@ -32,7 +32,7 @@
 
     <p>
         Store:
-        {{ $store?->name ?? 'Made Exclusif' }}
+        {{ $store?->name ?? 'IVISION' }}
     </p>
 
 </div>
@@ -65,7 +65,7 @@
 
 <p>
     Thank you for your patience and for
-    choosing Made Exclusif.
+    choosing IVISION.
 </p>
 
 @endsection

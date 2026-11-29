@@ -12,7 +12,7 @@
 
 <p>
     We are delighted to inform you that
-    your Made Exclusif order has been
+    your IVISION order has been
     dispatched and is on its way to you.
 </p>
 
@@ -26,7 +26,7 @@
 
     <p>
         Store:
-        {{ $store?->name ?? 'Made Exclusif' }}
+        {{ $store?->name ?? 'IVISION' }}
     </p>
 
     <p>
@@ -91,7 +91,7 @@
 </p>
 
 <p>
-    Thank you for shopping with Made Exclusif.
+    Thank you for shopping with IVISION.
     We hope you enjoy your purchase.
 </p>
 

@@ -10,7 +10,7 @@
 
 <p>
     We are writing to inform you that your store on
-    Made Exclusif has been suspended.
+    IVISION has been suspended.
 </p>
 
 <div class="information-box">
@@ -44,7 +44,7 @@
 <h3>What should you do next?</h3>
 
 <p>
-    Please contact the Made Exclusif support team
+    Please contact the IVISION support team
     for further information regarding the suspension
     and the steps required to resolve the matter.
 </p>

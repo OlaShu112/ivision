@@ -4,12 +4,12 @@
 
 @section('content')
 
-<h1>Thank You for Applying to Made Exclusif</h1>
+<h1>Thank You for Applying to IVISION</h1>
 
 <p>Dear {{ $recipientName ?? 'Business Owner' }},</p>
 
 <p>
-    Thank you for choosing Made Exclusif as your
+    Thank you for choosing IVISION as your
     marketplace partner. We are delighted that you
     are interested in growing your business with us.
 </p>
@@ -64,7 +64,7 @@
 
 <p>
     Thank you for your interest in becoming a
-    Made Exclusif business partner.
+    IVISION business partner.
 </p>
 
 @endsection
