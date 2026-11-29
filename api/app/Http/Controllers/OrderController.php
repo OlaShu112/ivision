@@ -40,7 +40,7 @@ class OrderController extends Controller
          * 1. Validate customer and checkout information.
          */
 
-        abort(503, 'Online checkout is temporarily unavailable.');
+        // abort(503, 'Online checkout is temporarily unavailable.');
 
         $data = $request->validate([
 
@@ -430,7 +430,7 @@ class OrderController extends Controller
             $order = Order::create([
 
                 'number' =>
-                    'ME-' . strtoupper(Str::random(12)),
+                    'IV-' . strtoupper(Str::random(12)),
 
                 'user_id' => $user?->id,
 
@@ -542,7 +542,7 @@ class OrderController extends Controller
                     $order->email,
 
                 subject:
-                    "Order Received {$order->number} | Made Exclusif",
+                    "Order Received {$order->number} | IVISION",
 
                 recipientName:
                     $customerName,

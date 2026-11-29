@@ -12,7 +12,7 @@ import { useAuthStore } from '@/stores/auth'
  * - IVISION public platform
  * - Independent business registration
  * - Independent portal authentication
- * - Main Made Exclusif storefront
+ * - Made Exclusif existing seller storefront
  * - Independent business storefronts
  * - Business-specific customer authentication
  * - Customer accounts and checkout
@@ -121,7 +121,7 @@ const routes = [
     ],
   },
 
-  // Made Exclusif main storefront
+  // Made Exclusif existing seller storefront
 
   {
     path: '/made-exclusif',
@@ -279,7 +279,7 @@ const routes = [
       import('@/views/OrderSuccessView.vue'),
   },
 
-  // Made Exclusif customer authentication
+  // Made Exclusif existing seller customer authentication
 
   {
     path: '/login',
@@ -303,7 +303,7 @@ const routes = [
     },
   },
 
-  // Made Exclusif password recovery
+  // Made Exclusif existing seller password recovery
 
   {
     path: '/forgot-password',
@@ -319,7 +319,7 @@ const routes = [
       import('@/views/ResetPasswordView.vue'),
   },
 
-  // Made Exclusif customer account
+  // Made Exclusif existing seller customer account
 
   {
     path: '/account',
@@ -615,6 +615,7 @@ const routes = [
         ],
 
       },
+
       // IVISION System Health
 
       {

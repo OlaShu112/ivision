@@ -8,7 +8,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | This file stores the credentials and configuration for third-party
-    | services used by the Made Exclusif application.
+    | services used by the IVISION Intelligent Digital Technology platform.
     |
     */
 
@@ -70,24 +70,30 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Made Exclusif AI Assistant
+    | IVISION AI Assistant
     |--------------------------------------------------------------------------
+    |
+    | IVISION AI provides intelligent assistance to the IVISION platform
+    | and its independently registered businesses.
     |
     | Laravel communicates with the Python FastAPI service.
     | FastAPI communicates with Ollama using the Llama 3.2 model.
     |
-    | Laravel: 127.0.0.1:8000
-    | Python FastAPI: 127.0.0.1:8000
-    | Ollama: 127.0.0.1:11434
+    | Laravel:        127.0.0.1:8000
+    | Python FastAPI: 127.0.0.1:8001
+    | Ollama:         127.0.0.1:11434
     |
     */
 
-    'made_exclusif_ai' => [
+    'ivision_ai' => [
+
         'url' => env(
-            'MADE_EXCLUSIF_AI_URL',
+            'IVISION_AI_URL',
             'http://127.0.0.1:8001'
         ),
+
+        'key' => env('IVISION_AI_SERVICE_KEY'),
+
     ],
 
 ];
-

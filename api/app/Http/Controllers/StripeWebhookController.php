@@ -359,7 +359,7 @@ class StripeWebhookController extends Controller
                 $order->email,
 
             subject:
-                "Payment Confirmed {$order->number} | Made Exclusif",
+                "Payment Confirmed {$order->number} | IVISION",
 
             recipientName:
                 $customerName,
@@ -395,7 +395,7 @@ class StripeWebhookController extends Controller
                     $seller->email,
 
                 subject:
-                    "New Paid Order {$order->number} | Made Exclusif",
+                    "New Paid Order {$order->number} | IVISION",
 
                 recipientName:
                     $seller->name,
@@ -468,7 +468,7 @@ class StripeWebhookController extends Controller
                 $order->email,
 
             subject:
-                "Payment Unsuccessful {$order->number} | Made Exclusif",
+                "Payment Unsuccessful {$order->number} | IVISION",
 
             recipientName:
                 $order->shipping_address['name']

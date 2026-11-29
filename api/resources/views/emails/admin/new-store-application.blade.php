@@ -6,11 +6,11 @@
 
 <h1>New Business Application Received</h1>
 
-<p>Dear Made Exclusif Administration Team,</p>
+<p>Dear IVISION Administration Team,</p>
 
 <p>
     A new business has submitted an application
-    to join the Made Exclusif marketplace.
+    to join the IVISION platform.
 </p>
 
 <p>
@@ -67,7 +67,7 @@
 
 <p>
     This notification has been generated
-    automatically by the Made Exclusif
+    automatically by the IVISION
     business registration system.
 </p>
 

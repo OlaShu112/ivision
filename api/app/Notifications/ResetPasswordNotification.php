@@ -1,4 +1,3 @@
-
 <?php
 
 namespace App\Notifications;
@@ -41,7 +40,7 @@ class ResetPasswordNotification extends Notification implements ShouldQueue
             : null;
 
         $businessName =
-            $store?->name ?? 'Made Exclusif';
+            $store?->name ?? 'IVISION';
 
         $frontendUrl = rtrim(
             config('app.frontend_url'),

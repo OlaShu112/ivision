@@ -7,10 +7,10 @@ import { useAuthStore } from '@/stores/auth'
 import { money } from '@/utils/format'
 
 /**
- * Made Exclusif - Product Card
+ * IVISION - Product Card
  *
  * Supports:
- * - Main perfume store
+ * - Made Exclusif existing perfume storefront
  * - Independent seller storefronts
  * - Product images and placeholders
  * - Wishlist management
@@ -370,4 +370,3 @@ async function wish() {
   }
 }
 </style>
-

@@ -27,7 +27,7 @@ class WelcomeMail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Welcome to Made Exclusif!'
+            subject: 'Welcome to IVISION!'
         );
     }
 

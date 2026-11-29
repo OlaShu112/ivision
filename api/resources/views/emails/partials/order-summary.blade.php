@@ -7,7 +7,7 @@
     </p>
 
     <p>
-        Store: {{ $order->store?->name ?? 'Made Exclusif' }}
+        Store: {{ $order->store?->name ?? 'IVISION' }}
     </p>
 
     <p>

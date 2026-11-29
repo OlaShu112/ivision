@@ -40,7 +40,7 @@ class VerifyCustomerEmail extends Notification implements ShouldQueue
         );
 
         return (new MailMessage)
-            ->subject('Verify Your Email Address | Made Exclusif')
+            ->subject('Verify Your Email Address | IVISION')
             ->view('emails.customer.verify-email', [
                 'user' => $notifiable,
                 'verificationUrl' => $verificationUrl,

@@ -1,7 +1,27 @@
-
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useStorefrontStore } from '@/stores/storefront'
+
+/**
+ * IVISION - Business Context Composable
+ *
+ * Supports:
+ * - Made Exclusif existing seller storefront
+ * - Independent business storefronts
+ * - Dynamic business names
+ * - Dynamic business logos
+ * - Independent business website themes
+ * - Business-specific customer authentication
+ * - Business-specific customer registration
+ * - Business-specific customer accounts
+ * - Business-specific password recovery
+ * - Business-specific navigation
+ * - Safe customer redirects
+ *
+ * IVISION is the parent platform.
+ * Each independent business retains its own identity,
+ * branding, customer experience and storefront.
+ */
 
 export function useBusinessContext() {
   const route = useRoute()

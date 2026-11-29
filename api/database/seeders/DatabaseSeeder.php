@@ -13,8 +13,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(['email' => 'admin@madeexlusif.test'], [
-            'name' => 'Store Admin', 'password' => 'ChangeMe!2026', 'role' => 'admin',
+        User::updateOrCreate(['email' => 'admin@ivision.test'], [
+            'name' => 'IVISION Admin', 'password' => 'ChangeMe!2026', 'role' => 'admin',
         ]);
         User::updateOrCreate(['email' => 'customer@madeexlusif.test'], [
             'name' => 'Demo Customer', 'password' => 'password123', 'role' => 'customer',

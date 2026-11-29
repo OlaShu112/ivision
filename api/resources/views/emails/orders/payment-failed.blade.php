@@ -13,7 +13,7 @@
 <p>
     Unfortunately, we were unable to complete
     the payment associated with your recent
-    Made Exclusif order.
+    IVISION order.
 </p>
 
 <div class="information-box">
@@ -59,7 +59,7 @@
     </li>
 
     <li>
-        Return to Made Exclusif to place a new order.
+        Return to IVISION to place a new order.
     </li>
 
 </ul>

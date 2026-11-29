@@ -1,10 +1,9 @@
-
 <script setup>
 import { computed, ref, watch } from 'vue'
 import BottleArt from './BottleArt.vue'
 
 /**
- * Made Exclusif - Product Image Component
+ * IVISION - Product Image Component
  *
  * Displays:
  * - Uploaded product photographs
@@ -156,4 +155,3 @@ function handleImageError() {
   }
 }
 </style>
-

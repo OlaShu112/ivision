@@ -1,7 +1,7 @@
 
 @extends('emails.layouts.master')
 
-@section('title', 'Seller Payout Confirmation | Made Exclusif')
+@section('title', 'Seller Payout Confirmation | IVISION')
 
 @section('content')
 
@@ -61,7 +61,7 @@
 </div>
 
 <p>
-    Thank you for being a valued Made Exclusif
+    Thank you for being a valued IVISION
     business partner.
 </p>
 

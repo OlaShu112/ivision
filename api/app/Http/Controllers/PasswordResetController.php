@@ -153,7 +153,7 @@ class PasswordResetController extends Controller
             try {
 
                 $businessName =
-                    $store?->name ?? 'Made Exclusif';
+                    $store?->name ?? 'IVISION';
 
                 $emails->queue(
 

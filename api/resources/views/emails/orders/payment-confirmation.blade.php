@@ -18,7 +18,7 @@
 
 <p>
     Thank you for completing your purchase
-    through Made Exclusif.
+    through IVISION.
 </p>
 
 <div class="information-box">
@@ -80,7 +80,7 @@
 </p>
 
 <p>
-    Thank you for your trust in Made Exclusif.
+    Thank you for your trust in IVISION.
 </p>
 
 @endsection

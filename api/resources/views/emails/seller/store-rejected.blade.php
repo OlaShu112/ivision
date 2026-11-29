@@ -10,7 +10,7 @@
 
 <p>
     Thank you for your interest in joining
-    the Made Exclusif marketplace.
+    the IVISION platform.
 </p>
 
 <p>
@@ -32,7 +32,7 @@
 <p>
     You can review your application outcome and
     any available explanation by signing into
-    your Made Exclusif account.
+    your IVISION account.
 </p>
 
 <div class="button-wrapper">
@@ -51,7 +51,7 @@
 </p>
 
 <p>
-    We appreciate your interest in Made Exclusif
+    We appreciate your interest in IVISION
     and wish you continued success in your business.
 </p>
 

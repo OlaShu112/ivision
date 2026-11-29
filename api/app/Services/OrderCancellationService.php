@@ -98,7 +98,7 @@ class OrderCancellationService
                 $order->email,
 
             subject:
-                "Order Cancelled {$order->number} | Made Exclusif",
+                "Order Cancelled {$order->number} | IVISION",
 
             recipientName:
                 $customerName,

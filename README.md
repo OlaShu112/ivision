@@ -1,4 +1,6 @@
-# IVISION – Multi-Tenant SaaS E-Commerce Marketplace
+# IVISION – Intelligent Digital Technology
+
+## Multi-Tenant SaaS Commerce, Artificial Intelligence and Automation Platform
 
 IVISION is a multi-tenant Software as a Service (SaaS) e-commerce marketplace designed to enable businesses across multiple industries to register, establish independent online stores, manage products, process customer orders and operate their businesses through a centralised digital platform.
 
@@ -82,7 +84,7 @@ The platform evolved from Made Exclusif, a perfume e-commerce application, into 
 ## 2. Project Structure
 
 ```text
-madeexlusif/
+ivision/
 │
 ├── api/                         Active Laravel backend application
 │   ├── app/
@@ -268,29 +270,29 @@ The intended production URL structure is:
 
 | Website | URL |
 |---|---|
-| IVISION | https://ivision.com |
-| Made Exclusif | https://ivision.com/made-exclusif |
-| MadeClothings | https://ivision.com/madeclothings |
-| Atelier Mode | https://ivision.com/atelier-mode |
-| Elite Jewellery | https://ivision.com/elite-jewellery |
-| Luxury Motors | https://ivision.com/luxury-motors |
+| IVISION | https://ivisionone.com |
+| Made Exclusif | https://ivisionone.com/made-exclusif |
+| MadeClothings | https://ivisionone.com/madeclothings |
+| Atelier Mode | https://ivisionone.com/atelier-mode |
+| Elite Jewellery | https://ivisionone.com/elite-jewellery |
+| Luxury Motors | https://ivisionone.com/luxury-motors |
 
 ### Proposed Independent Storefront Routes
 
 Using MadeClothings as an example:
 
 ```text
-https://ivision.com/madeclothings
-https://ivision.com/madeclothings/shop
-https://ivision.com/madeclothings/product/black-shirt
-https://ivision.com/madeclothings/about-us
-https://ivision.com/madeclothings/contact
-https://ivision.com/madeclothings/cart
-https://ivision.com/madeclothings/checkout
-https://ivision.com/madeclothings/account
-https://ivision.com/madeclothings/privacy-policy
-https://ivision.com/madeclothings/returns-policy
-https://ivision.com/madeclothings/terms-and-conditions
+https://ivisionone.com/madeclothings
+https://ivisionone.com/madeclothings/shop
+https://ivisionone.com/madeclothings/product/black-shirt
+https://ivisionone.com/madeclothings/about-us
+https://ivisionone.com/madeclothings/contact
+https://ivisionone.com/madeclothings/cart
+https://ivisionone.com/madeclothings/checkout
+https://ivisionone.com/madeclothings/account
+https://ivisionone.com/madeclothings/privacy-policy
+https://ivisionone.com/madeclothings/returns-policy
+https://ivisionone.com/madeclothings/terms-and-conditions
 ```
 
 The clean production URL structure requires final router integration.
@@ -364,7 +366,7 @@ s
 Database Engine: MariaDB
 Database Host: 127.0.0.1
 Database Port: 4306
-Database Name: madeexclusif
+Database Name: ivision
 Database Username: root
 Database Password: Empty for local development
 ```
@@ -379,7 +381,7 @@ password and restricted permissions.
 ### Step 1: Open the Project
 
 ```bash
-cd ~/Desktop/madeexlusif
+cd ~/Desktop/ivision
 ```
 
 ### Step 2: Start XAMPP
@@ -409,7 +411,7 @@ SHOW DATABASES;
 Create the database only if it does not already exist:
 
 ```sql
-CREATE DATABASE IF NOT EXISTS madeexclusif
+CREATE DATABASE IF NOT EXISTS ivision
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 ```
@@ -417,7 +419,7 @@ COLLATE utf8mb4_unicode_ci;
 Select the database:
 
 ```sql
-USE madeexclusif;
+USE ivision;
 ```
 
 Display existing tables:
@@ -439,7 +441,7 @@ EXIT;
 Navigate to the active Laravel application:
 
 ```bash
-cd ~/Desktop/madeexlusif/api
+cd ~/Desktop/ivision/api
 ```
 
 Install PHP dependencies:
@@ -476,7 +478,7 @@ APP_URL=http://127.0.0.1:8000
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=4306
-DB_DATABASE=madeexclusif
+DB_DATABASE=ivision
 DB_USERNAME=root
 DB_PASSWORD=
 
@@ -568,7 +570,7 @@ Use `php artisan migrate` when applying new migrations.
 Open a separate terminal window:
 
 ```bash
-cd ~/Desktop/madeexlusif/frontend
+cd ~/Desktop/ivision/frontend
 ```
 
 Install dependencies:
@@ -630,7 +632,7 @@ LLM API keys in frontend environment variables.
 Navigate to the AI service:
 
 ```bash
-cd ~/Desktop/madeexlusif/ai-service
+cd ~/Desktop/ivision/ai-service
 ```
 
 Create a virtual environment if one does not already exist:
@@ -689,7 +691,7 @@ windows for the frontend, backend, queue worker and AI service.
 ### Terminal 1 – Laravel Backend
 
 ```bash
-cd ~/Desktop/madeexlusif/api
+cd ~/Desktop/ivision/api
 
 php artisan serve
 ```
@@ -697,7 +699,7 @@ php artisan serve
 ### Terminal 2 – Vue Frontend
 
 ```bash
-cd ~/Desktop/madeexlusif/frontend
+cd ~/Desktop/ivision/frontend
 
 npm run dev
 ```
@@ -705,7 +707,7 @@ npm run dev
 ### Terminal 3 – Laravel Queue Worker
 
 ```bash
-cd ~/Desktop/madeexlusif/api
+cd ~/Desktop/ivision/api
 
 php artisan queue:work
 ```
@@ -716,7 +718,7 @@ transactional email notifications.
 ### Terminal 4 – Python AI Service
 
 ```bash
-cd ~/Desktop/madeexlusif/ai-service
+cd ~/Desktop/ivision/ai-service
 
 source .venv/bin/activate
 ```
@@ -729,7 +731,7 @@ entry point.
 Where scheduled tasks are configured:
 
 ```bash
-cd ~/Desktop/madeexlusif/api
+cd ~/Desktop/ivision/api
 
 php artisan schedule:work
 ```
@@ -817,20 +819,20 @@ The following links represent the intended production configuration.
 
 | Portal | Production URL |
 |---|---|
-| IVISION Homepage | https://ivision.com |
-| Administrator Login | https://ivision.com/admin/login |
-| Administrator Dashboard | https://ivision.com/admin |
-| Seller Login | https://ivision.com/seller/login |
-| Seller Dashboard | https://ivision.com/seller |
-| Business Registration | https://ivision.com/business/register |
-| Customer Login | https://ivision.com/login |
-| Customer Registration | https://ivision.com/register |
-| Customer Account | https://ivision.com/account |
-| Forgot Password | https://ivision.com/forgot-password |
-| Reset Password | https://ivision.com/reset-password |
-| Made Exclusif | https://ivision.com/made-exclusif |
-| MadeClothings | https://ivision.com/madeclothings |
-| Atelier Mode | https://ivision.com/atelier-mode |
+| IVISION Homepage | https://ivisionone.com |
+| Administrator Login | https://ivisionone.com/admin/login |
+| Administrator Dashboard | https://ivisionone.com/admin |
+| Seller Login | https://ivisionone.com/seller/login |
+| Seller Dashboard | https://ivisionone.com/seller |
+| Business Registration | https://ivisionone.com/business/register |
+| Customer Login | https://ivisionone.com/login |
+| Customer Registration | https://ivisionone.com/register |
+| Customer Account | https://ivisionone.com/account |
+| Forgot Password | https://ivisionone.com/forgot-password |
+| Reset Password | https://ivisionone.com/reset-password |
+| Made Exclusif | https://ivisionone.com/made-exclusif |
+| MadeClothings | https://ivisionone.com/madeclothings |
+| Atelier Mode | https://ivisionone.com/atelier-mode |
 
 These production links become operational after domain configuration,
 deployment and final storefront routing integration.
@@ -1757,28 +1759,28 @@ with customers, sellers and administrators.
 
 | Email Address | Purpose |
 |---|---|
-| no-reply@ivision.com | Automated transactional notifications |
-| admin@ivision.com | Platform administration |
-| support@ivision.com | Customer and technical support |
-| hello@ivision.com | General enquiries |
-| info@ivision.com | Business information |
-| sellers@ivision.com | Seller support |
-| onboarding@ivision.com | Business registration support |
-| orders@ivision.com | Order enquiries |
-| sales@ivision.com | Sales and business enquiries |
-| billing@ivision.com | Subscription billing |
-| payments@ivision.com | Payment enquiries |
-| refunds@ivision.com | Refund enquiries |
-| finance@ivision.com | Financial operations |
-| accounts@ivision.com | Account-related enquiries |
-| security@ivision.com | Security incidents |
-| privacy@ivision.com | Privacy and data protection |
-| notifications@ivision.com | Platform notifications |
-| marketing@ivision.com | Marketing communications |
-| newsletter@ivision.com | Newsletter campaigns |
-| legal@ivision.com | Legal and compliance enquiries |
-| partnerships@ivision.com | Business partnerships |
-| complaints@ivision.com | Customer complaints |
+| no-reply@ivisionone.com | Automated transactional notifications |
+| admin@ivisionone.com | Platform administration |
+| support@ivisionone.com | Customer and technical support |
+| hello@ivisionone.com | General enquiries |
+| info@ivisionone.com | Business information |
+| sellers@ivisionone.com | Seller support |
+| onboarding@ivisionone.com | Business registration support |
+| orders@ivisionone.com | Order enquiries |
+| sales@ivisionone.com | Sales and business enquiries |
+| billing@ivisionone.com | Subscription billing |
+| payments@ivisionone.com | Payment enquiries |
+| refunds@ivisionone.com | Refund enquiries |
+| finance@ivisionone.com | Financial operations |
+| accounts@ivisionone.com | Account-related enquiries |
+| security@ivisionone.com | Security incidents |
+| privacy@ivisionone.com | Privacy and data protection |
+| notifications@ivisionone.com | Platform notifications |
+| marketing@ivisionone.com | Marketing communications |
+| newsletter@ivisionone.com | Newsletter campaigns |
+| legal@ivisionone.com | Legal and compliance enquiries |
+| partnerships@ivisionone.com | Business partnerships |
+| complaints@ivisionone.com | Customer complaints |
 
 These are proposed operational addresses.
 
@@ -1797,7 +1799,7 @@ MAIL_HOST=your_smtp_server
 MAIL_PORT=587
 MAIL_USERNAME=your_smtp_username
 MAIL_PASSWORD=your_smtp_password
-MAIL_FROM_ADDRESS=no-reply@ivision.com
+MAIL_FROM_ADDRESS=no-reply@ivisionone.com
 MAIL_FROM_NAME="IVISION"
 ```
 
@@ -1922,7 +1924,7 @@ Example:
 
 ```text
 From: MadeClothings via IVISION
-Email: no-reply@ivision.com
+Email: no-reply@ivisionone.com
 Subject: Your MadeClothings Order Confirmation
 ```
 
@@ -1930,7 +1932,7 @@ Example:
 
 ```text
 From: Made Exclusif via IVISION
-Email: no-reply@ivision.com
+Email: no-reply@ivisionone.com
 Subject: Your Made Exclusif Order Has Been Shipped
 ```
 
@@ -1940,7 +1942,7 @@ Example:
 
 ```text
 From: IVISION Business Team
-Email: onboarding@ivision.com
+Email: onboarding@ivisionone.com
 Subject: Your Business Has Been Approved
 ```
 
@@ -2142,7 +2144,7 @@ management extensions to be installed:
 ### Verify Registered API Routes
 
 ```bash
-cd ~/Desktop/madeexlusif/api
+cd ~/Desktop/ivision/api
 
 php artisan route:list
 ```
@@ -2266,7 +2268,7 @@ refunds, payment fees, commissions and taxes.
 Navigate to the project root:
 
 ```bash
-cd ~/Desktop/madeexlusif
+cd ~/Desktop/ivision
 ```
 
 Check the repository:
@@ -2521,13 +2523,13 @@ size, AI processing requirements and hosting budget.
 ### Production Domain
 
 ```text
-https://ivision.com
+https://ivisionone.com
 ```
 
 ### Production API
 
 ```text
-https://ivision.com/api
+https://ivisionone.com/api
 ```
 
 ### Production Environment Configuration
@@ -2536,7 +2538,7 @@ https://ivision.com/api
 APP_NAME=IVISION
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://ivision.com
+APP_URL=https://ivisionone.com
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -2549,7 +2551,7 @@ QUEUE_CONNECTION=database
 CACHE_STORE=database
 SESSION_DRIVER=database
 
-MAIL_FROM_ADDRESS=no-reply@ivision.com
+MAIL_FROM_ADDRESS=no-reply@ivisionone.com
 MAIL_FROM_NAME="IVISION"
 ```
 
@@ -2605,7 +2607,7 @@ directory, not the entire Laravel project.
 ### Create a Backup Directory
 
 ```bash
-mkdir -p ~/Desktop/madeexlusif-backups
+mkdir -p ~/Desktop/ivision-backups
 ```
 
 ### Back Up the Local Database
@@ -2617,16 +2619,16 @@ mkdir -p ~/Desktop/madeexlusif-backups
 -u root \
 -p \
 --single-transaction \
-madeexclusif \
-> ~/Desktop/madeexlusif-backups/database-$(date +%Y%m%d-%H%M%S).sql
+ivision \
+> ~/Desktop/ivision-backups/database-$(date +%Y%m%d-%H%M%S).sql
 ```
 
 ### Back Up Application Source Code
 
 ```bash
-cd ~/Desktop/madeexlusif
+cd ~/Desktop/ivision
 
-tar -czf ~/Desktop/madeexlusif-backups/source-$(date +%Y%m%d-%H%M%S).tar.gz \
+tar -czf ~/Desktop/ivision-backups/source-$(date +%Y%m%d-%H%M%S).tar.gz \
 api/app \
 api/routes \
 api/database \
@@ -2658,7 +2660,7 @@ periodically tested through restoration exercises.
 ### Laravel Tests
 
 ```bash
-cd ~/Desktop/madeexlusif/api
+cd ~/Desktop/ivision/api
 
 php artisan test
 ```
@@ -2674,7 +2676,7 @@ find app routes database/migrations \
 ### Frontend Build Validation
 
 ```bash
-cd ~/Desktop/madeexlusif/frontend
+cd ~/Desktop/ivision/frontend
 
 npm run build
 ```
@@ -3188,4 +3190,4 @@ the source code repository.
 ## Empowering Businesses Through Technology
 
 One Platform. Multiple Businesses. Independent Storefronts.
-Intelligent Commerce.
+Intelligent Commerce. Artificial Intelligence. Digital Automation.
