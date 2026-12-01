@@ -1,10 +1,47 @@
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import {
+  ref,
+  reactive,
+  computed,
+  onMounted
+} from 'vue'
+
+import {
+  useRoute,
+  useRouter
+} from 'vue-router'
+
+import {
+  getOnboardingSelection,
+  getWebsiteSolution,
+  hasCompletePackage,
+  onboardingQuery
+} from '@/utils/businessOnboarding'
+
+import {
+  publicTemplateApi
+} from '@/api/websiteTemplates'
 import { api } from '@/api/http'
 
-const router = useRouter()
+const route = useRoute()
+
+const selection = computed(() =>
+  getOnboardingSelection(route.query)
+)
+
+const websiteSolution = computed(() =>
+  getWebsiteSolution(route.query)
+)
+
+const packageSelected = computed(() =>
+  hasCompletePackage(route.query)
+)
+
+const isEcommerce = computed(() =>
+  !selection.value.website_type ||
+  selection.value.website_type === 'ecommerce'
+)
 
 const loading = ref(false)
 const checking = ref(true)
@@ -179,14 +216,18 @@ onMounted(initialise)
   <main class="container open-store">
 
     <div class="page-heading">
-      <h1>Open Your Store</h1>
+      <h1>
+        {{
+          existingStore
+            ? 'Your Business'
+            : websiteSolution.heading
+        }}
+      </h1>
 
-      <p>
-        Create your own independent online
-        storefront. Choose your business category
-        and start building your online business.
-      </p>
-    </div>
+      <p v-if="!existingStore">
+         {{ websiteSolution.description }}
+     </p>
+   </div>
 
     <p v-if="checking" role="status">
       Checking your store details...
@@ -369,7 +410,9 @@ onMounted(initialise)
       @submit.prevent="submit"
     >
       <div class="field">
-        <label for="store-name">Store Name</label>
+        <label for="store-name">
+           {{ websiteSolution.nameLabel }}
+        </label>
 
         <input
           id="store-name"
@@ -379,7 +422,7 @@ onMounted(initialise)
           maxlength="120"
           required
           :disabled="loading"
-          placeholder="Enter your store name"
+          :placeholder="`Enter your ${websiteSolution.nameLabel.toLowerCase()}`"
         />
 
         <small class="field-help">
@@ -445,7 +488,9 @@ onMounted(initialise)
       </div>
 
       <div class="field">
-        <label for="store-tagline">Store Tagline</label>
+        <label for="store-tagline">
+           {{ websiteSolution.taglineLabel }}
+        </label>
 
         <textarea
           id="store-tagline"

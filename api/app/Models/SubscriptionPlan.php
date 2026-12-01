@@ -33,6 +33,12 @@ class SubscriptionPlan extends Model
         'is_active' => 'boolean',
     ];
 
+    /*
+    |--------------------------------------------------------------------------
+    | Relationships
+    |--------------------------------------------------------------------------
+    */
+
     public function subscriptions(): HasMany
     {
         return $this->hasMany(StoreSubscription::class);
@@ -45,19 +51,48 @@ class SubscriptionPlan extends Model
 
     public function priceHistories(): HasMany
     {
-        return $this->hasMany(SubscriptionPriceHistory::class);
+        return $this->hasMany(
+            SubscriptionPriceHistory::class
+        );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | International Subscription Pricing
+    |--------------------------------------------------------------------------
+    */
+
+    public function regionalPrices(): HasMany
+    {
+        return $this->hasMany(
+            SubscriptionPlanPrice::class
+        );
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Query Scopes
+    |--------------------------------------------------------------------------
+    */
 
     public function scopeActive($query)
     {
         return $query->where('is_active', true);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | Subscription Pricing Helpers
+    |--------------------------------------------------------------------------
+    */
+
     public function priceFor(string $interval): int
     {
         return match ($interval) {
             'monthly' => $this->monthly_price_minor,
+
             'annual' => $this->annual_price_minor,
+
             default => throw new \InvalidArgumentException(
                 'Invalid billing interval.'
             ),

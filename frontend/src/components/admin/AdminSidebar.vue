@@ -23,6 +23,7 @@ import {
   LogOut,
   UserRound,
   Activity,
+  Globe,
 } from 'lucide-vue-next'
 
 const props = defineProps({
@@ -142,6 +143,11 @@ const sections = [
         to: '/admin/subscriptions',
       },
       {
+        label: 'Website Templates',
+        icon: Palette,
+        to: '/admin/website-templates',
+      },
+      {
         label: 'Finance',
         icon: Wallet,
         to: '/admin/finance',
@@ -155,9 +161,14 @@ const sections = [
         icon: Mail,
         to: '/admin/communication',
       },
+      {
+        label: 'International',
+        to: '/admin/international',
+        icon: Globe,
+      },
     ],
   },
-    {
+  {
     title: 'SYSTEM',
     items: [
       {
@@ -170,6 +181,11 @@ const sections = [
         icon: Settings,
         to: '/admin/settings',
       },
+      {
+        label: 'Access Management',
+        to: '/admin/access/roles',
+        icon: ShieldCheck,
+       },
       {
         label: 'Security',
         icon: ShieldCheck,

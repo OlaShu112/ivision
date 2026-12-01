@@ -10,7 +10,7 @@ import { useStorefrontStore } from '@/stores/storefront'
  * IVISION - Commerce and Storefront Header
  *
  * Supports:
- * - Made Exclusif existing perfume storefront
+ * - Existing perfume storefront
  * - Independent seller storefronts
  * - Dynamic store branding
  * - Product search
@@ -29,6 +29,7 @@ const router = useRouter()
 const open = ref(false)
 const q = ref('')
 const loggingOut = ref(false)
+const logoFailed = ref(false)
 
 const slug = computed(() => {
   const value = route.params.store
@@ -51,11 +52,20 @@ const store = computed(() => {
 })
 
 const storeName = computed(() => {
-  return store.value?.name || 'Made Exclusif'
+  if (isStorefront.value) {
+    return store.value?.name ||
+      (sf.loading ? 'Loading...' : 'Store')
+  }
+
+  return 'Made Exclusif'
 })
 
 const storeLogo = computed(() => {
   return store.value?.logo_url || null
+})
+
+watch(storeLogo, () => {
+  logoFailed.value = false
 })
 
 const isClothingStore = computed(() => {
@@ -218,6 +228,7 @@ async function logout() {
 <template>
   <header class="header">
     <div class="container header__inner">
+
       <!-- Mobile menu button -->
       <button
         type="button"
@@ -239,32 +250,21 @@ async function logout() {
         :aria-label="`${storeName} home`"
         @click="closeMenu"
       >
-        <template v-if="isStorefront">
-          <img
-            v-if="storeLogo"
-            :src="storeLogo"
-            :alt="storeName"
-            class="brand__img"
-          />
 
-          <span class="brand__name">
-            {{ store?.name || (sf.loading ? 'Loading...' : 'Store') }}
-          </span>
-        </template>
+        <!-- Seller logo retrieved from the backend -->
+        <img
+          v-if="storeLogo && !logoFailed"
+          :src="storeLogo"
+          alt=""
+          class="brand__img"
+          @error="logoFailed = true"
+        />
 
-        <template v-else>
-  <!-- Existing Made Exclusif seller logo -->
-  <img
-    src="/images/made-exclusif-logo.png"
-    alt=""
-    class="brand__img brand__img--main"
-  />
+        <!-- Business name -->
+        <span class="brand__name">
+          {{ storeName }}
+        </span>
 
-  <!-- Brand name -->
-  <span class="brand__name">
-    Made Exclusif
-  </span>
-</template>
       </router-link>
 
       <!-- Main navigation -->
@@ -294,6 +294,7 @@ async function logout() {
 
       <!-- Header tools -->
       <div class="header__tools">
+
         <!-- Product search -->
         <form
           class="header__search"
@@ -379,6 +380,7 @@ async function logout() {
             {{ cart.count }}
           </span>
         </router-link>
+
       </div>
     </div>
   </header>
@@ -413,6 +415,7 @@ async function logout() {
   object-fit: contain;
   flex-shrink: 0;
 }
+
 .brand__img--main {
   width: 60px;
   height: 60px;
@@ -426,6 +429,7 @@ async function logout() {
     height: 34px;
   }
 }
+
 .brand__name {
   overflow: hidden;
   text-overflow: ellipsis;
