@@ -1,3 +1,4 @@
+
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -51,6 +52,20 @@ watch(logoUrl, () => {
 watch(() => route.fullPath, () => {
   mobileOpen.value = false
 })
+
+/*
+|--------------------------------------------------------------------------
+| Close Mobile Navigation
+|--------------------------------------------------------------------------
+|
+| Also closes the mobile menu when a visitor selects the current
+| navigation link without triggering a route change.
+|
+*/
+
+function closeMobileNavigation() {
+  mobileOpen.value = false
+}
 </script>
 
 <template>
@@ -63,6 +78,7 @@ watch(() => route.fullPath, () => {
         to="/"
         class="iv-logo"
         :aria-label="`${platformName} homepage`"
+        @click="closeMobileNavigation"
       >
 
         <img
@@ -94,7 +110,7 @@ watch(() => route.fullPath, () => {
         type="button"
         :aria-expanded="mobileOpen"
         aria-controls="iv-navigation"
-        aria-label="Toggle navigation"
+        :aria-label="mobileOpen ? 'Close navigation' : 'Open navigation'"
         @click="mobileOpen = !mobileOpen"
       >
         <X v-if="mobileOpen" />
@@ -108,38 +124,85 @@ watch(() => route.fullPath, () => {
         class="iv-navigation"
         :class="{ 'is-open': mobileOpen }"
         aria-label="Main navigation"
+        @keydown.esc="closeMobileNavigation"
       >
-        <RouterLink to="/#features">
+
+        <!-- Existing Platform Features -->
+
+        <RouterLink
+          to="/#features"
+          @click="closeMobileNavigation"
+        >
           Features
         </RouterLink>
 
-        <RouterLink to="/#solutions">
+        <!-- Existing Business Solutions -->
+
+        <RouterLink
+          to="/#solutions"
+          @click="closeMobileNavigation"
+        >
           Solutions
         </RouterLink>
 
-        <RouterLink to="/#pricing">
+        <!-- Website Solutions and Capabilities -->
+
+        <RouterLink
+          to="/#website-solutions"
+          @click="closeMobileNavigation"
+        >
+          Website Solutions
+        </RouterLink>
+
+        <!-- Website Template Collection -->
+
+        <RouterLink
+          to="/#templates"
+          @click="closeMobileNavigation"
+        >
+          Templates
+        </RouterLink>
+
+        <!-- Existing Subscription Pricing -->
+
+        <RouterLink
+          to="/#pricing"
+          @click="closeMobileNavigation"
+        >
           Pricing
         </RouterLink>
 
-        <RouterLink to="/#about">
+        <!-- Existing About IVISION -->
+
+        <RouterLink
+          to="/#about"
+          @click="closeMobileNavigation"
+        >
           About Us
         </RouterLink>
 
+        <!-- Existing Navigation Actions -->
+
         <div class="iv-actions">
 
-          <RouterLink to="/seller/login">
+          <RouterLink
+            to="/seller/login"
+            @click="closeMobileNavigation"
+          >
             Sign In
           </RouterLink>
 
           <RouterLink
             to="/business/register"
             class="iv-button"
+            @click="closeMobileNavigation"
           >
             Get Started
             <ArrowUpRight :size="17" />
           </RouterLink>
 
         </div>
+
       </nav>
 
     </div>
@@ -232,6 +295,7 @@ watch(() => route.fullPath, () => {
   font-weight: 500;
   text-decoration: none;
   color: #344054;
+  white-space: nowrap;
 }
 
 .iv-navigation a:hover {
@@ -261,6 +325,15 @@ watch(() => route.fullPath, () => {
   border-radius: 7px;
 }
 
+.iv-navigation .iv-button:hover {
+  background: #25364f;
+  color: #fff;
+}
+
+.iv-navigation .iv-button svg {
+  flex-shrink: 0;
+}
+
 /*
 |--------------------------------------------------------------------------
 | Mobile Navigation
@@ -276,7 +349,111 @@ watch(() => route.fullPath, () => {
 
 /*
 |--------------------------------------------------------------------------
-| Responsive Design
+| Navigation Accessibility
+|--------------------------------------------------------------------------
+*/
+
+.iv-logo:focus-visible,
+.iv-navigation a:focus-visible,
+.iv-menu-toggle:focus-visible {
+  outline: 3px solid #315fc5;
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+
+.iv-menu-toggle {
+  color: #142033;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.iv-menu-toggle:hover {
+  background: #f2f4f7;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Additional Desktop Responsiveness
+|--------------------------------------------------------------------------
+|
+| Accommodates the additional website solutions and template
+| navigation links without overcrowding the platform header.
+|
+*/
+
+@media (max-width: 1300px) {
+  .iv-header-inner {
+    gap: 30px;
+    padding: 18px 30px;
+  }
+
+  .iv-navigation {
+    gap: 20px;
+  }
+
+  .iv-actions {
+    gap: 18px;
+  }
+
+  .iv-navigation .iv-button {
+    padding: 12px 17px;
+  }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Tablet Navigation
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 1150px) {
+  .iv-header-inner {
+    padding: 16px 22px;
+    justify-content: space-between;
+  }
+
+  .iv-menu-toggle {
+    display: block;
+  }
+
+  .iv-navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 25px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 20px;
+    max-height: calc(100dvh - 85px);
+    overflow-y: auto;
+    box-shadow: 0 15px 30px rgba(20, 32, 51, .08);
+  }
+
+  .iv-navigation.is-open {
+    display: flex;
+  }
+
+  .iv-actions {
+    margin-left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid #e7eaf0;
+  }
+
+  .iv-navigation .iv-button {
+    justify-content: center;
+  }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Existing Responsive Design
 |--------------------------------------------------------------------------
 */
 
@@ -328,6 +505,18 @@ watch(() => route.fullPath, () => {
   .iv-header-inner {
     padding: 14px 18px;
     gap: 20px;
+  }
+
+  .iv-navigation {
+    padding: 22px 18px;
+  }
+
+  .iv-navigation a {
+    font-size: 14px;
+  }
+
+  .iv-navigation .iv-button {
+    padding: 14px 18px;
   }
 }
 

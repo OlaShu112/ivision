@@ -8,28 +8,71 @@ const BASE = (
   import.meta.env.VITE_API_URL || '/api'
 ).replace(/\/+$/, '')
 
-const TOKEN_KEY = 'mx_token'
+const TOKEN_KEY = 'ivision_token'
+
+const LEGACY_TOKEN_KEY = 'mx_token'
 
 /*
 |--------------------------------------------------------------------------
 | Authentication Token Storage
 |--------------------------------------------------------------------------
 |
-| Preserve the existing token key to avoid
-| invalidating existing browser sessions.
+| Use the IVISION authentication token key.
+|
+| Automatically migrate existing authentication tokens
+| from the legacy storage key to preserve browser sessions.
+|
+| Remove both storage keys when clearing authentication
+| to prevent previously stored tokens from being restored.
 |
 */
 
 export const tokenStore = {
 
-  get: () =>
-    localStorage.getItem(TOKEN_KEY),
+  get: () => {
 
-  set: (token) =>
-    localStorage.setItem(TOKEN_KEY, token),
+    const token = localStorage.getItem(TOKEN_KEY)
 
-  clear: () =>
-    localStorage.removeItem(TOKEN_KEY),
+    if (token) {
+
+      localStorage.removeItem(LEGACY_TOKEN_KEY)
+
+      return token
+
+    }
+
+    const legacyToken =
+      localStorage.getItem(LEGACY_TOKEN_KEY)
+
+    if (legacyToken) {
+
+      localStorage.setItem(TOKEN_KEY, legacyToken)
+
+      localStorage.removeItem(LEGACY_TOKEN_KEY)
+
+      return legacyToken
+
+    }
+
+    return null
+
+  },
+
+  set: (token) => {
+
+    localStorage.setItem(TOKEN_KEY, token)
+
+    localStorage.removeItem(LEGACY_TOKEN_KEY)
+
+  },
+
+  clear: () => {
+
+    localStorage.removeItem(TOKEN_KEY)
+
+    localStorage.removeItem(LEGACY_TOKEN_KEY)
+
+  },
 
 }
 
