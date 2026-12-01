@@ -725,3 +725,29 @@ require __DIR__ . '/platform-finance-write.php';
 require __DIR__ . '/platform-communication.php';
 
 require __DIR__ . '/platform-system.php';
+
+/*
+|--------------------------------------------------------------------------
+| IVISION Website Template Management Routes
+|--------------------------------------------------------------------------
+*/
+
+require __DIR__ . '/website-templates.php';
+
+require __DIR__ . '/platform-international.php';
+
+/*
+|--------------------------------------------------------------------------
+| IVISION Access Management
+|--------------------------------------------------------------------------
+*/
+
+require __DIR__.'/platform-access-management.php';
+
+/*
+|--------------------------------------------------------------------------
+| IVISION Employee Onboarding Routes
+|--------------------------------------------------------------------------
+*/
+
+require __DIR__ . '/employee-onboarding.php';

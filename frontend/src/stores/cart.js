@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 
-const KEY = 'mx_cart'
+const KEY = 'ivision_cart'
+const LEGACY_KEY = 'mx_cart'
+
 const FREE_SHIPPING_OVER = 100
 const SHIPPING_FLAT = 5.95
 const MAX_QUANTITY = 10
@@ -16,11 +18,43 @@ function money(value) {
   return Math.round((Number(value) + Number.EPSILON) * 100) / 100
 }
 
+/*
+|--------------------------------------------------------------------------
+| Shopping Cart Storage Migration
+|--------------------------------------------------------------------------
+|
+| Migrate existing shopping carts from the legacy storage key
+| to the IVISION storage key without losing customer cart data.
+|
+| Existing seller identities and store associations are preserved.
+|
+*/
+
+function migrateLegacyCart() {
+  const saved = localStorage.getItem(KEY)
+
+  if (saved !== null) {
+    localStorage.removeItem(LEGACY_KEY)
+    return saved
+  }
+
+  const legacyCart = localStorage.getItem(LEGACY_KEY)
+
+  if (legacyCart !== null) {
+    localStorage.setItem(KEY, legacyCart)
+    localStorage.removeItem(LEGACY_KEY)
+
+    return legacyCart
+  }
+
+  return null
+}
+
 function load() {
   const empty = emptyCart()
 
   try {
-    const saved = localStorage.getItem(KEY)
+    const saved = migrateLegacyCart()
 
     if (!saved) return empty
 
@@ -150,6 +184,9 @@ export const useCartStore = defineStore('cart', {
             storeName: this.storeName,
           })
         )
+
+        localStorage.removeItem(LEGACY_KEY)
+
       } catch (error) {
         console.warn('Unable to save shopping cart:', error)
       }

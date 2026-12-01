@@ -22,6 +22,16 @@ return Application::configure(
     ->withMiddleware(
         function (Middleware $middleware): void {
 
+            /*
+            |--------------------------------------------------------------------------
+            | Runtime International Settings
+            |--------------------------------------------------------------------------
+            */
+
+            $middleware->api(prepend: [
+                \App\Http\Middleware\LoadInternationalSettings::class,
+            ]);
+
             $middleware->alias([
 
                 /*
@@ -62,6 +72,15 @@ return Application::configure(
 
                 'communication.permission' =>
                     \App\Http\Middleware\EnsureCommunicationPermission::class,
+
+                /*
+                |--------------------------------------------------------------------------
+                | International Management Middleware
+                |--------------------------------------------------------------------------
+                */
+
+                'international.permission' =>
+                    \App\Http\Middleware\EnsureInternationalPermission::class,
 
             ]);
         }

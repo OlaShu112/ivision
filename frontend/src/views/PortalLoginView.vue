@@ -59,7 +59,10 @@ async function login() {
     if (store?.status === 'active') {
       await router.replace('/seller')
     } else {
-      await router.replace('/open-store')
+      await router.replace({
+         name: 'open-store',
+         query: onboardingQuery(route.query)
+      })
     }
 
   } catch (err) {
@@ -174,8 +177,13 @@ async function login() {
 
       <p>New to {{ platform.branding.platform_name }}?</p>
 
-      <RouterLink to="/business/register">
-        Create Your Business Account
+      <RouterLink 
+	:to="{
+          name: 'business-register',
+          query: onboardingQuery(route.query)
+        }"
+       >
+          Create Your Business Account
       </RouterLink>
 
     </div>
