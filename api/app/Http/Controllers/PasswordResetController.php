@@ -19,6 +19,24 @@ use Throwable;
 
 class PasswordResetController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    | IVISION Password Recovery
+    |--------------------------------------------------------------------------
+    |
+    | Supports customers, sellers and existing platform administrators.
+    |
+    | Employee accounts must use the dedicated IVISION employee
+    | authentication and password recovery system.
+    |
+    */
+
+    /*
+    |--------------------------------------------------------------------------
+    | Request Password Reset
+    |--------------------------------------------------------------------------
+    */
+
     public function forgotPassword(
         Request $request,
         StoreCustomerService $customers
@@ -38,17 +56,74 @@ class PasswordResetController extends Controller
             ],
         ]);
 
+        /*
+        |--------------------------------------------------------------------------
+        | Normalise Email Address
+        |--------------------------------------------------------------------------
+        */
+
+        $email = strtolower(
+            trim($data['email'])
+        );
+
         $store = ! empty($data['store'])
             ? $customers->resolveStore($data['store'])
             : null;
 
+        /*
+        |--------------------------------------------------------------------------
+        | Employee Password Recovery Isolation
+        |--------------------------------------------------------------------------
+        |
+        | Return the same generic response to prevent disclosure
+        | of employee account existence.
+        |
+        */
+
+        $employeeExists = User::query()
+
+            ->where('email', $email)
+
+            ->where('role', 'staff')
+
+            ->exists();
+
+        if ($employeeExists) {
+
+            return response()->json([
+                'message' =>
+                    'If an account exists with this email address, a password reset link will be sent.',
+            ]);
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Existing Password Recovery
+        |--------------------------------------------------------------------------
+        */
+
         Password::sendResetLink(
-            $request->only('email'),
+
+            [
+                'email' => $email,
+            ],
 
             function (
                 User $user,
                 string $token
             ) use ($store): void {
+
+                /*
+                 * Additional protection against employee
+                 * password reset notification delivery.
+                 */
+
+                if ($user->role === 'staff') {
+
+                    return;
+
+                }
 
                 $user->notify(
                     new ResetPasswordNotification(
@@ -64,6 +139,12 @@ class PasswordResetController extends Controller
                 'If an account exists with this email address, a password reset link will be sent.',
         ]);
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Reset Account Password
+    |--------------------------------------------------------------------------
+    */
 
     public function resetPassword(
         Request $request,
@@ -99,21 +180,67 @@ class PasswordResetController extends Controller
             ],
         ]);
 
+        /*
+        |--------------------------------------------------------------------------
+        | Normalise Email Address
+        |--------------------------------------------------------------------------
+        */
+
+        $email = strtolower(
+            trim($data['email'])
+        );
+
         $store = ! empty($data['store'])
             ? $customers->resolveStore($data['store'])
             : null;
+
+        /*
+        |--------------------------------------------------------------------------
+        | Prevent Employee Password Reset
+        |--------------------------------------------------------------------------
+        */
+
+        $employeeExists = User::query()
+
+            ->where('email', $email)
+
+            ->where('role', 'staff')
+
+            ->exists();
+
+        if ($employeeExists) {
+
+            return response()->json([
+                'message' =>
+                    'The password reset link is invalid or has expired.',
+            ], 422);
+
+        }
 
         $resetUser = null;
 
         $notificationId = (string) Str::uuid();
 
+        /*
+        |--------------------------------------------------------------------------
+        | Existing Password Reset Process
+        |--------------------------------------------------------------------------
+        */
+
         $status = Password::reset(
-            $request->only(
-                'email',
-                'password',
-                'password_confirmation',
-                'token'
-            ),
+
+            [
+                'email' => $email,
+
+                'password' =>
+                    $data['password'],
+
+                'password_confirmation' =>
+                    $request->input('password_confirmation'),
+
+                'token' =>
+                    $data['token'],
+            ],
 
             function (
                 User $user,
@@ -122,23 +249,69 @@ class PasswordResetController extends Controller
 
                 DB::transaction(function () use (
                     $user,
-                    $password
+                    $password,
+                    &$resetUser
                 ) {
-                    $user->forceFill([
-                        'password' => Hash::make($password),
 
-                        'remember_token' => Str::random(60),
+                    /*
+                    |--------------------------------------------------------------------------
+                    | Lock Account and Revalidate Eligibility
+                    |--------------------------------------------------------------------------
+                    */
+
+                    $lockedUser = User::query()
+
+                        ->lockForUpdate()
+
+                        ->findOrFail($user->id);
+
+                    abort_if(
+
+                        $lockedUser->role === 'staff',
+
+                        422,
+
+                        'The password reset link is invalid or has expired.'
+
+                    );
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | Update Password
+                    |--------------------------------------------------------------------------
+                    */
+
+                    $lockedUser->forceFill([
+
+                        'password' =>
+                            Hash::make($password),
+
+                        'remember_token' =>
+                            Str::random(60),
 
                     ])->save();
 
-                    $user->tokens()->delete();
+                    /*
+                    |--------------------------------------------------------------------------
+                    | Revoke Existing Authentication Tokens
+                    |--------------------------------------------------------------------------
+                    */
+
+                    $lockedUser->tokens()->delete();
+
+                    $resetUser = $lockedUser;
+
                 });
 
-                $resetUser = $user;
-
-                event(new PasswordReset($user));
+                event(new PasswordReset($resetUser));
             }
         );
+
+        /*
+        |--------------------------------------------------------------------------
+        | Invalid or Expired Password Reset Token
+        |--------------------------------------------------------------------------
+        */
 
         if ($status !== Password::PASSWORD_RESET) {
 
@@ -147,6 +320,12 @@ class PasswordResetController extends Controller
                     'The password reset link is invalid or has expired.',
             ], 422);
         }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Password Change Security Notification
+        |--------------------------------------------------------------------------
+        */
 
         if ($resetUser instanceof User) {
 
@@ -184,6 +363,12 @@ class PasswordResetController extends Controller
                 report($exception);
             }
         }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Successful Password Reset Response
+        |--------------------------------------------------------------------------
+        */
 
         return response()->json([
             'message' =>

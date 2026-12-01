@@ -12,7 +12,8 @@ const independentLayout = computed(() =>
     'onboarding',
     'seller',
     'storefront',
-    'portal-auth'
+    'portal-auth',
+    'employee-onboarding'
   ].includes(route.meta.layout)
 )
 </script>

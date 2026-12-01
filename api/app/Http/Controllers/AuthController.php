@@ -66,6 +66,25 @@ class AuthController extends Controller
 
         $user = $request->authenticate();
 
+	/*
+|--------------------------------------------------------------------------
+| IVISION Employee Authentication Isolation
+|--------------------------------------------------------------------------
+|
+| Employee accounts must authenticate through the dedicated
+| employee portal and complete the required security checks.
+|
+*/
+
+if ($user->role === 'staff') {
+
+    abort(
+        403,
+        'Please sign in through the IVISION employee portal.'
+    );
+
+}
+
         if ($portal === 'admin' && ! $user->isAdmin()) {
             abort(403, 'Administrator access is required.');
         }
