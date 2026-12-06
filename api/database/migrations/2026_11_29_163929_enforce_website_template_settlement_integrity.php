@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -15,6 +16,7 @@ return new class extends Migration
     | Add database-level protection against duplicate
     | payments, invoices, licences and financial records.
     |
+    | Supports PostgreSQL and MariaDB.
     | Existing business records must remain unchanged.
     |
     */
@@ -26,6 +28,8 @@ return new class extends Migration
         $this->ensureRequiredTables();
 
         $this->ensureNoDuplicateRecords();
+
+        $driver = DB::connection()->getDriverName();
 
         /*
         |--------------------------------------------------------------------------
@@ -92,57 +96,21 @@ return new class extends Migration
 
         /*
         |--------------------------------------------------------------------------
-        | Scoped Website Template Financial Uniqueness
+        | Generated Financial Settlement Columns
         |--------------------------------------------------------------------------
         |
-        | Generated values apply exclusively to website
-        | template revenue and initial processing fees.
+        | These generated columns identify only the initial
+        | website-template revenue and processing-fee records.
         |
-        | Other financial transaction types return NULL
+        | All unrelated financial transaction types return NULL
         | and remain unaffected by the unique indexes.
         |
         */
 
-        if (!Schema::hasColumn(
-            'platform_transactions',
-            'wt_settlement_revenue_purchase_id'
-        )) {
-            DB::statement("
-                ALTER TABLE platform_transactions
-                ADD COLUMN
-                    wt_settlement_revenue_purchase_id
-                    BIGINT UNSIGNED
-                    GENERATED ALWAYS AS (
-                        CASE
-                            WHEN source_type =
-                                'website_template_purchase'
-                            AND type = 'service_payment'
-                            THEN source_id
-                            ELSE NULL
-                        END
-                    ) PERSISTENT
-            ");
-        }
-
-        if (!Schema::hasColumn(
-            'platform_transactions',
-            'wt_settlement_fee_purchase_id'
-        )) {
-            DB::statement("
-                ALTER TABLE platform_transactions
-                ADD COLUMN
-                    wt_settlement_fee_purchase_id
-                    BIGINT UNSIGNED
-                    GENERATED ALWAYS AS (
-                        CASE
-                            WHEN source_type =
-                                'website_template_purchase'
-                            AND type = 'processing_fee'
-                            THEN source_id
-                            ELSE NULL
-                        END
-                    ) PERSISTENT
-            ");
+        if ($driver === 'pgsql') {
+            $this->addPostgreSqlSettlementColumns();
+        } else {
+            $this->addMariaDbSettlementColumns();
         }
 
         /*
@@ -190,36 +158,145 @@ return new class extends Migration
 
     /*
     |--------------------------------------------------------------------------
+    | PostgreSQL Generated Columns
+    |--------------------------------------------------------------------------
+    */
+
+    private function addPostgreSqlSettlementColumns(): void
+    {
+        if (!Schema::hasColumn(
+            'platform_transactions',
+            'wt_settlement_revenue_purchase_id'
+        )) {
+            DB::statement("
+                ALTER TABLE platform_transactions
+                ADD COLUMN wt_settlement_revenue_purchase_id BIGINT
+                GENERATED ALWAYS AS (
+                    CASE
+                        WHEN source_type = 'website_template_purchase'
+                        AND type = 'service_payment'
+                        THEN source_id::BIGINT
+                        ELSE NULL
+                    END
+                ) STORED
+            ");
+        }
+
+        if (!Schema::hasColumn(
+            'platform_transactions',
+            'wt_settlement_fee_purchase_id'
+        )) {
+            DB::statement("
+                ALTER TABLE platform_transactions
+                ADD COLUMN wt_settlement_fee_purchase_id BIGINT
+                GENERATED ALWAYS AS (
+                    CASE
+                        WHEN source_type = 'website_template_purchase'
+                        AND type = 'processing_fee'
+                        THEN source_id::BIGINT
+                        ELSE NULL
+                    END
+                ) STORED
+            ");
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | MariaDB Generated Columns
+    |--------------------------------------------------------------------------
+    */
+
+    private function addMariaDbSettlementColumns(): void
+    {
+        if (!Schema::hasColumn(
+            'platform_transactions',
+            'wt_settlement_revenue_purchase_id'
+        )) {
+            DB::statement("
+                ALTER TABLE platform_transactions
+                ADD COLUMN wt_settlement_revenue_purchase_id
+                BIGINT UNSIGNED
+                GENERATED ALWAYS AS (
+                    CASE
+                        WHEN source_type = 'website_template_purchase'
+                        AND type = 'service_payment'
+                        THEN source_id
+                        ELSE NULL
+                    END
+                ) PERSISTENT
+            ");
+        }
+
+        if (!Schema::hasColumn(
+            'platform_transactions',
+            'wt_settlement_fee_purchase_id'
+        )) {
+            DB::statement("
+                ALTER TABLE platform_transactions
+                ADD COLUMN wt_settlement_fee_purchase_id
+                BIGINT UNSIGNED
+                GENERATED ALWAYS AS (
+                    CASE
+                        WHEN source_type = 'website_template_purchase'
+                        AND type = 'processing_fee'
+                        THEN source_id
+                        ELSE NULL
+                    END
+                ) PERSISTENT
+            ");
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
     | Database Compatibility
     |--------------------------------------------------------------------------
     */
 
     private function ensureSupportedDatabase(): void
     {
-        if (
-            DB::connection()->getDriverName()
-                !== 'mysql'
-        ) {
-            throw new RuntimeException(
-                'This migration requires a compatible MariaDB database.'
+        $driver = DB::connection()->getDriverName();
+
+        if ($driver === 'pgsql') {
+            $result = DB::selectOne(
+                'SELECT version() AS database_version'
             );
+
+            $version = (string) (
+                $result->database_version ?? ''
+            );
+
+            if (stripos($version, 'PostgreSQL') === false) {
+                throw new RuntimeException(
+                    'A compatible PostgreSQL database is required.'
+                );
+            }
+
+            return;
         }
 
-        $result = DB::selectOne(
-            'SELECT VERSION() AS database_version'
-        );
-
-        $version = (string) (
-            $result->database_version ?? ''
-        );
-
-        if (
-            stripos($version, 'MariaDB') === false
-        ) {
-            throw new RuntimeException(
-                'The generated financial indexes require MariaDB compatibility review.'
+        if ($driver === 'mysql') {
+            $result = DB::selectOne(
+                'SELECT VERSION() AS database_version'
             );
+
+            $version = (string) (
+                $result->database_version ?? ''
+            );
+
+            if (stripos($version, 'MariaDB') === false) {
+                throw new RuntimeException(
+                    'This migration requires MariaDB or PostgreSQL.'
+                );
+            }
+
+            return;
         }
+
+        throw new RuntimeException(
+            'This migration supports PostgreSQL and MariaDB only.'
+        );
     }
 
     /*
@@ -292,7 +369,7 @@ return new class extends Migration
 
         /*
          * A purchase must not have multiple revenue
-         * or initial processing fee records, even
+         * or initial processing-fee records, even
          * across different payment environments.
          */
 
@@ -350,9 +427,17 @@ return new class extends Migration
         string $table,
         string $index
     ): bool {
-        return DB::table(
-            'information_schema.STATISTICS'
-        )
+        $driver = DB::connection()->getDriverName();
+
+        if ($driver === 'pgsql') {
+            return DB::table('pg_indexes')
+                ->whereRaw('schemaname = current_schema()')
+                ->where('tablename', $table)
+                ->where('indexname', $index)
+                ->exists();
+        }
+
+        return DB::table('information_schema.STATISTICS')
             ->where(
                 'TABLE_SCHEMA',
                 DB::connection()->getDatabaseName()

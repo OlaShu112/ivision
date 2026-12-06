@@ -10,9 +10,12 @@ return [
 
     'currency' => 'gbp',
 
-    'default_livemode' => false,
+    'default_livemode' => env('FINANCE_LIVEMODE', false),
 
-    'live_operations_enabled' => false,
+    'live_operations_enabled' => env(
+        'FINANCE_LIVE_OPERATIONS_ENABLED',
+        false
+    ),
 
     /*
     |--------------------------------------------------------------------------
@@ -92,6 +95,14 @@ return [
     */
 
     'route_permissions' => [
+
+        'admin.finance.environment.show'
+            => 'finance.view',
+
+
+        'admin.finance.settings.show'
+            => 'finance.settings.manage',
+
 
         // Dashboard
 

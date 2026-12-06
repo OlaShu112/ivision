@@ -738,6 +738,15 @@ require __DIR__ . '/platform-international.php';
 
 /*
 |--------------------------------------------------------------------------
+| IVISION Marketplace Management
+|--------------------------------------------------------------------------
+*/
+
+require __DIR__ . '/platform-marketplace.php';
+
+
+/*
+|--------------------------------------------------------------------------
 | IVISION Access Management
 |--------------------------------------------------------------------------
 */
@@ -751,3 +760,55 @@ require __DIR__.'/platform-access-management.php';
 */
 
 require __DIR__ . '/employee-onboarding.php';
+
+/*
+|--------------------------------------------------------------------------
+| IVISION Employee Authentication Routes
+|--------------------------------------------------------------------------
+*/
+
+require __DIR__ . '/employee-authentication.php';
+
+/*
+|--------------------------------------------------------------------------
+| IVISION Subscription Payment Webhook
+|--------------------------------------------------------------------------
+*/
+
+Route::post(
+    '/stripe/subscription-webhook',
+    \App\Http\Controllers\StripeSubscriptionWebhookController::class
+)->name('stripe.subscription.webhook');
+
+
+/*
+|--------------------------------------------------------------------------
+| IVISION Seller Subscription Selection
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth:sanctum', 'throttle:10,1'])
+    ->post(
+        '/my-store/subscription/select',
+        [
+            \App\Http\Controllers\Seller\SubscriptionSelectionController::class,
+            'store',
+        ]
+    )
+    ->name('seller.subscription.select');
+
+
+
+/*
+|--------------------------------------------------------------------------
+| IVISION Business Subscription Checkout
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware([
+    'auth:sanctum',
+    'throttle:5,1',
+])->post(
+    '/my-store/subscription/checkout',
+    [\App\Http\Controllers\Seller\SubscriptionCheckoutController::class, 'store']
+)->name('seller.subscription.checkout');

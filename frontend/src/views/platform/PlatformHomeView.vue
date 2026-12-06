@@ -296,7 +296,7 @@ const websiteCapabilities = [
 |
 */
 
-const websiteTemplates = [
+const templateConcepts = [
   {
     key: 'classic',
     image: '/images/templates/ivision-classic.png',
@@ -377,38 +377,56 @@ const websiteTemplates = [
 |--------------------------------------------------------------------------
 */
 
-const plans = [
-  {
-    name: 'Starter',
-    description: 'For new and small businesses.',
-    features: [
-      'Independent online store',
-      'Product management',
-      'Order management',
-      'Customer management'
-    ]
-  },
-  {
-    name: 'Professional',
-    description: 'For established and growing businesses.',
-    features: [
-      'Everything in Starter',
-      'Advanced analytics',
-      'Custom domain support',
-      'Marketing and staff tools'
-    ]
-  },
-  {
-    name: 'Enterprise',
-    description: 'For businesses with advanced requirements.',
-    features: [
-      'Everything in Professional',
-      'Advanced integrations',
-      'AI business tools',
-      'Priority support'
-    ]
+const plans = ref([])
+const plansLoading = ref(true)
+const plansError = ref('')
+
+function formatPlanPrice(amount, currency = 'GBP') {
+  if (amount === null || amount === undefined) {
+    return 'Not available'
   }
-]
+
+  return new Intl.NumberFormat('en-GB', {
+    style: 'currency',
+    currency: currency.toUpperCase()
+  }).format(Number(amount) / 100)
+}
+
+async function loadSubscriptionPlans() {
+  plansLoading.value = true
+  plansError.value = ''
+
+  try {
+    const response = await api(
+      '/platform/subscription-plans'
+    )
+
+    const data = response?.data ?? response
+
+    if (!Array.isArray(data)) {
+      throw new Error('Invalid subscription catalogue.')
+    }
+
+    plans.value = data.map(plan => ({
+      ...plan,
+      features: Array.isArray(plan.features)
+        ? plan.features.filter(
+            feature => typeof feature === 'string'
+          )
+        : []
+    }))
+
+  } catch (error) {
+    plans.value = []
+    plansError.value =
+      'Subscription plans are temporarily unavailable.'
+
+  } finally {
+    plansLoading.value = false
+  }
+}
+
+onMounted(loadSubscriptionPlans)
 
 /*
 |--------------------------------------------------------------------------
@@ -464,6 +482,98 @@ const faqs = [
 | Illustrative Dashboard Data
 |--------------------------------------------------------------------------
 */
+
+
+/*
+|--------------------------------------------------------------------------
+| Public Website Template Catalogue
+|--------------------------------------------------------------------------
+*/
+
+const publishedTemplates = ref([])
+const templatesLoading = ref(true)
+const templatesError = ref('')
+
+const websiteTemplates = computed(() =>
+  templateConcepts.map(concept => {
+
+    const record = publishedTemplates.value.find(item =>
+      item.name?.toLowerCase() === concept.name.toLowerCase()
+    )
+
+    if (!record) {
+      return {
+        ...concept,
+        status: templatesLoading.value
+          ? 'Checking availability'
+          : templatesError.value
+            ? 'Availability unverified'
+            : concept.status,
+        priceLabel: null
+      }
+    }
+
+    return {
+      ...concept,
+
+      id: record.id,
+      slug: record.slug,
+
+      name: record.name || concept.name,
+
+      category:
+        record.category || concept.category,
+
+      description:
+        record.short_description || concept.description,
+
+      image:
+        record.preview_image || concept.image,
+
+      status:
+        record.is_available
+          ? 'Catalogue published'
+          : 'Coming soon',
+
+      priceLabel: null
+    }
+  })
+)
+
+async function loadWebsiteTemplates() {
+  templatesLoading.value = true
+  templatesError.value = ''
+
+  try {
+    const response = await api(
+      '/website-templates',
+      {
+        params: {
+          per_page: 50
+        }
+      }
+    )
+
+    const data = response?.data ?? response
+
+    if (!Array.isArray(data)) {
+      throw new Error('Invalid website template catalogue.')
+    }
+
+    publishedTemplates.value = data
+
+  } catch (error) {
+    publishedTemplates.value = []
+
+    templatesError.value =
+      'Template availability is temporarily unavailable.'
+
+  } finally {
+    templatesLoading.value = false
+  }
+}
+
+onMounted(loadWebsiteTemplates)
 
 const bars = [22, 35, 28, 45, 38, 58, 49, 68, 56, 79, 67, 92]
 </script>
@@ -955,6 +1065,18 @@ const bars = [22, 35, 28, 45, 38, 58, 49, 68, 56, 79, 67, 92]
 
         </div>
 
+        <p v-if="templatesError" role="alert">
+          {{ templatesError }}
+
+          <button
+            type="button"
+            class="iv-secondary"
+            @click="loadWebsiteTemplates"
+          >
+            Retry
+          </button>
+        </p>
+
         <div class="iv-template-grid">
 
           <article
@@ -1062,7 +1184,9 @@ const bars = [22, 35, 28, 45, 38, 58, 49, 68, 56, 79, 67, 92]
 
                 <span class="iv-template-concept-label">
                   <LayoutTemplate :size="14" />
-                  Design concept
+                  {{ template.id
+                    ? 'IVISION Template'
+                    : 'Design concept' }}
                 </span>
 
               </div>
@@ -1141,9 +1265,8 @@ const bars = [22, 35, 28, 45, 38, 58, 49, 68, 56, 79, 67, 92]
           <h2>Choose the right plan for your business</h2>
 
           <p>
-            Proposed subscription packages.
-            Pricing and availability will be confirmed
-            before paid subscriptions launch.
+            Explore subscription plans configured for your business.
+            Paid subscription activation is subject to availability.
           </p>
 
         </div>
@@ -1171,7 +1294,26 @@ const bars = [22, 35, 28, 45, 38, 58, 49, 68, 56, 79, 67, 92]
           </RouterLink>
         </div>
 
-        <div class="iv-pricing-grid">
+        <p v-if="plansLoading" role="status">
+          Loading subscription plans...
+        </p>
+
+        <p v-else-if="plansError" role="alert">
+          {{ plansError }}
+          <button
+            type="button"
+            class="iv-secondary"
+            @click="loadSubscriptionPlans"
+          >
+            Retry
+          </button>
+        </p>
+
+        <p v-else-if="!plans.length">
+          Subscription plans will be available soon.
+        </p>
+
+        <div v-else class="iv-pricing-grid">
 
           <article
             v-for="plan in plans"
@@ -1184,8 +1326,25 @@ const bars = [22, 35, 28, 45, 38, 58, 49, 68, 56, 79, 67, 92]
             <p>{{ plan.description }}</p>
 
             <div class="iv-plan-price">
-              Coming soon
+              {{
+                formatPlanPrice(
+                  plan.monthly_price_minor,
+                  plan.currency
+                )
+              }}
+              <small v-if="plan.monthly_price_minor != null">
+                / month
+              </small>
             </div>
+
+            <p v-if="plan.annual_price_minor != null">
+              {{
+                formatPlanPrice(
+                  plan.annual_price_minor,
+                  plan.currency
+                )
+              }} / year
+            </p>
 
             <ul>
               <li

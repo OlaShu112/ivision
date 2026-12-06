@@ -14,6 +14,15 @@
 
 return [
 
+    /*
+    |--------------------------------------------------------------------------
+    | IVISION Marketplace Management Permissions
+    |--------------------------------------------------------------------------
+    */
+
+    'marketplace' => (require __DIR__ . '/marketplace.php')['permissions'],
+
+
     'dashboard' => [
 
         'dashboard.view' => 'View dashboard',

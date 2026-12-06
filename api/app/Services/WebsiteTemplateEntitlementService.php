@@ -5574,4 +5574,75 @@ class WebsiteTemplateEntitlementService
         ];
     }
 
+
+    /*
+    |--------------------------------------------------------------------------
+    | Subscription Template Entitlement Synchronisation
+    |--------------------------------------------------------------------------
+    */
+
+    public function synchroniseSubscriptionEntitlements(
+        StoreSubscription $subscription
+    ): array {
+        $subscription->refresh();
+
+        $store = Store::query()
+            ->findOrFail($subscription->store_id);
+
+        $access = app(
+            SubscriptionLifecycleService::class
+        )->dashboardAccess($store);
+
+        if (
+            $store->is_main
+            || $access['allowed'] !== true
+            || $subscription->status !== 'active'
+            || !$subscription->current_period_end
+            || $subscription->current_period_end->isPast()
+            || !$this->getPaymentMode()
+        ) {
+            return [];
+        }
+
+        $latestSubscription = StoreSubscription::query()
+            ->where('store_id', $store->id)
+            ->latest('id')
+            ->first();
+
+        if ($latestSubscription?->id !== $subscription->id) {
+            return [];
+        }
+
+        $owner = User::query()
+            ->findOrFail($store->user_id);
+
+        $inclusions = SubscriptionPlanTemplate::query()
+            ->where(
+                'subscription_plan_id',
+                $subscription->subscription_plan_id
+            )
+            ->where('is_active', true)
+            ->where('is_included', true)
+            ->get();
+
+        $licenses = [];
+
+        foreach ($inclusions as $inclusion) {
+            if (!$inclusion->isAvailable()) {
+                continue;
+            }
+
+            $license = $this->grantSubscriptionLicense(
+                $store->id,
+                $inclusion->website_template_id,
+                $subscription->id,
+                $owner
+            );
+
+            $licenses[] = $license->id;
+        }
+
+        return $licenses;
+    }
+
 }

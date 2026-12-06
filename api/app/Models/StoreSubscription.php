@@ -16,6 +16,11 @@ class StoreSubscription extends Model
 
         'stripe_customer_id',
         'stripe_subscription_id',
+        'stripe_checkout_session_id',
+        'checkout_attempt_key',
+        'checkout_attempted_at',
+        'checkout_expires_at',
+
 
         'status',
         'billing_interval',
@@ -42,6 +47,9 @@ class StoreSubscription extends Model
     ];
 
     protected $casts = [
+        'checkout_attempted_at' => 'datetime',
+        'checkout_expires_at' => 'datetime',
+
         'trial_ends_at' => 'datetime',
         'current_period_start' => 'datetime',
         'current_period_end' => 'datetime',

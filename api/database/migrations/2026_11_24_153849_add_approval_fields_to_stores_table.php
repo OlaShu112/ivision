@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -9,17 +10,53 @@ return new class extends Migration
 {
     public function up(): void
     {
-        DB::statement("
-            ALTER TABLE stores
-            MODIFY COLUMN status
-            ENUM(
-                'pending',
-                'active',
-                'suspended',
-                'rejected'
-            )
-            NOT NULL DEFAULT 'pending'
-        ");
+        /*
+        |--------------------------------------------------------------------------
+        | Update Store Status Values
+        |--------------------------------------------------------------------------
+        */
+
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement("
+                ALTER TABLE stores
+                DROP CONSTRAINT IF EXISTS stores_status_check
+            ");
+
+            DB::statement("
+                ALTER TABLE stores
+                ALTER COLUMN status DROP DEFAULT
+            ");
+
+            DB::statement("
+                ALTER TABLE stores
+                ALTER COLUMN status TYPE VARCHAR(20)
+                USING status::text
+            ");
+
+            DB::statement("
+                ALTER TABLE stores
+                ALTER COLUMN status SET DEFAULT 'pending'
+            ");
+
+        } elseif (DB::getDriverName() === 'mysql') {
+            DB::statement("
+                ALTER TABLE stores
+                MODIFY COLUMN status
+                ENUM(
+                    'pending',
+                    'active',
+                    'suspended',
+                    'rejected'
+                )
+                NOT NULL DEFAULT 'pending'
+            ");
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Add Store Approval and Moderation Fields
+        |--------------------------------------------------------------------------
+        */
 
         Schema::table('stores', function (Blueprint $table) {
 
@@ -62,6 +99,12 @@ return new class extends Migration
 
     public function down(): void
     {
+        /*
+        |--------------------------------------------------------------------------
+        | Protect Existing Rejected Store Records
+        |--------------------------------------------------------------------------
+        */
+
         if (
             DB::table('stores')
                 ->where('status', 'rejected')
@@ -71,6 +114,12 @@ return new class extends Migration
                 'Cannot roll back while rejected stores exist.'
             );
         }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Remove Approval and Moderation Fields
+        |--------------------------------------------------------------------------
+        */
 
         Schema::table('stores', function (Blueprint $table) {
 
@@ -93,15 +142,49 @@ return new class extends Migration
             ]);
         });
 
-        DB::statement("
-            ALTER TABLE stores
-            MODIFY COLUMN status
-            ENUM(
-                'pending',
-                'active',
-                'suspended'
-            )
-            NOT NULL DEFAULT 'pending'
-        ");
+        /*
+        |--------------------------------------------------------------------------
+        | Restore Original Status Definition
+        |--------------------------------------------------------------------------
+        */
+
+        if (DB::getDriverName() === 'pgsql') {
+
+            DB::statement("
+                ALTER TABLE stores
+                ALTER COLUMN status TYPE VARCHAR(20)
+                USING status::text
+            ");
+
+            DB::statement("
+                ALTER TABLE stores
+                ADD CONSTRAINT stores_status_check
+                CHECK (
+                    status IN (
+                        'pending',
+                        'active',
+                        'suspended'
+                    )
+                )
+            ");
+
+            DB::statement("
+                ALTER TABLE stores
+                ALTER COLUMN status SET DEFAULT 'pending'
+            ");
+
+        } elseif (DB::getDriverName() === 'mysql') {
+
+            DB::statement("
+                ALTER TABLE stores
+                MODIFY COLUMN status
+                ENUM(
+                    'pending',
+                    'active',
+                    'suspended'
+                )
+                NOT NULL DEFAULT 'pending'
+            ");
+        }
     }
 };

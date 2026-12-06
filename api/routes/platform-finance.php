@@ -182,3 +182,47 @@ Route::middleware([
             ->middleware('throttle:10,1')
             ->name('reconciliation.audit');
     });
+
+
+/*
+|--------------------------------------------------------------------------
+| IVISION Finance Settings
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware([
+    'auth:sanctum',
+    'admin',
+    'throttle:60,1',
+    'finance.permission',
+])
+    ->get(
+        'admin/finance/settings',
+        [
+            \App\Http\Controllers\Admin\FinanceSettingsController::class,
+            'show',
+        ]
+    )
+    ->name('admin.finance.settings.show');
+
+
+/*
+|--------------------------------------------------------------------------
+| IVISION Finance Environment
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware([
+    'auth:sanctum',
+    'admin',
+    'throttle:60,1',
+    'finance.permission',
+])
+    ->get(
+        'admin/finance/environment',
+        [
+            \App\Http\Controllers\Admin\FinanceEnvironmentController::class,
+            'show',
+        ]
+    )
+    ->name('admin.finance.environment.show');

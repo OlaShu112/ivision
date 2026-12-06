@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\Coupon;
 use App\Models\Store;
 use App\Models\ProductVariant;
 use App\Services\StripeCheckout;
@@ -234,11 +235,16 @@ class OrderController extends Controller
          * discount validation is fully implemented.
          */
 
-        if (! empty($data['coupon_code'])) {
+        $data['coupon_code'] = strtoupper(
+            trim((string) ($data['coupon_code'] ?? ''))
+        );
 
+        if (
+            $data['coupon_code'] !== '' &&
+            ! config('marketplace.coupon_checkout_enabled', false)
+        ) {
             throw ValidationException::withMessages([
-                'coupon_code' =>
-                    'Coupon checkout is not yet configured.',
+                'coupon_code' => 'Coupon checkout is currently unavailable.',
             ]);
         }
 
@@ -420,8 +426,52 @@ class OrderController extends Controller
                     ? 0
                     : self::UK_DELIVERY_PENCE;
 
+            $discountPence = 0;
+            $coupon = null;
+
+            if ($data['coupon_code'] !== '') {
+                $coupon = Coupon::query()
+                    ->where('code', $data['coupon_code'])
+                    ->lockForUpdate()
+                    ->first();
+
+                if (! $coupon) {
+                    throw ValidationException::withMessages([
+                        'coupon_code' => 'Invalid promotion code.',
+                    ]);
+                }
+
+                [$discount, $reason] = $coupon->discountFor(
+                    $subtotalPence / 100
+                );
+
+                if ($discount === null) {
+                    throw ValidationException::withMessages([
+                        'coupon_code' => $reason,
+                    ]);
+                }
+
+                $discountPence = (int) round($discount * 100);
+
+                if (
+                    $discountPence <= 0 ||
+                    $discountPence > $subtotalPence
+                ) {
+                    throw ValidationException::withMessages([
+                        'coupon_code' => 'Invalid discount amount.',
+                    ]);
+                }
+            }
+
             $totalPence =
-                $subtotalPence + $shippingPence;
+                $subtotalPence - $discountPence + $shippingPence;
+
+            if ($totalPence < 30) {
+                throw ValidationException::withMessages([
+                    'coupon_code' =>
+                        'The final order total must be at least £0.30.',
+                ]);
+            }
 
             /*
              * 12. Create the order.
@@ -446,13 +496,13 @@ class OrderController extends Controller
 
                 'subtotal' => $subtotalPence / 100,
 
-                'discount' => 0,
+                'discount' => $discountPence / 100,
 
                 'shipping' => $shippingPence / 100,
 
                 'total' => $totalPence / 100,
 
-                'coupon_code' => null,
+                'coupon_code' => $coupon?->code,
 
                 'shipping_address' =>
                     $data['shipping_address'],
@@ -474,6 +524,18 @@ class OrderController extends Controller
 
                 $variants->get($variantId)
                     ->decrement('stock', $quantity);
+            }
+
+            if ($coupon) {
+                $coupon->increment('used_count');
+
+                DB::table('marketplace_coupon_reservations')->insert([
+                    'coupon_id' => $coupon->id,
+                    'order_id' => $order->id,
+                    'status' => 'reserved',
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
             }
 
             return $order->load([

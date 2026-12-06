@@ -16,6 +16,19 @@ class FinanceFilterRequest extends FormRequest
     {
         $values = [];
 
+        /*
+        |--------------------------------------------------------------------------
+        | IVISION Financial Environment
+        |--------------------------------------------------------------------------
+        */
+
+        if (!$this->has('livemode')) {
+            $values['livemode'] = (bool) config(
+                'finance.default_livemode',
+                false
+            );
+        }
+
         foreach (['livemode', 'reconciled'] as $field) {
 
             if ($this->has($field)) {

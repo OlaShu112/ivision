@@ -1,0 +1,257 @@
+.product-page {
+  display: grid;
+  gap: 24px;
+  color: #172033;
+  min-width: 0;
+}
+
+.product-page * {
+  box-sizing: border-box;
+}
+
+.product-page .pm-header,
+.product-page .pm-section-header,
+.product-page .pm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.product-page h2,
+.product-page h3 {
+  margin: 0;
+  color: #172033;
+}
+
+.product-page h2 {
+  font-size: 24px;
+  font-weight: 650;
+}
+
+.product-page h3 {
+  font-size: 16px;
+}
+
+.product-page p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.product-page .pm-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.product-page .pm-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.product-page .pm-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.product-page .pm-stat-value {
+  font-size: 28px;
+  font-weight: 650;
+  margin: 12px 0 4px;
+}
+
+.product-page .pm-stat-label {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.product-page .pm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.product-page .pm-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.product-page label {
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.product-page input,
+.product-page select,
+.product-page textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+}
+
+.product-page input:focus,
+.product-page select:focus,
+.product-page textarea:focus {
+  outline: 2px solid #94a3b8;
+  outline-offset: 1px;
+}
+
+.product-page .pm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.product-page .pm-primary {
+  background: #172033;
+  color: #fff;
+  border-color: #172033;
+}
+
+.product-page .pm-danger {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.product-page button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.product-page .pm-table-wrapper {
+  overflow-x: auto;
+}
+
+.product-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.product-page th {
+  padding: 13px;
+  text-align: left;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.product-page td {
+  padding: 15px 13px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.product-page .pm-empty {
+  padding: 48px 16px;
+  text-align: center;
+  color: #64748b;
+}
+
+.product-page .pm-error {
+  padding: 14px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.product-page .pm-notice {
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #475569;
+  font-size: 13px;
+}
+
+.product-page .pm-product-name {
+  font-weight: 600;
+  color: #172033;
+}
+
+.product-page .pm-muted {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.product-page .pm-image {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 7px;
+  background: #f1f5f9;
+}
+
+.product-page .pm-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-page .pm-full {
+  grid-column: 1 / -1;
+}
+
+.product-page .pm-data-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.product-page .pm-data-row span:first-child {
+  color: #64748b;
+}
+
+@media (max-width: 1000px) {
+  .product-page .pm-stats,
+  .product-page .pm-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .product-page .pm-stats,
+  .product-page .pm-filters,
+  .product-page .pm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-page .pm-card {
+    padding: 15px;
+  }
+}

@@ -4,6 +4,56 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Restricted Employee Marketplace Routes
+    |--------------------------------------------------------------------------
+    */
+
+    'employee_marketplace_routes' => [
+
+        'admin.marketplace.overview' =>
+            'marketplace.overview.view',
+
+        'admin.marketplace.merchants.index' =>
+            'marketplace.merchants.view',
+
+        'admin.marketplace.merchants.statistics' =>
+            'marketplace.merchants.view',
+
+        'admin.marketplace.merchants.categories' =>
+            'marketplace.merchants.view',
+
+        'admin.marketplace.merchants.capabilities' =>
+            'marketplace.merchants.view',
+
+        'admin.marketplace.merchants.show' =>
+            'marketplace.merchants.view',
+
+        'admin.marketplace.merchants.profile' =>
+            'marketplace.merchants.view',
+
+        'admin.marketplace.merchants.verification.index' =>
+            'marketplace.merchants.verification.view',
+
+        'admin.marketplace.merchants.verification.show' =>
+            'marketplace.merchants.verification.view',
+
+        'admin.marketplace.merchants.verification.approve' =>
+            'marketplace.merchants.verification.review',
+
+        'admin.marketplace.merchants.verification.reject' =>
+            'marketplace.merchants.verification.review',
+
+        'admin.marketplace.merchant-verification.queue' =>
+            'marketplace.merchants.verification.view',
+
+        'admin.marketplace.merchant-verification.statistics' =>
+            'marketplace.merchants.verification.view',
+
+    ],
+
+
+    /*
+    |--------------------------------------------------------------------------
     | IVISION Access Management
     |--------------------------------------------------------------------------
     */
@@ -245,6 +295,11 @@ return [
         'orders' => [
             'label' => 'Order Management',
             'sort_order' => 70,
+        ],
+
+        'marketplace' => [
+            'label' => 'Marketplace Management',
+            'sort_order' => 85,
         ],
 
         'products' => [

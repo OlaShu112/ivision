@@ -132,10 +132,10 @@ const sections = [
         paths: ['/admin/orders'],
       },
       {
-        label: 'Products',
+        label: 'Marketplace',
         icon: Package,
-        to: '/admin/manage?tab=products',
-        paths: ['/admin/products'],
+        to: '/admin/marketplace/overview',
+        paths: ['/admin/marketplace'],
       },
       {
         label: 'Subscriptions',

@@ -15,7 +15,7 @@ const year = new Date().getFullYear()
           </RouterLink>
 
           <p>
-            Intelligent commerce technology for
+            Intelligent digital technology for
             ambitious businesses. Build, manage
             and grow your business on one platform.
           </p>
@@ -60,7 +60,7 @@ const year = new Date().getFullYear()
         </span>
 
         <span>
-          Intelligent Commerce Technology
+          Intelligent Digital Technology
         </span>
       </div>
 

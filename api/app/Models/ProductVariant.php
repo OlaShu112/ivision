@@ -26,6 +26,8 @@ class ProductVariant extends Model
      * Cast database attributes to appropriate types.
      */
     protected $casts = [
+        'attributes' => 'array',
+        'low_stock_threshold' => 'integer',
         'product_id' => 'integer',
         'size_ml' => 'integer',
         'price' => 'decimal:2',

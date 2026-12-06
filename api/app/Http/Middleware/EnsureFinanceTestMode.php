@@ -21,10 +21,21 @@ class EnsureFinanceTestMode
             ],
         ]);
 
+        $livemode = $request->boolean(
+            'livemode',
+            false
+        );
+
         abort_if(
-            $request->boolean('livemode'),
+            $livemode &&
+            !config('finance.live_operations_enabled', false),
             403,
             'Live financial operations are not enabled.'
+        );
+
+        $request->attributes->set(
+            'finance_livemode',
+            $livemode
         );
 
         return $next($request);

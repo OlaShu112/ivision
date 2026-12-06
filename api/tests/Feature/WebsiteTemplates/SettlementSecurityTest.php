@@ -26,7 +26,7 @@ class SettlementSecurityTest extends TestCase
         );
 
         $this->assertSame(
-            'ivision_settlement_testing',
+            'ivision_testing',
             DB::connection()->getDatabaseName()
         );
     }

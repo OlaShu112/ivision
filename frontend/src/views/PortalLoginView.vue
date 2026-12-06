@@ -34,6 +34,38 @@ const heading = computed(() =>
     : 'Business Sign In'
 )
 
+/*
+|--------------------------------------------------------------------------
+| Preserve Business Onboarding Query
+|--------------------------------------------------------------------------
+*/
+
+function onboardingQuery(query = {}) {
+  const allowedKeys = [
+    'plan',
+    'billing',
+    'interval',
+    'currency',
+    'template',
+  ]
+
+  const result = {}
+
+  for (const key of allowedKeys) {
+    const value = query[key]
+
+    if (
+      typeof value === 'string' &&
+      value.trim() !== '' &&
+      value.length <= 150
+    ) {
+      result[key] = value
+    }
+  }
+
+  return result
+}
+
 async function login() {
   if (loading.value) return
 
@@ -56,7 +88,13 @@ async function login() {
 
     const store = response?.store
 
-    if (store?.status === 'active') {
+    if (
+      store?.status === 'active' &&
+      (
+        !response?.subscription ||
+        response.subscription.access_allowed === true
+      )
+    ) {
       await router.replace('/seller')
     } else {
       await router.replace({

@@ -94,6 +94,14 @@ class StripeWebhookController extends Controller
 
         $session = $event->data->object;
 
+        // Subscription payments use a dedicated webhook.
+        if (($session->mode ?? null) === 'subscription') {
+            return response()->json([
+                'received' => true,
+            ]);
+        }
+
+
         try {
 
             DB::transaction(function () use (
@@ -322,6 +330,8 @@ class StripeWebhookController extends Controller
          */
 
         $order->markPaid($paymentIntent);
+
+        $ledger->recordSale($order);
 
         /*
          * Refresh the order after payment confirmation.

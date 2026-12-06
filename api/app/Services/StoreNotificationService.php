@@ -72,15 +72,7 @@ class StoreNotificationService
             'Your Business Is Approved | IVISION'
         );
 
-        if ($firstApproval) {
 
-            $this->notifyOwner(
-                $store,
-                "store:{$store->id}:welcome",
-                'seller_welcome',
-                'Welcome to IVISION for Business!'
-            );
-        }
     }
 
     /**
@@ -158,4 +150,26 @@ class StoreNotificationService
             storeId: $store->id
         );
     }
+
+    /**
+     * Send the welcome email after verified subscription activation.
+     */
+    public function subscriptionActivated(Store $store): void
+    {
+        $access = app(
+            SubscriptionLifecycleService::class
+        )->dashboardAccess($store);
+
+        if ($access['allowed'] !== true || $store->is_main) {
+            return;
+        }
+
+        $this->notifyOwner(
+            $store,
+            "store:{$store->id}:welcome",
+            'seller_welcome',
+            'Welcome to IVISION for Business!'
+        );
+    }
+
 }

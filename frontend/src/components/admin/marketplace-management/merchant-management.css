@@ -1,0 +1,333 @@
+.merchant-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #172033;
+}
+
+.merchant-page *,
+.merchant-page *::before,
+.merchant-page *::after {
+  box-sizing: border-box;
+}
+
+.merchant-page .mm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.merchant-page .mm-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.merchant-page h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.merchant-page h2 {
+  font-size: 17px;
+  font-weight: 650;
+  margin: 0 0 8px;
+}
+
+.merchant-page p {
+  margin: 0;
+  line-height: 1.6;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.merchant-page .mm-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.merchant-page .mm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.merchant-page .mm-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.merchant-page .mm-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  border: 0;
+  padding: 0;
+  margin: 20px 0;
+  min-width: 0;
+}
+
+.merchant-page .mm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.merchant-page .mm-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.merchant-page input,
+.merchant-page select,
+.merchant-page textarea {
+  width: 100%;
+  border: 1px solid #dbe2ea;
+  border-radius: 7px;
+  background: #fff;
+  color: #172033;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  min-height: 40px;
+}
+
+.merchant-page input:focus,
+.merchant-page select:focus,
+.merchant-page textarea:focus {
+  outline: 2px solid #94a3b8;
+  outline-offset: 1px;
+}
+
+.merchant-page .mm-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.merchant-page .mm-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border: 1px solid #dbe2ea;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.merchant-page .mm-button:hover {
+  background: #f8fafc;
+}
+
+.merchant-page .mm-button--primary {
+  background: #172033;
+  border-color: #172033;
+  color: #ffffff;
+}
+
+.merchant-page .mm-button--primary:hover {
+  background: #334155;
+}
+
+.merchant-page .mm-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.merchant-page .mm-table-wrap {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.merchant-page .mm-table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.merchant-page .mm-table th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 650;
+  padding: 13px;
+}
+
+.merchant-page .mm-table td {
+  padding: 16px 13px;
+  border-bottom: 1px solid #edf2f7;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.merchant-page .mm-table tr:hover td {
+  background: #fafbfc;
+}
+
+.merchant-page .mm-secondary {
+  display: block;
+  color: #64748b;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.merchant-page .mm-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 20px;
+}
+
+.merchant-page .mm-empty {
+  text-align: center;
+  padding: 45px 20px;
+  color: #64748b;
+}
+
+.merchant-page .mm-empty h2 {
+  color: #334155;
+  margin-top: 14px;
+}
+
+.merchant-page .mm-error {
+  padding: 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.merchant-page .mm-notice {
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.merchant-page .mm-profile-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.merchant-page .mm-avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background: #172033;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.merchant-page .mm-profile-content {
+  flex: 1;
+  min-width: 200px;
+}
+
+.merchant-page .mm-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.merchant-page .mm-data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13px;
+}
+
+.merchant-page .mm-data-row:last-child {
+  border-bottom: 0;
+}
+
+.merchant-page .mm-data-row span {
+  color: #64748b;
+}
+
+.merchant-page .mm-data-row strong {
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.merchant-page .mm-field-error {
+  font-size: 11px;
+  color: #b91c1c;
+}
+
+.merchant-page .mm-timeline-item {
+  border-left: 2px solid #e2e8f0;
+  padding: 0 0 24px 18px;
+  margin-left: 8px;
+  position: relative;
+}
+
+.merchant-page .mm-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #475569;
+}
+
+@media (max-width: 1100px) {
+  .merchant-page .mm-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .merchant-page .mm-grid,
+  .merchant-page .mm-fields,
+  .merchant-page .mm-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .merchant-page .mm-card {
+    padding: 16px;
+  }
+
+  .merchant-page h1 {
+    font-size: 22px;
+  }
+}

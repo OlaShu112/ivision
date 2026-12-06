@@ -119,4 +119,20 @@ class Product extends Model
     {
         return $q->where('is_active', true);
     }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProductImage::class)
+            ->orderBy('sort_order')
+            ->orderBy('id');
+    }
+
+
+    public function approvalHistory(): HasMany
+    {
+        return $this->hasMany(
+            MarketplaceProductApprovalHistory::class
+        )->orderByDesc('approval_version');
+    }
+
 }

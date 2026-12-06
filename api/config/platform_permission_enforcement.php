@@ -16,6 +16,10 @@ return [
 
         // Populated after implementation and security testing.
 
+        'marketplace.overview.view',
+        'marketplace.merchants.view',
+        'marketplace.merchants.verification.view',
+        'marketplace.merchants.verification.review',
     ],
 
     /*
@@ -52,6 +56,43 @@ return [
     */
 
     'sensitive' => [
+
+        // IVISION Marketplace Management
+        'marketplace.stores.approve',
+        'marketplace.stores.reject',
+        'marketplace.stores.suspend',
+        'marketplace.stores.reactivate',
+        'marketplace.stores.archive',
+        'marketplace.merchants.suspend',
+        'marketplace.merchants.reactivate',
+        'marketplace.business_categories.archive',
+        'marketplace.products.approve',
+        'marketplace.products.reject',
+        'marketplace.products.suspend',
+        'marketplace.products.reactivate',
+        'marketplace.products.archive',
+        'marketplace.categories.archive',
+        'marketplace.brands.archive',
+        'marketplace.variants.archive',
+        'marketplace.inventory.adjust',
+        'marketplace.pricing.update',
+        'marketplace.promotions.activate',
+        'marketplace.promotions.archive',
+        'marketplace.orders.cancel',
+        'marketplace.returns.approve',
+        'marketplace.returns.reject',
+        'marketplace.refunds.process',
+        'marketplace.reviews.remove',
+        'marketplace.commissions.create',
+        'marketplace.commissions.update',
+        'marketplace.commissions.archive',
+        'marketplace.payouts.approve',
+        'marketplace.payouts.process',
+        'marketplace.compliance.enforce',
+        'marketplace.analytics.export',
+        'marketplace.settings.update',
+        'marketplace.audit.export',
+
 
         'users.create',
 
