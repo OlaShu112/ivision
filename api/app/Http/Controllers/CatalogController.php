@@ -84,8 +84,14 @@ class CatalogController extends Controller
                 'store:id,slug,name,type,is_main',
             ])
             ->withMin('variants as min_price', 'price')
-            ->withAvg('reviews as rating_avg', 'rating')
-            ->withCount('reviews');
+            ->withAvg([
+                'reviews as rating_avg' => fn ($query) =>
+                    $query->where('moderation_status', 'published')
+            ], 'rating')
+            ->withCount([
+                'reviews' => fn ($query) =>
+                    $query->where('moderation_status', 'published')
+            ]);
 
         /*
          * General product search.
@@ -305,11 +311,19 @@ class CatalogController extends Controller
                 'brand',
                 'category',
                 'variants',
-                'reviews.user',
+                'reviews' => fn ($query) =>
+                    $query->where('moderation_status', 'published')
+                        ->with('user'),
                 'store:id,slug,name,type,is_main,tagline,logo',
             ])
-            ->withAvg('reviews as rating_avg', 'rating')
-            ->withCount('reviews')
+            ->withAvg([
+                'reviews as rating_avg' => fn ($query) =>
+                    $query->where('moderation_status', 'published')
+            ], 'rating')
+            ->withCount([
+                'reviews' => fn ($query) =>
+                    $query->where('moderation_status', 'published')
+            ])
             ->firstOrFail();
 
         return response()->json($product);

@@ -25,6 +25,11 @@ class PermissionResolverService
         User $user
     ): ?PlatformStaffProfile {
 
+        if ($user->role !== 'staff') {
+
+            return null;
+        }
+
         return PlatformStaffProfile::query()
             ->where('user_id', $user->id)
             ->where(
@@ -166,6 +171,7 @@ class PermissionResolverService
                 fn (string $permission) =>
                     $this->registry->exists($permission)
                     && $this->registry->isAssignable($permission)
+                    && $this->registry->isVerified($permission)
             )
             ->sort()
             ->values()

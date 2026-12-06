@@ -18,6 +18,14 @@ use App\Http\Controllers\Admin\AccessManagement\AccessOverviewController;
 
 use App\Http\Controllers\Admin\AccessManagement\InvitationController;
 
+use App\Http\Controllers\Admin\AccessManagement\SessionController;
+
+use App\Http\Controllers\Admin\AccessManagement\EmployeeRoleAssignmentController;
+
+use App\Http\Controllers\Admin\AccessManagement\AccessAuditController;
+
+use App\Http\Controllers\Admin\AccessManagement\AccessReviewController;
+
 /*
 |--------------------------------------------------------------------------
 | IVISION Access Management
@@ -38,9 +46,59 @@ Route::prefix('admin/access')
         'auth:sanctum',
         'admin',
         'throttle:60,1',
-    ])
+
+     ])
 
     ->group(function () {
+
+/*
+|--------------------------------------------------------------------------
+| IVISION Access Reviews
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/reviews',
+    [AccessReviewController::class, 'index']
+)->name('reviews.index');
+
+Route::post(
+    '/reviews',
+    [AccessReviewController::class, 'store']
+)
+    ->middleware('throttle:20,1')
+    ->name('reviews.store');
+
+Route::get(
+    '/reviews/{reviewId}',
+    [AccessReviewController::class, 'show']
+)
+    ->whereNumber('reviewId')
+    ->name('reviews.show');
+
+Route::post(
+    '/reviews/{reviewId}/start',
+    [AccessReviewController::class, 'start']
+)
+    ->whereNumber('reviewId')
+    ->middleware('throttle:20,1')
+    ->name('reviews.start');
+
+Route::post(
+    '/reviews/{reviewId}/complete',
+    [AccessReviewController::class, 'complete']
+)
+    ->whereNumber('reviewId')
+    ->middleware('throttle:20,1')
+    ->name('reviews.complete');
+
+Route::post(
+    '/reviews/{reviewId}/cancel',
+    [AccessReviewController::class, 'cancel']
+)
+    ->whereNumber('reviewId')
+    ->middleware('throttle:20,1')
+    ->name('reviews.cancel');
 
         /*
         |--------------------------------------------------------------------------
@@ -52,51 +110,51 @@ Route::prefix('admin/access')
             '/permissions',
             [PermissionController::class, 'index']
         )->name('permissions.index');
-	
-	/*
-|--------------------------------------------------------------------------
-| IVISION Access Overview
-|--------------------------------------------------------------------------
-*/
 
-Route::get(
-    '/overview',
-    [AccessOverviewController::class, 'index']
-)->name('overview');
+        /*
+        |--------------------------------------------------------------------------
+        | IVISION Access Overview
+        |--------------------------------------------------------------------------
+        */
 
-/*
-|--------------------------------------------------------------------------
-| IVISION Employee Invitations
-|--------------------------------------------------------------------------
-*/
+        Route::get(
+            '/overview',
+            [AccessOverviewController::class, 'index']
+        )->name('overview');
 
-Route::get(
-    '/invitations',
-    [InvitationController::class, 'index']
-)->name('invitations.index');
+        /*
+        |--------------------------------------------------------------------------
+        | IVISION Employee Invitations
+        |--------------------------------------------------------------------------
+        */
 
-Route::post(
-    '/invitations',
-    [InvitationController::class, 'store']
-)
-    ->middleware('throttle:20,1')
-    ->name('invitations.store');
+        Route::get(
+            '/invitations',
+            [InvitationController::class, 'index']
+        )->name('invitations.index');
 
-Route::post(
-    '/invitations/{invitation}/resend',
-    [InvitationController::class, 'resend']
-)
-    ->whereNumber('invitation')
-    ->middleware('throttle:10,1')
-    ->name('invitations.resend');
+        Route::post(
+            '/invitations',
+            [InvitationController::class, 'store']
+        )
+            ->middleware('throttle:20,1')
+            ->name('invitations.store');
 
-Route::post(
-    '/invitations/{invitation}/revoke',
-    [InvitationController::class, 'revoke']
-)
-    ->whereNumber('invitation')
-    ->middleware('throttle:10,1')
-    ->name('invitations.revoke');
+        Route::post(
+            '/invitations/{invitation}/resend',
+            [InvitationController::class, 'resend']
+        )
+            ->whereNumber('invitation')
+            ->middleware('throttle:10,1')
+            ->name('invitations.resend');
+
+        Route::post(
+            '/invitations/{invitation}/revoke',
+            [InvitationController::class, 'revoke']
+        )
+            ->whereNumber('invitation')
+            ->middleware('throttle:10,1')
+            ->name('invitations.revoke');
 
         /*
         |--------------------------------------------------------------------------
@@ -289,129 +347,204 @@ Route::post(
             ->whereNumber('role')
             ->name('roles.users');
 
+        /*
+        |--------------------------------------------------------------------------
+        | Department Management
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/departments',
+            [DepartmentController::class, 'index']
+        )->name('departments.index');
+
+        Route::post(
+            '/departments',
+            [DepartmentController::class, 'store']
+        )->middleware('throttle:20,1')
+            ->name('departments.store');
+
+        Route::get(
+            '/departments/{department}',
+            [DepartmentController::class, 'show']
+        )->whereNumber('department')
+            ->name('departments.show');
+
+        Route::patch(
+            '/departments/{department}',
+            [DepartmentController::class, 'update']
+        )->whereNumber('department')
+            ->middleware('throttle:20,1')
+            ->name('departments.update');
+
+        Route::post(
+            '/departments/{department}/archive',
+            [DepartmentController::class, 'archive']
+        )->whereNumber('department')
+            ->middleware('throttle:10,1')
+            ->name('departments.archive');
+
 	/*
 |--------------------------------------------------------------------------
-| Department Management
+| IVISION Administrative Access Audit Logs
 |--------------------------------------------------------------------------
 */
 
 Route::get(
-    '/departments',
-    [DepartmentController::class, 'index']
-)->name('departments.index');
-
-Route::post(
-    '/departments',
-    [DepartmentController::class, 'store']
-)->middleware('throttle:20,1')
-    ->name('departments.store');
+    '/audit-logs',
+    [AccessAuditController::class, 'index']
+)
+    ->name('audit-logs.index');
 
 Route::get(
-    '/departments/{department}',
-    [DepartmentController::class, 'show']
-)->whereNumber('department')
-    ->name('departments.show');
+    '/audit-logs/{auditId}',
+    [AccessAuditController::class, 'show']
+)
+    ->whereNumber('auditId')
+    ->name('audit-logs.show');
 
-Route::patch(
-    '/departments/{department}',
-    [DepartmentController::class, 'update']
-)->whereNumber('department')
-    ->middleware('throttle:20,1')
-    ->name('departments.update');
+        /*
+        |--------------------------------------------------------------------------
+        | IVISION Employee Management
+        |--------------------------------------------------------------------------
+        */
 
-Route::post(
-    '/departments/{department}/archive',
-    [DepartmentController::class, 'archive']
-)->whereNumber('department')
-    ->middleware('throttle:10,1')
-    ->name('departments.archive');
+        Route::get(
+            '/users',
+            [StaffController::class, 'index']
+        )->name('users.index');
 
-/*
-|--------------------------------------------------------------------------
-| IVISION Employee Management
-|--------------------------------------------------------------------------
-*/
+        Route::post(
+            '/users',
+            [StaffController::class, 'store']
+        )->middleware('throttle:20,1')
+            ->name('users.store');
 
-Route::get(
-    '/users',
-    [StaffController::class, 'index']
-)->name('users.index');
+        Route::get(
+            '/users/{user}',
+            [StaffController::class, 'show']
+        )->whereNumber('user')
+            ->name('users.show');
 
-Route::post(
-    '/users',
-    [StaffController::class, 'store']
-)->middleware('throttle:20,1')
-    ->name('users.store');
+        Route::patch(
+            '/users/{user}',
+            [StaffController::class, 'update']
+        )->whereNumber('user')
+            ->middleware('throttle:20,1')
+            ->name('users.update');
 
-Route::get(
-    '/users/{user}',
-    [StaffController::class, 'show']
-)->whereNumber('user')
-    ->name('users.show');
+        Route::post(
+            '/users/{user}/suspend',
+            [StaffController::class, 'suspend']
+        )->whereNumber('user')
+            ->middleware('throttle:10,1')
+            ->name('users.suspend');
 
-Route::patch(
-    '/users/{user}',
-    [StaffController::class, 'update']
-)->whereNumber('user')
-    ->middleware('throttle:20,1')
-    ->name('users.update');
+        Route::post(
+            '/users/{user}/archive',
+            [StaffController::class, 'archive']
+        )->whereNumber('user')
+            ->middleware('throttle:10,1')
+            ->name('users.archive');
 
-Route::post(
-    '/users/{user}/suspend',
-    [StaffController::class, 'suspend']
-)->whereNumber('user')
-    ->middleware('throttle:10,1')
-    ->name('users.suspend');
+        /*
+        |--------------------------------------------------------------------------
+        | IVISION Employee Role Assignments
+        |--------------------------------------------------------------------------
+        */
 
-Route::post(
-    '/users/{user}/archive',
-    [StaffController::class, 'archive']
-)->whereNumber('user')
-    ->middleware('throttle:10,1')
-    ->name('users.archive');
+        Route::get(
+            '/users/{userId}/roles',
+            [EmployeeRoleAssignmentController::class, 'index']
+        )
+            ->whereNumber('userId')
+            ->name('users.roles.index');
 
-/*
-|--------------------------------------------------------------------------
-| Employee Role Assignments
-|--------------------------------------------------------------------------
-*/
+        Route::get(
+            '/users/{userId}/roles/available',
+            [EmployeeRoleAssignmentController::class, 'available']
+        )
+            ->whereNumber('userId')
+            ->name('users.roles.available');
 
-Route::get(
-    '/users/{user}/roles',
-    [StaffRoleController::class, 'index']
-)->whereNumber('user')
-    ->name('users.roles.index');
+        Route::post(
+            '/users/{userId}/roles',
+            [EmployeeRoleAssignmentController::class, 'store']
+        )
+            ->whereNumber('userId')
+            ->middleware('throttle:20,1')
+            ->name('users.roles.store');
 
-Route::post(
-    '/users/{user}/roles',
-    [StaffRoleController::class, 'store']
-)->whereNumber('user')
-    ->middleware('throttle:20,1')
-    ->name('users.roles.store');
+        Route::delete(
+            '/users/{userId}/roles/{assignmentId}',
+            [EmployeeRoleAssignmentController::class, 'revoke']
+        )
+            ->whereNumber('userId')
+            ->whereNumber('assignmentId')
+            ->middleware('throttle:20,1')
+            ->name('users.roles.revoke');
 
-Route::delete(
-    '/users/{user}/roles/{role}',
-    [StaffRoleController::class, 'destroy']
-)->whereNumber('user')
-    ->whereNumber('role')
-    ->middleware('throttle:20,1')
-    ->name('users.roles.destroy');
+        /*
+        |--------------------------------------------------------------------------
+        | Employee Permissions and Activity
+        |--------------------------------------------------------------------------
+        */
 
-/*
-|--------------------------------------------------------------------------
-| Employee Permissions and Activity
-|--------------------------------------------------------------------------
-*/
+        Route::get(
+            '/users/{user}/permissions',
+            [StaffController::class, 'permissions']
+        )->whereNumber('user')
+            ->name('users.permissions');
 
-Route::get(
-    '/users/{user}/permissions',
-    [StaffController::class, 'permissions']
-)->whereNumber('user')
-    ->name('users.permissions');
+        Route::get(
+            '/users/{user}/activity',
+            [StaffController::class, 'activity']
+        )->whereNumber('user')
+            ->name('users.activity');
 
-Route::get(
-    '/users/{user}/activity',
-    [StaffController::class, 'activity']
-)->whereNumber('user')
-    ->name('users.activity');
+        /*
+        |--------------------------------------------------------------------------
+        | IVISION Sessions Management
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/sessions',
+            [SessionController::class, 'index']
+        )->name('sessions.index');
+
+        Route::get(
+            '/sessions/statistics',
+            [SessionController::class, 'statistics']
+        )->name('sessions.statistics');
+
+        Route::post(
+            '/sessions/bulk-revoke',
+            [SessionController::class, 'bulkRevoke']
+        )->name('sessions.bulk-revoke');
+
+        Route::get(
+            '/sessions/{sessionId}',
+            [SessionController::class, 'show']
+        )
+            ->whereNumber('sessionId')
+            ->name('sessions.show');
+
+        Route::delete(
+            '/sessions/{sessionId}',
+            [SessionController::class, 'revoke']
+        )
+            ->whereNumber('sessionId')
+            ->name('sessions.revoke');
+
+        Route::post(
+            '/users/{userId}/revoke-sessions',
+            [
+                SessionController::class,
+                'revokeEmployeeSessions',
+            ]
+        )
+            ->whereNumber('userId')
+            ->name('users.revoke-sessions');
+
     });

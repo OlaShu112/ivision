@@ -32,7 +32,29 @@ return Application::configure(
                 \App\Http\Middleware\LoadInternationalSettings::class,
             ]);
 
+            /*
+            |--------------------------------------------------------------------------
+            | IVISION Employee Portal Isolation
+            |--------------------------------------------------------------------------
+            */
+
+            $middleware->api(prepend: [
+
+                \App\Http\Middleware\EnsureEmployeePortalIsolation::class,
+
+            ]);
+
             $middleware->alias([
+
+                /*
+                |--------------------------------------------------------------------------
+                | Marketplace Management Middleware
+                |--------------------------------------------------------------------------
+                */
+
+                'marketplace.permission' =>
+                    \App\Http\Middleware\EnsureMarketplacePermission::class,
+
 
                 /*
                 |--------------------------------------------------------------------------

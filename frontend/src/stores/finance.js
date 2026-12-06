@@ -26,7 +26,7 @@ export const useFinanceStore = defineStore('finance', {
 
     filters: {
       currency: 'gbp',
-      livemode: false,
+      livemode: null,
       from: currentMonthStart(),
       to: localDate(),
       months: 12
@@ -34,6 +34,13 @@ export const useFinanceStore = defineStore('finance', {
   }),
 
   getters: {
+
+    liveMode: state =>
+      state.overview?.livemode === true,
+
+    modeVerified: state =>
+      typeof state.overview?.livemode === 'boolean',
+
 
     currency: state =>
       state.filters.currency.toUpperCase(),
@@ -84,13 +91,23 @@ export const useFinanceStore = defineStore('finance', {
           filters
         )
 
-        this.overview = unpackFinance(response)
+        const overview = unpackFinance(response)
+
+        if (typeof overview?.livemode !== 'boolean') {
+          throw new Error(
+            'Unable to verify the financial environment.'
+          )
+        }
+
+        this.overview = overview
+        this.filters.livemode = overview.livemode
 
         this.lastUpdated = new Date().toISOString()
 
         try {
           const trendResponse = await financeApi.trends({
             currency: this.filters.currency,
+            livemode: this.overview.livemode ? 1 : 0,
             months: this.filters.months
           })
 
@@ -119,7 +136,7 @@ export const useFinanceStore = defineStore('finance', {
 
       this.filters = {
         currency: 'gbp',
-        livemode: false,
+        livemode: null,
         from: currentMonthStart(),
         to: localDate(),
         months: 12

@@ -77,6 +77,10 @@ export const accessUserApi = {
     return api(`${base}/users/${userId}/roles`)
   },
 
+  availableRoles(userId) {
+    return api(`${base}/users/${userId}/roles/available`)
+  },
+
   assignRoles(userId, data) {
     return api(`${base}/users/${userId}/roles`, {
       method: 'POST',
@@ -84,9 +88,9 @@ export const accessUserApi = {
     })
   },
 
-  revokeRole(userId, roleId, data) {
+  revokeRole(userId, assignmentId, data) {
     return api(
-      `${base}/users/${userId}/roles/${roleId}`,
+      `${base}/users/${userId}/roles/${assignmentId}`,
       {
         method: 'DELETE',
         body: data,
@@ -319,23 +323,93 @@ export const accessInvitationApi = {
 
 /*
 |--------------------------------------------------------------------------
-| Session Management
+| IVISION Sessions Management API
 |--------------------------------------------------------------------------
 */
 
 export const accessSessionApi = {
 
+  /*
+  |--------------------------------------------------------------------------
+  | List Employee Sessions
+  |--------------------------------------------------------------------------
+  */
+
   index(params = {}) {
+
     return api(`${base}/sessions`, {
       params,
     })
+
   },
 
+  /*
+  |--------------------------------------------------------------------------
+  | Session Statistics
+  |--------------------------------------------------------------------------
+  */
+
+  statistics() {
+
+    return api(`${base}/sessions/statistics`)
+
+  },
+
+  /*
+  |--------------------------------------------------------------------------
+  | Session Details
+  |--------------------------------------------------------------------------
+  */
+
+  show(sessionId) {
+
+    return api(`${base}/sessions/${sessionId}`)
+
+  },
+
+  /*
+  |--------------------------------------------------------------------------
+  | Revoke Individual Session
+  |--------------------------------------------------------------------------
+  */
+
   revoke(sessionId, data) {
+
     return api(`${base}/sessions/${sessionId}`, {
       method: 'DELETE',
       body: data,
     })
+
+  },
+
+  /*
+  |--------------------------------------------------------------------------
+  | Bulk Session Revocation
+  |--------------------------------------------------------------------------
+  */
+
+  bulkRevoke(data) {
+
+    return api(`${base}/sessions/bulk-revoke`, {
+      method: 'POST',
+      body: data,
+    })
+
+  },
+
+  /*
+  |--------------------------------------------------------------------------
+  | Revoke All Employee Sessions
+  |--------------------------------------------------------------------------
+  */
+
+  revokeEmployeeSessions(userId, data) {
+
+    return api(`${base}/users/${userId}/revoke-sessions`, {
+      method: 'POST',
+      body: data,
+    })
+
   },
 
 }
@@ -362,7 +436,7 @@ export const accessAuditApi = {
 
 /*
 |--------------------------------------------------------------------------
-| Access Reviews
+| IVISION Access Reviews
 |--------------------------------------------------------------------------
 */
 
@@ -385,8 +459,22 @@ export const accessReviewApi = {
     })
   },
 
+  start(reviewId, data) {
+    return api(`${base}/reviews/${reviewId}/start`, {
+      method: 'POST',
+      body: data,
+    })
+  },
+
   complete(reviewId, data) {
     return api(`${base}/reviews/${reviewId}/complete`, {
+      method: 'POST',
+      body: data,
+    })
+  },
+
+  cancel(reviewId, data) {
+    return api(`${base}/reviews/${reviewId}/cancel`, {
       method: 'POST',
       body: data,
     })

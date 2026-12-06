@@ -1,4 +1,3 @@
-
 <script setup>
 
 import { computed } from 'vue'
@@ -17,6 +16,12 @@ import {
 } from 'lucide-vue-next'
 
 const route = useRoute()
+
+/*
+|--------------------------------------------------------------------------
+| IVISION Access Management Navigation
+|--------------------------------------------------------------------------
+*/
 
 const navigation = [
 
@@ -45,51 +50,42 @@ const navigation = [
     label: 'Permissions',
     to: '/admin/access/permissions',
     icon: KeyRound,
-    enabled: false,
+    enabled: true,
   },
 
   {
     label: 'Departments',
     to: '/admin/access/departments',
     icon: Building2,
-    enabled: false,
-  },
-
-  /*
-  |--------------------------------------------------------------------------
-  | IVISION Employee Invitations
-  |--------------------------------------------------------------------------
-  */
-
-  {
-    label: 'Employee Invitations',
-
-    to: '/admin/access/invitations',
-
-    icon: Mail,
-
     enabled: true,
   },
 
   {
-    label: 'Active Sessions',
+    label: 'Employee Invitations',
+    to: '/admin/access/invitations',
+    icon: Mail,
+    enabled: true,
+  },
+
+  {
+    label: 'Sessions Management',
     to: '/admin/access/sessions',
     icon: Monitor,
-    enabled: false,
+    enabled: true,
   },
 
   {
     label: 'Access Reviews',
     to: '/admin/access/reviews',
     icon: ClipboardCheck,
-    enabled: false,
+    enabled: true,
   },
 
   {
     label: 'Access Audit',
     to: '/admin/access/audit-logs',
     icon: History,
-    enabled: false,
+    enabled: true,
   },
 
 ]

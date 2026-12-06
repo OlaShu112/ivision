@@ -39,7 +39,7 @@ class PlatformFinanceWriteController extends Controller
     ): JsonResponse {
 
         $invoice = $this->invoices->createDraft(
-            $this->testData($request)
+            $this->financialData($request)
         );
 
         return response()->json([
@@ -57,11 +57,11 @@ class PlatformFinanceWriteController extends Controller
         int $id
     ): JsonResponse {
 
-        $invoice = $this->withTestInvoice(
+        $invoice = $this->withFinancialInvoice(
             $id,
             fn () => $this->invoices->addItem(
                 $id,
-                $this->testData($request)
+                $this->financialData($request)
             )
         );
 
@@ -79,7 +79,7 @@ class PlatformFinanceWriteController extends Controller
         int $itemId
     ): JsonResponse {
 
-        $invoice = $this->withTestInvoice(
+        $invoice = $this->withFinancialInvoice(
             $id,
             fn () => $this->invoices->removeItem(
                 $id,
@@ -100,7 +100,7 @@ class PlatformFinanceWriteController extends Controller
         int $id
     ): JsonResponse {
 
-        $invoice = $this->withTestInvoice(
+        $invoice = $this->withFinancialInvoice(
             $id,
             fn () => $this->invoices->issue($id)
         );
@@ -118,7 +118,7 @@ class PlatformFinanceWriteController extends Controller
         int $id
     ): JsonResponse {
 
-        $invoice = $this->withTestInvoice(
+        $invoice = $this->withFinancialInvoice(
             $id,
             fn () => $this->invoices->void($id)
         );
@@ -144,7 +144,7 @@ class PlatformFinanceWriteController extends Controller
 
         $expense = $this->expenses->create(
 
-            $this->testData($request),
+            $this->financialData($request),
 
             (int) $request->user()->id
         );
@@ -168,9 +168,9 @@ class PlatformFinanceWriteController extends Controller
 
             $id,
 
-            $this->testData($request),
+            $this->financialData($request),
 
-            false
+            $this->financialMode()
         );
 
         return response()->json([
@@ -193,7 +193,7 @@ class PlatformFinanceWriteController extends Controller
 
             (int) $request->user()->id,
 
-            false
+            $this->financialMode()
         );
 
         return response()->json([
@@ -225,7 +225,7 @@ class PlatformFinanceWriteController extends Controller
 
             $validated['reason'],
 
-            false
+            $this->financialMode()
         );
 
         return response()->json([
@@ -259,7 +259,7 @@ class PlatformFinanceWriteController extends Controller
 
             $validated['payment_method'],
 
-            false
+            $this->financialMode()
         );
 
         return response()->json([
@@ -277,7 +277,7 @@ class PlatformFinanceWriteController extends Controller
 
         $expense = $this->expenses->cancel(
             $id,
-            false
+            $this->financialMode()
         );
 
         return response()->json([
@@ -311,7 +311,7 @@ class PlatformFinanceWriteController extends Controller
         $invoiceId =
             (int) $validated['platform_invoice_id'];
 
-        $creditNote = $this->withTestInvoice(
+        $creditNote = $this->withFinancialInvoice(
 
             $invoiceId,
 
@@ -319,7 +319,7 @@ class PlatformFinanceWriteController extends Controller
 
                 $invoiceId,
 
-                $this->testData($request),
+                $this->financialData($request),
 
                 (int) $request->user()->id
             )
@@ -339,11 +339,19 @@ class PlatformFinanceWriteController extends Controller
         int $id
     ): JsonResponse {
 
-        $creditNote = PlatformCreditNote::findOrFail(
+        $creditNote = PlatformCreditNote::query()
+            ->whereHas(
+                'invoice',
+                fn ($query) => $query->where(
+                    'livemode',
+                    $this->financialMode()
+                )
+            )
+            ->findOrFail(
             $id
         );
 
-        $result = $this->withTestInvoice(
+        $result = $this->withFinancialInvoice(
 
             (int) $creditNote->platform_invoice_id,
 
@@ -363,11 +371,19 @@ class PlatformFinanceWriteController extends Controller
         int $id
     ): JsonResponse {
 
-        $creditNote = PlatformCreditNote::findOrFail(
+        $creditNote = PlatformCreditNote::query()
+            ->whereHas(
+                'invoice',
+                fn ($query) => $query->where(
+                    'livemode',
+                    $this->financialMode()
+                )
+            )
+            ->findOrFail(
             $id
         );
 
-        $result = $this->withTestInvoice(
+        $result = $this->withFinancialInvoice(
 
             (int) $creditNote->platform_invoice_id,
 
@@ -385,43 +401,56 @@ class PlatformFinanceWriteController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | Test Mode Safety
+    | Financial Environment Safety
     |--------------------------------------------------------------------------
     */
 
-    private function testData(
-        Request $request
-    ): array {
+    private function financialMode(): bool
+    {
+        $request = request();
 
         $request->validate([
             'livemode' => [
                 'sometimes',
+                'required',
                 'boolean',
             ],
         ]);
 
+        $livemode = $request->boolean('livemode', false);
+
         abort_if(
-            $request->boolean('livemode'),
+            $livemode &&
+            !config('finance.live_operations_enabled', false),
             403,
-            'Live financial operations are not enabled.'
+            'Live financial operations are disabled.'
         );
+
+        return $livemode;
+    }
+
+    private function financialData(
+        Request $request
+    ): array {
 
         return array_merge(
             $request->all(),
-            ['livemode' => false]
+            ['livemode' => $this->financialMode()]
         );
     }
 
-    private function withTestInvoice(
+    private function withFinancialInvoice(
         int $id,
         callable $callback
     ): mixed {
 
+        $livemode = $this->financialMode();
+
         return DB::transaction(
-            function () use ($id, $callback) {
+            function () use ($id, $callback, $livemode) {
 
                 PlatformInvoice::query()
-                    ->where('livemode', false)
+                    ->where('livemode', $livemode)
                     ->lockForUpdate()
                     ->findOrFail($id);
 

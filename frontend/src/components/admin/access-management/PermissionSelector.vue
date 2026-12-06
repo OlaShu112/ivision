@@ -366,17 +366,23 @@ function clearAll() {
             }"
           >
 
-            <input
-              type="checkbox"
-              :checked="isSelected(permission)"
+            <button
+              type="button"
+              class="permission-checkbox"
+              role="checkbox"
+              :aria-checked="isSelected(permission)"
+              :aria-label="permission.label"
               :disabled="!canChange(permission)"
-              @change="
+              :class="{ checked: isSelected(permission) }"
+              @click.stop.prevent="
                 togglePermission(
                   permission,
-                  $event.target.checked
+                  !isSelected(permission)
                 )
               "
-            />
+            >
+              {{ isSelected(permission) ? '✓' : '' }}
+            </button>
 
             <div class="permission-information">
 
@@ -655,6 +661,11 @@ function clearAll() {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
+  appearance: auto !important;
+  -webkit-appearance: checkbox !important;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
   accent-color: #172033;
   cursor: pointer;
 }
@@ -781,6 +792,43 @@ function clearAll() {
     flex-wrap: wrap;
   }
 
+}
+
+
+.permission-checkbox {
+  appearance: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  padding: 0;
+  border: 1.5px solid #64748b;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 1;
+  visibility: visible;
+}
+
+.permission-checkbox.checked {
+  background: #172033;
+  border-color: #172033;
+}
+
+.permission-checkbox:disabled {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.permission-checkbox:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
 }
 
 </style>

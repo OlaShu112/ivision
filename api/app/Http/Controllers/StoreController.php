@@ -323,6 +323,17 @@ class StoreController extends Controller
         return response()->json([
             'store' => $store,
 
+            'dashboard_access' => app(
+                \App\Services\SubscriptionLifecycleService::class
+            )->dashboardAccess($store),
+
+
+            'subscription_eligibility' => app(
+                \App\Services\SubscriptionLifecycleService::class
+            )->paymentEligibility($store),
+
+            'subscription' => $this->subscriptionSummary($store),
+
             'stats' => [
                 'products' => $productsCount,
                 'orders' => $ordersCount,
@@ -409,4 +420,38 @@ class StoreController extends Controller
                 ->load('businessCategory'),
         ]);
     }
+
+    /**
+     * Return the authenticated business subscription summary.
+     */
+    private function subscriptionSummary(Store $store): ?array
+    {
+        $subscription = \App\Models\StoreSubscription::query()
+            ->with('plan')
+            ->where('store_id', $store->id)
+            ->latest('id')
+            ->first();
+
+        if (!$subscription) {
+            return null;
+        }
+
+        return [
+            'id' => $subscription->id,
+            'plan_name' => $subscription->plan?->name,
+            'status' => $subscription->status,
+            'billing_interval' => $subscription->billing_interval,
+            'price_minor' => $subscription->standard_price_minor,
+            'currency' => strtoupper(
+                $subscription->pricing_currency ?? 'gbp'
+            ),
+            'current_period_end' =>
+                $subscription->current_period_end,
+            'access_allowed' =>
+                $subscription->status === 'active'
+                && $subscription->current_period_end !== null
+                && $subscription->current_period_end->isFuture(),
+        ];
+    }
+
 }

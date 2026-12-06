@@ -180,6 +180,14 @@ class Order extends Model
                 );
             }
 
+            DB::table('marketplace_coupon_reservations')
+                ->where('order_id', $order->id)
+                ->where('status', 'reserved')
+                ->update([
+                    'status' => 'redeemed',
+                    'updated_at' => now(),
+                ]);
+
             $order->update([
 
                 'status' => $order->status === 'pending'
@@ -260,6 +268,34 @@ class Order extends Model
             /*
              * Update the order cancellation status.
              */
+
+            $reservation = DB::table(
+                'marketplace_coupon_reservations'
+            )
+                ->where('order_id', $order->id)
+                ->lockForUpdate()
+                ->first();
+
+            if ($reservation && $reservation->status === 'reserved') {
+                $coupon = Coupon::query()
+                    ->lockForUpdate()
+                    ->findOrFail($reservation->coupon_id);
+
+                if ($coupon->used_count < 1) {
+                    throw new RuntimeException(
+                        'Coupon usage reconciliation required.'
+                    );
+                }
+
+                $coupon->decrement('used_count');
+
+                DB::table('marketplace_coupon_reservations')
+                    ->where('id', $reservation->id)
+                    ->update([
+                        'status' => 'released',
+                        'updated_at' => now(),
+                    ]);
+            }
 
             $order->update([
                 'status' => 'cancelled',

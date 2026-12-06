@@ -478,7 +478,7 @@ const pricingPreview = computed(() => {
 function planPayload() {
   return {
     name: form.name.trim(),
-    slug: form.slug.trim() || slugify(form.name),
+    slug: slugify(form.slug.trim() || form.name),
     description: form.description,
     monthly_price_minor: minor(form.monthly_price),
     annual_price_minor: minor(form.annual_price),
@@ -533,7 +533,7 @@ function offerPayload() {
   return {
     subscription_plan_id: Number(form.subscription_plan_id),
     name: form.name.trim(),
-    slug: form.slug.trim() || slugify(form.name),
+    slug: slugify(form.slug.trim() || form.name),
     description: form.description,
     discount_type: form.discount_type,
 

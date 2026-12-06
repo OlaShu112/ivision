@@ -6,7 +6,7 @@ function get(endpoint, params = {}) {
   return api(`${BASE}/${endpoint}`, {
     params: {
       ...params,
-      livemode: 0
+      livemode: 1
     }
   })
 }

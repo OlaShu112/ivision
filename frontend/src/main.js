@@ -8,6 +8,7 @@
 | Authentication Initialisation
 | Global Typography
 | Global Application Styles
+| Application Startup Diagnostics
 |--------------------------------------------------------------------------
 */
 
@@ -59,7 +60,11 @@ import { useAuthStore } from './stores/auth'
 
 async function bootstrap() {
 
+  console.log('[IVISION] Starting application')
+
   const app = createApp(App)
+
+  console.log('[IVISION] Vue application created')
 
   /*
   |--------------------------------------------------------------------------
@@ -71,6 +76,8 @@ async function bootstrap() {
 
   app.use(pinia)
 
+  console.log('[IVISION] Pinia initialised')
+
   /*
   |--------------------------------------------------------------------------
   | Restore Authentication Session
@@ -81,7 +88,15 @@ async function bootstrap() {
 
   try {
 
+    console.log(
+      '[IVISION] Initialising authentication'
+    )
+
     await auth.init()
+
+    console.log(
+      '[IVISION] Authentication initialised'
+    )
 
   } catch (error) {
 
@@ -98,7 +113,11 @@ async function bootstrap() {
   |--------------------------------------------------------------------------
   */
 
+  console.log('[IVISION] Registering router')
+
   app.use(router)
+
+  console.log('[IVISION] Router registered')
 
   /*
   |--------------------------------------------------------------------------
@@ -106,7 +125,11 @@ async function bootstrap() {
   |--------------------------------------------------------------------------
   */
 
+  console.log('[IVISION] Waiting for router')
+
   await router.isReady()
+
+  console.log('[IVISION] Router ready')
 
   /*
   |--------------------------------------------------------------------------
@@ -114,7 +137,11 @@ async function bootstrap() {
   |--------------------------------------------------------------------------
   */
 
+  console.log('[IVISION] Mounting application')
+
   app.mount('#app')
+
+  console.log('[IVISION] Application mounted')
 
 }
 

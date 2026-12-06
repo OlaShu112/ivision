@@ -43,7 +43,18 @@ abstract class TestCase extends BaseTestCase
             );
         }
 
-        if ($database !== 'ivision_testing') {
+        /*
+        |--------------------------------------------------------------------------
+        | IVISION Approved Testing Databases
+        |--------------------------------------------------------------------------
+        */
+
+        $allowedTestingDatabases = [
+            'ivision_testing',
+            'ivision_settlement_testing',
+        ];
+
+        if (!in_array($database, $allowedTestingDatabases, true)) {
             throw new RuntimeException(
                 'Unsafe database detected. Testing aborted.'
             );
