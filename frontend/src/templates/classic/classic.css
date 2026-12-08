@@ -1,0 +1,558 @@
+/*
+|--------------------------------------------------------------------------
+| IVISION Classic
+|--------------------------------------------------------------------------
+| Customisable commerce website template.
+| Merchant-specific colours are inherited from websiteTheme.
+|--------------------------------------------------------------------------
+*/
+
+.ivision-template-classic {
+  --classic-heading-font: Georgia, 'Times New Roman', serif;
+  --classic-content-width: 1440px;
+
+  background: var(--store-background, #ffffff);
+  color: var(--store-text, #191d21);
+  font-family: var(--store-font, Arial, sans-serif);
+}
+
+/* Header */
+
+.ivision-template-classic .tenant-header {
+  border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+}
+
+.ivision-template-classic .header-main {
+  max-width: var(--classic-content-width);
+  min-height: 74px;
+  margin-inline: auto;
+}
+
+.ivision-template-classic .business-brand {
+  font-size: clamp(20px, 2vw, 32px);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.ivision-template-classic .store-navigation a {
+  position: relative;
+  font-weight: 500;
+}
+
+.ivision-template-classic
+.store-navigation a.router-link-exact-active {
+  text-decoration: underline;
+  text-underline-offset: 10px;
+}
+
+/* Homepage hero */
+
+.ivision-template-classic .store-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 435px;
+  padding: 60px max(8.5%, 24px);
+  border-radius: 0;
+  text-align: left;
+  background-size: cover;
+  background-position: center;
+  box-sizing: border-box;
+}
+
+.ivision-template-classic .store-hero h1 {
+  max-width: 650px;
+  margin: 18px 0 22px;
+  font-family: var(--classic-heading-font);
+  font-size: clamp(38px, 4.2vw, 68px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -1.5px;
+}
+
+.ivision-template-classic .eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.ivision-template-classic .hero-description {
+  max-width: 510px;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.ivision-template-classic .primary-button {
+  padding: 15px 30px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+/* Homepage sections */
+
+.ivision-template-classic .homepage-section {
+  max-width: var(--classic-content-width);
+  margin: 40px auto;
+  padding-inline: 24px;
+}
+
+.ivision-template-classic .section-heading h2 {
+  font-family: var(--classic-heading-font);
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* Featured products */
+
+.ivision-template-classic .product-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ivision-template-classic .product-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transition: transform 180ms ease;
+}
+
+.ivision-template-classic .product-card:hover {
+  transform: translateY(-3px);
+}
+
+.ivision-template-classic .product-image {
+  aspect-ratio: 1.22;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #f4f1ed;
+}
+
+.ivision-template-classic .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ivision-template-classic .product-card h3 {
+  margin: 12px 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Categories */
+
+.ivision-template-classic .category-grid {
+  gap: 24px;
+}
+
+.ivision-template-classic .category-card {
+  border-radius: 4px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+  .ivision-template-classic .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .ivision-template-classic .store-hero {
+    min-height: 380px;
+    padding: 40px 24px;
+  }
+
+  .ivision-template-classic .store-hero h1 {
+    font-size: clamp(32px, 7vw, 48px);
+  }
+
+  .ivision-template-classic .hero-description {
+    font-size: 16px;
+  }
+
+  .ivision-template-classic .product-grid,
+  .ivision-template-classic .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ivision-template-classic .homepage-section {
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ivision-template-classic .product-card {
+    transition: none;
+  }
+}
+
+/*
+|--------------------------------------------------------------------------
+| IVISION Classic — Featured Products
+|--------------------------------------------------------------------------
+*/
+
+.ivision-template-classic .homepage-section {
+  width: 100%;
+  max-width: 1440px;
+  padding: 0 4%;
+  margin: 36px auto 48px;
+  box-sizing: border-box;
+}
+
+.ivision-template-classic .section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.ivision-template-classic .section-heading h2 {
+  margin: 0;
+  font-family: var(--classic-heading-font);
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.8px;
+  color: var(--store-text);
+}
+
+.ivision-template-classic .section-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--store-text);
+}
+
+.ivision-template-classic .section-heading a::after {
+  content: '→';
+  font-size: 22px;
+}
+
+.ivision-template-classic .section-heading a:hover {
+  text-decoration: underline;
+}
+
+.ivision-template-classic .product-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ivision-template-classic .product-card {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--store-text);
+  text-decoration: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.ivision-template-classic .product-card:hover {
+  transform: none;
+}
+
+.ivision-template-classic .product-image {
+  position: relative;
+  aspect-ratio: 1.22;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #f4f1ed;
+}
+
+.ivision-template-classic .product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.ivision-template-classic .product-card:hover
+.product-image img {
+  transform: scale(1.04);
+}
+
+.ivision-template-classic .product-card h3 {
+  margin: 12px 0 7px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: inherit;
+}
+
+.ivision-template-classic .product-card p {
+  margin: 6px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.ivision-template-classic .product-card:focus-visible {
+  outline: 2px solid var(--store-primary);
+  outline-offset: 5px;
+}
+
+/* Desktop and tablet */
+
+@media (max-width: 1200px) {
+  .ivision-template-classic .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .ivision-template-classic .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .ivision-template-classic .homepage-section {
+    padding-inline: 16px;
+    margin-block: 28px;
+  }
+
+  .ivision-template-classic .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ivision-template-classic .section-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ivision-template-classic .product-card h3 {
+    font-size: 14px;
+  }
+
+  .ivision-template-classic .product-card p {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ivision-template-classic .product-image img {
+    transition: none;
+  }
+
+  .ivision-template-classic .product-card:hover
+  .product-image img {
+    transform: none;
+  }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Classic Editorial Section Labels
+|--------------------------------------------------------------------------
+*/
+
+.ivision-template-classic .classic-section-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--store-text);
+}
+
+.ivision-template-classic .classic-section-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Classic Homepage Integration
+|--------------------------------------------------------------------------
+*/
+
+.ivision-template-classic .store-home {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.ivision-template-classic .template-hero {
+  width: 100%;
+  margin: 0;
+}
+
+.ivision-template-classic .template-benefits {
+  width: 100%;
+}
+
+.ivision-template-classic .about-section {
+  max-width: 1350px;
+  margin: 48px auto;
+  padding: 60px 32px;
+  border-radius: 0;
+}
+
+.ivision-template-classic .about-section h2 {
+  font-family: var(--classic-heading-font);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 400;
+}
+
+.ivision-template-classic .category-card {
+  transition: opacity 180ms ease;
+}
+
+.ivision-template-classic .category-card:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .ivision-template-classic .about-section {
+    margin: 28px 16px;
+    padding: 35px 20px;
+  }
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| IVISION CLASSIC RESPONSIVE OPTIMISATION
+|--------------------------------------------------------------------------
+*/
+
+.ivision-template-classic {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.ivision-template-classic *,
+.ivision-template-classic *::before,
+.ivision-template-classic *::after {
+    box-sizing: border-box;
+}
+
+.ivision-template-classic .tenant-content,
+.ivision-template-classic .store-home {
+    width: 100%;
+    min-width: 0;
+}
+
+.ivision-template-classic img {
+    max-width: 100%;
+}
+
+.ivision-template-classic h1,
+.ivision-template-classic h2,
+.ivision-template-classic h3,
+.ivision-template-classic p {
+    overflow-wrap: anywhere;
+}
+
+.ivision-template-classic button,
+.ivision-template-classic a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ivision-template-classic button:focus-visible,
+.ivision-template-classic a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+
+    .ivision-template-classic .product-grid,
+    .ivision-template-classic .category-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+    .ivision-template-classic .product-grid,
+    .ivision-template-classic .category-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .ivision-template-classic .store-home h1 {
+        font-size: clamp(28px, 7vw, 42px);
+        line-height: 1.15;
+    }
+
+    .ivision-template-classic .store-home h2 {
+        font-size: clamp(22px, 5vw, 30px);
+        line-height: 1.25;
+    }
+
+    .ivision-template-classic .store-home p {
+        line-height: 1.6;
+    }
+
+    .ivision-template-classic input,
+    .ivision-template-classic select,
+    .ivision-template-classic textarea {
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+}
+
+/* Small mobile devices */
+
+@media (max-width: 360px) {
+
+    .ivision-template-classic .product-grid,
+    .ivision-template-classic .category-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ivision-template-classic *,
+    .ivision-template-classic *::before,
+    .ivision-template-classic *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}

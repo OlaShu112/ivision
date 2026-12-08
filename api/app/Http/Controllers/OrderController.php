@@ -323,6 +323,11 @@ class OrderController extends Controller
                     ! $variant ||
                     ! $variant->product ||
                     ! $variant->product->is_active
+                    || $variant->product->approval_status !== 'approved'
+                    || ! $variant->product->store()
+                        ->where('status', 'active')->exists()
+                    || ! $variant->product->category()
+                        ->where('is_active', true)->exists()
                 ) {
 
                     throw ValidationException::withMessages([

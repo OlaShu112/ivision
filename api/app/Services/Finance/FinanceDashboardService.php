@@ -260,7 +260,7 @@ class FinanceDashboardService
                 $end,
             ])
             ->selectRaw("
-                DATE_FORMAT(occurred_at, '%Y-%m') as month,
+                TO_CHAR(occurred_at, 'YYYY-MM') as month,
                 SUM(
                     CASE
                         WHEN direction = 'credit'

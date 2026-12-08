@@ -1,5 +1,14 @@
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import {
+  ref,
+  reactive,
+  computed,
+  onMounted,
+  onBeforeUnmount,
+} from 'vue'
+
+import { productCatalogueApi } from
+  '@/services/marketplace-management/productCatalogueApi'
 
 import {
   RefreshCw,
@@ -23,7 +32,115 @@ const statistics = ref({})
 const records = ref([])
 const gallery = ref(null)
 const productId = ref('')
-const selectedFile = ref(null)
+const selectedFiles = ref([])
+const fileInput = ref(null)
+
+const productOptions = ref([])
+const storefrontOptions = ref([])
+const productSearch = ref('')
+const selectedStore = ref('')
+const productLoading = ref(false)
+const productError = ref('')
+const uploadProgress = ref('')
+const uploadSuccess = ref('')
+
+let productRequestVersion = 0
+
+const selectedProduct = computed(() =>
+  productOptions.value.find(
+    product => Number(product.id) === Number(productId.value)
+  )
+)
+
+async function loadStorefronts() {
+  try {
+    const result = unwrap(
+      await productCatalogueApi.options()
+    )
+
+    storefrontOptions.value = result.storefronts || []
+
+  } catch (exception) {
+    productError.value = message(exception)
+  }
+}
+
+async function loadProducts() {
+  const version = ++productRequestVersion
+
+  productLoading.value = true
+  productError.value = ''
+
+  try {
+    const result = unwrap(
+      await productCatalogueApi.index({
+        search: productSearch.value.trim(),
+        store_id: selectedStore.value,
+        per_page: 100,
+        sort_by: 'name',
+        sort_direction: 'asc',
+      })
+    )
+
+    if (version !== productRequestVersion) return
+
+    productOptions.value = result.products || []
+
+    if (!selectedProduct.value) {
+      productId.value = ''
+    }
+
+  } catch (exception) {
+    if (version !== productRequestVersion) return
+
+    productOptions.value = []
+    productError.value = message(exception)
+
+  } finally {
+    if (version === productRequestVersion) {
+      productLoading.value = false
+    }
+  }
+}
+
+function clearFiles() {
+  selectedFiles.value.forEach(item => {
+    URL.revokeObjectURL(item.preview)
+  })
+
+  selectedFiles.value = []
+
+  if (fileInput.value) {
+    fileInput.value.value = ''
+  }
+}
+
+function removeSelectedFile(index) {
+  if (saving.value) return
+
+  const item = selectedFiles.value[index]
+
+  if (item) {
+    URL.revokeObjectURL(item.preview)
+  }
+
+  selectedFiles.value.splice(index, 1)
+
+  if (fileInput.value) {
+    fileInput.value.value = ''
+  }
+}
+
+function closeGallery() {
+  if (saving.value) return
+
+  clearFiles()
+  gallery.value = null
+  uploadSuccess.value = ''
+  uploadProgress.value = ''
+}
+
+onBeforeUnmount(clearFiles)
 
 const pagination = ref({
   current_page: 1,
@@ -124,44 +241,141 @@ async function openGallery(id) {
 }
 
 function selectFile(event) {
-  selectedFile.value = event.target.files?.[0] || null
+  if (saving.value) return
+
+  clearFiles()
+
+  error.value = ''
+  uploadSuccess.value = ''
+
+  const files = Array.from(event.target.files || [])
+
+  if (files.length > 10) {
+    error.value = 'Select no more than 10 images at a time.'
+    return
+  }
+
+  const allowedTypes = [
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+  ]
+
+  for (const file of files) {
+    if (!allowedTypes.includes(file.type)) {
+      error.value =
+        'Only JPEG, PNG and WebP images are supported.'
+
+      return
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      error.value =
+        `${file.name} exceeds the 5 MB image limit.`
+
+      return
+    }
+
+    if (file.size === 0) {
+      error.value = `${file.name} is empty.`
+      return
+    }
+  }
+
+  selectedFiles.value = files.map(file => ({
+    file,
+    preview: URL.createObjectURL(file),
+    alt_text: '',
+  }))
 }
 
 async function upload() {
-  if (!selectedFile.value || !gallery.value?.can_manage) {
-    return
-  }
-
-  if (selectedFile.value.size > 5 * 1024 * 1024) {
-    error.value = 'Images must not exceed 5 MB.'
-    return
-  }
+  if (
+    saving.value ||
+    !selectedFiles.value.length ||
+    !gallery.value?.can_manage
+  ) return
 
   saving.value = true
   error.value = ''
+  uploadSuccess.value = ''
+
+  const targetId = gallery.value.product_id
+
+  let uploaded = 0
+  let currentGallery = gallery.value
+
+  const total = selectedFiles.value.length
 
   try {
-    unwrap(await productImageApi.upload(
-      gallery.value.product_id,
-      {
-        image: selectedFile.value,
-        alt_text: uploadForm.alt_text,
-        is_primary: uploadForm.is_primary,
-        approval_version: gallery.value.approval_version,
+    while (selectedFiles.value.length) {
+      if (!currentGallery.can_manage) {
+        throw new Error(
+          'This gallery is no longer editable.'
+        )
       }
-    ))
 
-    selectedFile.value = null
+      const item = selectedFiles.value[0]
+
+      uploadProgress.value =
+        `Uploading image ${uploaded + 1} of ${total}...`
+
+      unwrap(
+        await productImageApi.upload(targetId, {
+          image: item.file,
+
+          alt_text:
+            item.alt_text.trim() ||
+            uploadForm.alt_text.trim(),
+
+          is_primary:
+            uploaded === 0 &&
+            uploadForm.is_primary,
+
+          approval_version:
+            currentGallery.approval_version,
+        })
+      )
+
+      uploaded++
+
+      URL.revokeObjectURL(item.preview)
+
+      selectedFiles.value.shift()
+
+      currentGallery = unwrap(
+        await productImageApi.gallery(targetId)
+      )
+
+      gallery.value = currentGallery
+    }
+
+    clearFiles()
+
     uploadForm.alt_text = ''
     uploadForm.is_primary = false
 
-    await openGallery(productId.value)
     await load()
 
+    uploadSuccess.value =
+      `${uploaded} image(s) uploaded successfully.`
+
   } catch (exception) {
-    error.value = message(exception)
+    error.value =
+      `${uploaded} of ${total} images uploaded. ` +
+      message(exception)
+
+    try {
+      gallery.value = unwrap(
+        await productImageApi.gallery(targetId)
+      )
+    } catch {
+      gallery.value = null
+    }
+
   } finally {
     saving.value = false
+    uploadProgress.value = ''
   }
 }
 
@@ -228,7 +442,11 @@ function changePage(page) {
   load()
 }
 
-onMounted(load)
+onMounted(() => {
+  load()
+  loadStorefronts()
+  loadProducts()
+})
 </script>
 
 <template>
@@ -281,14 +499,62 @@ onMounted(load)
         class="cd-toolbar"
         @submit.prevent="openGallery(productId)"
       >
+        <select
+          v-model="selectedStore"
+          aria-label="Filter by storefront"
+          :disabled="saving"
+          @change="loadProducts"
+        >
+          <option value="">All storefronts</option>
+
+          <option
+            v-for="store in storefrontOptions"
+            :key="store.id"
+            :value="store.id"
+          >
+            {{ store.name }}
+          </option>
+        </select>
+
         <input
-          v-model="productId"
-          type="number"
-          min="1"
-          placeholder="Enter product ID"
-          aria-label="Product ID"
-          required
+          v-model="productSearch"
+          placeholder="Search products by name or SKU"
+          aria-label="Search products"
+          :disabled="saving"
+          @keydown.enter.prevent="loadProducts"
         />
+
+        <button
+          type="button"
+          class="cd-button"
+          :disabled="productLoading || saving"
+          @click="loadProducts"
+        >
+          <Search :size="15" />
+          Find Products
+        </button>
+
+        <select
+          v-model="productId"
+          aria-label="Select product"
+          :disabled="productLoading || saving"
+          required
+        >
+          <option value="">
+            {{ productLoading
+              ? 'Loading products...'
+              : 'Select a product' }}
+          </option>
+
+          <option
+            v-for="product in productOptions"
+            :key="product.id"
+            :value="product.id"
+          >
+            {{ product.name }}
+            — {{ product.store?.name || 'Unassigned' }}
+          </option>
+        </select>
 
         <button
           class="cd-button cd-primary"
@@ -298,6 +564,15 @@ onMounted(load)
           Open Product Gallery
         </button>
       </form>
+
+      <div v-if="productError" class="cd-error">
+        {{ productError }}
+      </div>
+
+      <p class="cd-muted">
+        Showing up to 100 matching products.
+        Refine your search to find a specific product.
+      </p>
 
       <template v-if="gallery">
 
@@ -312,7 +587,8 @@ onMounted(load)
 
           <button
             class="cd-button"
-            @click="gallery = null"
+            :disabled="saving"
+            @click="closeGallery"
           >
             <ArrowLeft :size="15" />
             Close Gallery
@@ -337,15 +613,60 @@ onMounted(load)
             Product image
 
             <input
+              ref="fileInput"
               type="file"
               accept="image/jpeg,image/png,image/webp"
-              required
+              multiple
+              :disabled="saving"
               @change="selectFile"
             />
           </label>
 
+          <p class="cd-muted">
+            Upload up to 10 images at a time.
+            JPEG, PNG or WebP. Maximum 5 MB per image.
+          </p>
+
+          <div
+            v-if="selectedFiles.length"
+            class="ivision-upload-previews"
+          >
+            <article
+              v-for="(item, index) in selectedFiles"
+              :key="item.preview"
+              class="ivision-upload-preview"
+            >
+              <img
+                :src="item.preview"
+                :alt="item.alt_text || item.file.name"
+              />
+
+              <strong>{{ item.file.name }}</strong>
+
+              <small>
+                {{ (item.file.size / 1024).toFixed(0) }} KB
+              </small>
+
+              <input
+                v-model="item.alt_text"
+                maxlength="255"
+                placeholder="Image description"
+                :disabled="saving"
+              />
+
+              <button
+                type="button"
+                class="cd-button cd-danger"
+                :disabled="saving"
+                @click="removeSelectedFile(index)"
+              >
+                Remove
+              </button>
+            </article>
+          </div>
+
           <label class="cd-field">
-            Alternative text
+            Default alternative text
 
             <input
               v-model="uploadForm.alt_text"
@@ -359,17 +680,27 @@ onMounted(load)
               v-model="uploadForm.is_primary"
               type="checkbox"
             />
-            Set as primary image
+            Set first uploaded image as primary
           </label>
 
           <button
             class="cd-button cd-primary"
-            :disabled="saving || !selectedFile"
+            :disabled="saving || !selectedFiles.length"
           >
             <ImagePlus :size="15" />
-            {{ saving ? 'Saving...' : 'Upload Image' }}
+            {{ saving
+              ? uploadProgress || 'Saving...'
+              : `Upload ${selectedFiles.length || ''} Image(s)` }}
           </button>
         </form>
+
+        <div
+          v-if="uploadSuccess"
+          class="ivision-upload-success"
+          role="status"
+        >
+          {{ uploadSuccess }}
+        </div>
 
         <div
           v-if="!gallery.images?.length"
@@ -576,3 +907,71 @@ onMounted(load)
     </article>
   </section>
 </template>
+
+
+<style scoped>
+.ivision-upload-previews {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.ivision-upload-preview {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.ivision-upload-preview img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  background: #f8fafc;
+  border-radius: 6px;
+}
+
+.ivision-upload-preview strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ivision-upload-preview small {
+  color: #64748b;
+}
+
+.ivision-upload-preview input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 9px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.ivision-upload-success {
+  padding: 14px;
+  margin: 16px 0;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  color: #047857;
+  font-size: 13px;
+}
+
+.cd-toolbar select {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+</style>

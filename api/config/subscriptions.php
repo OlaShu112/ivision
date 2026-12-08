@@ -2,6 +2,12 @@
 
 return [
 
+    'test_payments_enabled' => env(
+        'SUBSCRIPTION_TEST_PAYMENTS_ENABLED',
+        false
+    ),
+
+
     'checkout_enabled' => env(
         'SUBSCRIPTION_CHECKOUT_ENABLED',
         false

@@ -26,9 +26,7 @@ class MerchantProfileSeeder extends Seeder
             );
         }
 
-        $database = DB::selectOne(
-            'SELECT DATABASE() AS database_name'
-        )->database_name;
+        $database = DB::connection()->getDatabaseName();
 
         if ($database !== 'ivision') {
             throw new RuntimeException(

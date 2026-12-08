@@ -42,7 +42,15 @@ class ProductWriteService
         int $categoryId
     ): Category {
         $category = Category::query()
-            ->findOrFail($categoryId);
+            ->lockForUpdate()
+            ->find($categoryId);
+
+        if (!$category || !(bool) $category->is_active) {
+            throw ValidationException::withMessages([
+                'category_id' =>
+                    'Please select an active product category.',
+            ]);
+        }
 
         $compatible = $store->business_category_id !== null
             ? (

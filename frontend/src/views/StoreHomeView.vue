@@ -1,4 +1,8 @@
 <script setup>
+
+import TemplateHero from '@/templates/shared/TemplateHero.vue'
+import TemplateBenefits from '@/templates/shared/TemplateBenefits.vue'
+
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useStorefrontStore } from '@/stores/storefront'
@@ -148,6 +152,60 @@ watch(
   },
   { immediate: true }
 )
+
+/*
+|--------------------------------------------------------------------------
+| Classic Homepage Presentation
+|--------------------------------------------------------------------------
+*/
+
+const classicHeroSlides = computed(() => {
+  const settings = theme.value || {}
+
+  const configured = Array.isArray(settings.hero_slides)
+    ? settings.hero_slides
+    : []
+
+  const slides = configured
+    .filter(slide => slide && slide.enabled !== false && slide.heading)
+    .map(slide => ({
+      eyebrow: slide.eyebrow || '',
+      heading: slide.heading,
+      description: slide.description || '',
+      image: slide.image || '',
+      imageAlt: slide.imageAlt || '',
+      primaryLabel: slide.primaryLabel || 'Shop Now',
+      primaryTo: shopLink.value,
+      secondaryLabel: slide.secondaryLabel || 'Explore Collections',
+      secondaryTo: {
+        ...shopLink.value
+      }
+    }))
+
+  if (slides.length) return slides
+
+  return [{
+    eyebrow: `Welcome to ${store.value?.name || ''}`,
+    heading: settings.hero_title || store.value?.name || '',
+    description:
+      settings.hero_subtitle ||
+      store.value?.tagline ||
+      '',
+    image: settings.hero_image_url || settings.hero_image || '',
+    primaryLabel: settings.hero_button_text || 'Shop Now',
+    primaryTo: shopLink.value,
+    secondaryLabel: 'Explore Collections',
+    secondaryTo: shopLink.value
+  }]
+})
+
+const classicBenefits = computed(() => {
+  const items = theme.value?.benefits
+
+  return Array.isArray(items) ? items : []
+})
+
+
 </script>
 
 <template>
@@ -158,45 +216,13 @@ watch(
       :key="section.type"
     >
 
-      <section
-        v-if="section.type === 'hero'"
-        class="store-hero"
-      >
+      <template v-if="section.type === 'hero'">
 
-        <img
-          v-if="store.logo_url"
-          :src="store.logo_url"
-          :alt="store.name"
-          class="hero-logo"
-        />
+        <TemplateHero :slides="classicHeroSlides" />
 
-        <p class="eyebrow">
-          Welcome to {{ store.name }}
-        </p>
+        <TemplateBenefits :items="classicBenefits" />
 
-        <h1>
-          {{ theme.hero_title || store.name }}
-        </h1>
-
-        <p class="hero-description">
-          {{
-            theme.hero_subtitle ||
-            store.tagline ||
-            'Discover our latest collection.'
-          }}
-        </p>
-
-        <RouterLink
-          :to="shopLink"
-          class="primary-button"
-        >
-          {{
-            theme.hero_button_text ||
-            'Shop Collection'
-          }}
-        </RouterLink>
-
-      </section>
+      </template>
 
       <section
         v-else-if="section.type === 'categories'"

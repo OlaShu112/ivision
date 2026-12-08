@@ -1,5 +1,7 @@
 
 <script setup>
+import BusinessWebsiteSelection from '@/components/admin/BusinessWebsiteSelection.vue'
+
 import { computed, onMounted, ref } from 'vue'
 import { api } from '@/api/http'
 import { usePlatformStore } from '@/stores/platform'
@@ -319,6 +321,7 @@ onMounted(() => loadStores())
               <th>Store</th>
               <th>Owner</th>
               <th>Category</th>
+<th>Website Solution</th>
               <th>Status</th>
               <th>Actions</th>
             </tr>
@@ -351,6 +354,7 @@ onMounted(() => loadStores())
                   '—'
                 }}
               </td>
+<td><BusinessWebsiteSelection :store="store" /></td>
 
               <td>
                 <span

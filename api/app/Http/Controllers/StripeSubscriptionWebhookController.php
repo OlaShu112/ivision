@@ -45,7 +45,9 @@ class StripeSubscriptionWebhookController extends Controller
             ], 400);
         }
 
-        if (!$event->livemode) {
+        if (!\App\Services\SubscriptionLifecycleService::acceptsPaymentMode(
+            $event->livemode
+        )) {
             return response()->json([
                 'received' => true,
                 'ignored' => true,

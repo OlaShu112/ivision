@@ -3,6 +3,8 @@
 namespace App\Http\Requests\MarketplaceManagement;
 
 use Illuminate\Foundation\Http\FormRequest;
+use App\Rules\InternationalCountryCode;
+use App\Rules\InternationalPhoneNumber;
 
 class UpdateMerchantRequest extends FormRequest
 {
@@ -73,16 +75,16 @@ class UpdateMerchantRequest extends FormRequest
                 'sometimes',
                 'nullable',
                 'string',
-                'max:50',
-                'regex:/^[0-9+().\s\-]+$/',
+                'max:16',
+                new InternationalPhoneNumber(),
             ],
 
             'country_code' => [
                 'sometimes',
-                'nullable',
+                'required',
                 'string',
                 'size:2',
-                'regex:/^[A-Z]{2}$/',
+                new InternationalCountryCode(),
             ],
 
             /*

@@ -43,7 +43,23 @@ class StoreController extends Controller
                 'status',
             ]);
 
-        return response()->json($store);
+        $response = $store->toArray();
+
+        if ($store->websiteTheme) {
+            $response['website_theme'] = array_replace(
+                $store->websiteTheme->toArray(),
+
+                \App\Support\Website\PublishedHomepageContent::from(
+                    $store->websiteTheme
+                )
+            );
+
+            unset(
+                $response['website_theme']['draft_settings']
+            );
+        }
+
+        return response()->json($response);
     }
 
     /**
@@ -77,6 +93,28 @@ class StoreController extends Controller
         }
 
         $data = $request->validate([
+            'template' => [
+                'nullable',
+                Rule::in([
+                    'ivision-classic',
+                    'ivision-luxe',
+                    'ivision-corporate',
+                    'ivision-services',
+                    'ivision-studio',
+                    'ivision-portfolio',
+                ]),
+            ],
+
+            'website_type' => [
+                'nullable',
+                Rule::in([
+                    'ecommerce',
+                    'corporate',
+                    'services',
+                    'portfolio',
+                ]),
+            ],
+
             'name' => [
                 'required',
                 'string',
@@ -179,6 +217,12 @@ class StoreController extends Controller
                  */
 
                 $newStore = Store::create([
+                    'website_type' =>
+                        $data['website_type'] ?? 'ecommerce',
+
+                    'preferred_template' =>
+                        $data['template'] ?? null,
+
                     'user_id' => $user->id,
 
                     'brand_id' => $brand->id,

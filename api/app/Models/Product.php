@@ -22,6 +22,8 @@ class Product extends Model
         'name',
         'slug',
         'description',
+        'attributes',
+        'weight_kg',
         'notes_top',
         'notes_heart',
         'notes_base',
@@ -36,6 +38,14 @@ class Product extends Model
     protected $casts = [
         'is_featured' => 'boolean',
         'is_active' => 'boolean',
+        'attributes' => 'array',
+        'weight_kg' => 'decimal:3',
+        'approval_version' => 'integer',
+        'submitted_at' => 'datetime',
+        'approved_at' => 'datetime',
+        'rejected_at' => 'datetime',
+        'suspended_at' => 'datetime',
+        'archived_at' => 'datetime',
     ];
 
     protected $appends = ['image_url'];
@@ -117,7 +127,15 @@ class Product extends Model
      */
     public function scopeActive(Builder $q): Builder
     {
-        return $q->where('is_active', true);
+        return $q
+            ->where('is_active', true)
+            ->where('approval_status', 'approved')
+            ->whereHas('store', function ($store) {
+                $store->where('status', 'active');
+            })
+            ->whereHas('category', function ($category) {
+                $category->where('is_active', true);
+            });
     }
 
     public function images(): HasMany

@@ -54,9 +54,9 @@ class PlatformCustomerController extends Controller
             $search = '%' . $filters['q'] . '%';
 
             $query->where(function ($query) use ($search) {
-                $query->where('users.name', 'like', $search)
-                    ->orWhere('users.email', 'like', $search)
-                    ->orWhere('users.phone', 'like', $search);
+                $query->where('users.name', 'ilike', $search)
+                    ->orWhere('users.email', 'ilike', $search)
+                    ->orWhere('users.phone', 'ilike', $search);
             });
         }
 

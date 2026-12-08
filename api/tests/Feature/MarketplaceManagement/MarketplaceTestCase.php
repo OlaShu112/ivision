@@ -32,7 +32,7 @@ abstract class MarketplaceTestCase extends TestCase
         $connection = DB::connection();
 
         $actualDatabase = $connection->selectOne(
-            'SELECT DATABASE() AS database_name'
+            'SELECT current_database() AS database_name'
         )->database_name;
 
         if (

@@ -1,6 +1,14 @@
 <script setup>
-import { reactive, watch } from 'vue'
+import { reactive, ref, watch } from 'vue'
 import { Save, ShieldCheck } from 'lucide-vue-next'
+
+import CountrySelect from '@/components/shared/international/CountrySelect.vue'
+
+import InternationalPhoneInput from '@/components/shared/international/InternationalPhoneInput.vue'
+
+import {
+  isValidLegalCountryCode,
+} from '@/utils/international/countries.js'
 
 const props = defineProps({
   profile: {
@@ -39,26 +47,46 @@ const fields = [
     type: 'email',
   },
   {
-    key: 'business_phone',
-    label: 'Business Telephone',
-    placeholder: '+44',
-    maxlength: 50,
-    type: 'tel',
-  },
-  {
     key: 'country_code',
-    label: 'Country Code',
-    placeholder: 'GB',
+    label: 'Country of Business Registration',
+    placeholder: 'Select business country',
     maxlength: 2,
     type: 'text',
+  },
+  {
+    key: 'business_phone',
+    label: 'Business Telephone',
+    placeholder: 'Enter telephone number',
+    maxlength: 50,
+    type: 'tel',
   },
 ]
 
 const form = reactive({})
 
+const phoneInput = ref(null)
+
+const localErrors = reactive({
+  country_code: '',
+})
+
+function fieldError(key) {
+  const error = props.errors?.[key]
+
+  return localErrors[key] ||
+    (Array.isArray(error) ? error[0] : error) ||
+    ''
+}
+
+function handleCountryChange() {
+  localErrors.country_code = ''
+}
+
 watch(
   () => props.profile,
   profile => {
+    localErrors.country_code = ''
+
     fields.forEach(field => {
       form[field.key] = profile?.[field.key] ?? ''
     })
@@ -66,18 +94,49 @@ watch(
   { immediate: true }
 )
 
+/*
+|--------------------------------------------------------------------------
+| Merchant Profile Validation and Submission
+|--------------------------------------------------------------------------
+*/
+
 function submit() {
+  if (props.submitting) return
+
+  localErrors.country_code = ''
+
+  const countryCode = String(
+    form.country_code ?? ''
+  ).trim().toUpperCase()
+
+  const countryValid = isValidLegalCountryCode(countryCode)
+
+  if (!countryValid) {
+    localErrors.country_code =
+      'Please select a valid country of business registration.'
+  }
+
+  const telephoneValid =
+    phoneInput.value?.validate() === true
+
+  if (!countryValid || !telephoneValid) {
+    return
+  }
+
   const payload = {}
 
   fields.forEach(field => {
-    let value = String(form[field.key] ?? '').trim()
-
-    if (field.key === 'country_code') {
-      value = value.toUpperCase()
-    }
+    const value = String(
+      form[field.key] ?? ''
+    ).trim()
 
     payload[field.key] = value || null
   })
+
+  payload.country_code = countryCode
+
+  payload.business_phone =
+    phoneInput.value.getNormalizedValue() || null
 
   emit('submit', payload)
 }
@@ -102,29 +161,56 @@ function submit() {
           :key="field.key"
           class="mm-field"
         >
-          <label :for="field.key">
-            {{ field.label }}
-          </label>
+          <!-- International Registration Country -->
 
-          <input
-            :id="field.key"
-            v-model="form[field.key]"
-            :type="field.type"
-            :placeholder="field.placeholder"
-            :maxlength="field.maxlength"
-            :pattern="
-              field.key === 'country_code'
-                ? '[A-Za-z]{2}'
-                : undefined
-            "
+          <CountrySelect
+            v-if="field.key === 'country_code'"
+            v-model="form.country_code"
+            reference-type="legal"
+            label="Country of Business Registration"
+            placeholder="Select business country"
+            :required="true"
+            :disabled="submitting"
+            :error="fieldError('country_code')"
+            @change="handleCountryChange"
           />
 
-          <span
-            v-if="errors[field.key]"
-            class="mm-field-error"
-          >
-            {{ errors[field.key][0] }}
-          </span>
+          <!-- International Business Telephone -->
+
+          <InternationalPhoneInput
+            v-else-if="field.key === 'business_phone'"
+            :ref="element => phoneInput = element"
+            v-model="form.business_phone"
+            :default-country="form.country_code"
+            label="Business Telephone"
+            placeholder="Enter telephone number"
+            :disabled="submitting"
+            :error="fieldError('business_phone')"
+            :show-validation="true"
+          />
+
+          <!-- Standard Business Information -->
+
+          <template v-else>
+            <label :for="field.key">
+              {{ field.label }}
+            </label>
+
+            <input
+              :id="field.key"
+              v-model="form[field.key]"
+              :type="field.type"
+              :placeholder="field.placeholder"
+              :maxlength="field.maxlength"
+            />
+
+            <span
+              v-if="fieldError(field.key)"
+              class="mm-field-error"
+            >
+              {{ fieldError(field.key) }}
+            </span>
+          </template>
         </div>
       </div>
     </fieldset>

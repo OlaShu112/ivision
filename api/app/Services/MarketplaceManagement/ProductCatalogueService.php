@@ -119,15 +119,15 @@ class ProductCatalogueService
             $query->where(function ($query) use ($search) {
 
                 $query
-                    ->where('name', 'like', "%{$search}%")
-                    ->orWhere('slug', 'like', "%{$search}%")
+                    ->where('name', 'ilike', "%{$search}%")
+                    ->orWhere('slug', 'ilike', "%{$search}%")
 
                     ->orWhereHas(
                         'variants',
                         fn ($variant) =>
                             $variant->where(
                                 'sku',
-                                'like',
+                                'ilike',
                                 "%{$search}%"
                             )
                     )
@@ -137,7 +137,7 @@ class ProductCatalogueService
                         fn ($store) =>
                             $store->where(
                                 'name',
-                                'like',
+                                'ilike',
                                 "%{$search}%"
                             )
                     );

@@ -23,9 +23,9 @@ class SubscriptionCheckoutService
         );
 
         abort_unless(
-            config('subscriptions.live_payments_enabled', false),
+            SubscriptionLifecycleService::paymentModeConfigured(),
             503,
-            'Live subscription payments are not enabled.'
+            'Subscription payment mode is not enabled.'
         );
 
         abort_unless(
@@ -107,9 +107,9 @@ class SubscriptionCheckoutService
         $secret = (string) config('stripe.secret');
 
         abort_unless(
-            str_starts_with($secret, 'sk_live_'),
+            SubscriptionLifecycleService::paymentModeConfigured(),
             503,
-            'Live Stripe configuration is required.'
+            'Valid Stripe payment configuration is required.'
         );
 
         $stripe = new StripeClient($secret);
@@ -122,7 +122,7 @@ class SubscriptionCheckoutService
 
         abort_unless(
             $price->active
-            && $price->livemode
+            && SubscriptionLifecycleService::acceptsPaymentMode($price->livemode)
             && $price->type === 'recurring'
             && $price->currency === 'gbp'
             && $price->billing_scheme === 'per_unit'
@@ -231,7 +231,7 @@ class SubscriptionCheckoutService
             );
 
             abort_unless(
-                $existing->livemode
+                SubscriptionLifecycleService::acceptsPaymentMode($existing->livemode)
                 && $existing->mode === 'subscription'
                 && $existing->client_reference_id ===
                     (string) $attempt->id
@@ -318,7 +318,7 @@ class SubscriptionCheckoutService
         );
 
         abort_unless(
-            $session->livemode
+            SubscriptionLifecycleService::acceptsPaymentMode($session->livemode)
             && $session->mode === 'subscription'
             && $session->client_reference_id ===
                 (string) $attempt->id

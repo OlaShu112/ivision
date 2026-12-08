@@ -95,11 +95,11 @@ async function submit() {
     </div>
 
     <div
-      v-if="packageSelected && websiteSolution"
+      v-if="selection.website_type && websiteSolution"
       class="selected-package"
     >
       <span class="package-caption">
-        YOUR SELECTED PACKAGE
+        YOUR WEBSITE SELECTION
       </span>
 
       <div class="package-row">
@@ -110,7 +110,7 @@ async function submit() {
         </strong>
       </div>
 
-      <div class="package-row">
+      <div v-if="selection.billing" class="package-row">
         <span>Billing cycle</span>
 
         <strong>
@@ -122,6 +122,17 @@ async function submit() {
         </strong>
       </div>
 
+      <div
+        v-if="selection.template"
+        class="package-row"
+      >
+        <span>Website template</span>
+
+        <strong style="text-transform: capitalize">
+          {{ selection.template.replace(/-/g, ' ') }}
+        </strong>
+      </div>
+
       <RouterLink
         :to="{
           name: 'platform-home',
@@ -130,7 +141,7 @@ async function submit() {
         }"
         class="change-package"
       >
-        Review Selected Package
+        Review Website Selection
       </RouterLink>
     </div>
 

@@ -7,6 +7,16 @@ import {
 
 import { api } from '@/api/http'
 
+import HeroSliderEditor
+  from '@/components/seller/website/HeroSliderEditor.vue'
+
+import BenefitsEditor
+  from '@/components/seller/website/BenefitsEditor.vue'
+
+import TemplateBenefits
+  from '@/templates/shared/TemplateBenefits.vue'
+
+
 const loading = ref(true)
 const saving = ref(false)
 const error = ref('')
@@ -74,6 +84,8 @@ const editableFields = [
   'announcement_colour',
   'header_settings',
   'navigation_items',
+  'hero_slides',
+  'benefits',
   'hero_title',
   'hero_subtitle',
   'hero_button_text',
@@ -99,6 +111,53 @@ const previewWidth = computed(() => ({
   tablet: '768px',
   mobile: '390px'
 }[device.value]))
+
+/*
+|--------------------------------------------------------------------------
+| Classic Homepage Preview
+|--------------------------------------------------------------------------
+*/
+
+const previewSlides = computed(() =>
+  (form.value.hero_slides || [])
+    .filter(slide =>
+      slide &&
+      slide.enabled !== false &&
+      slide.heading?.trim()
+    )
+    .slice(0, 6)
+)
+
+const previewSlideIndex = ref(0)
+
+const previewSlide = computed(() => {
+  const slides = previewSlides.value
+
+  if (slides.length) {
+    return slides[
+      previewSlideIndex.value % slides.length
+    ]
+  }
+
+  return {
+    eyebrow: '',
+    heading: form.value.hero_title || store.value?.name,
+    description: form.value.hero_subtitle,
+    image: form.value.hero_image || '',
+    imageAlt: '',
+    primaryLabel: form.value.hero_button_text,
+    secondaryLabel: ''
+  }
+})
+
+function changePreviewSlide(direction) {
+  const count = previewSlides.value.length
+
+  if (!count) return
+
+  previewSlideIndex.value =
+    (previewSlideIndex.value % count + direction + count) % count
+}
 
 const enabledNavigation = computed(() =>
   (form.value.navigation_items || [])
@@ -167,6 +226,14 @@ function applyResponse(response) {
     seo_title: '',
     seo_description: '',
     ...theme,
+
+    hero_slides: Array.isArray(theme.hero_slides)
+      ? theme.hero_slides.map(item => ({ ...item }))
+      : [],
+
+    benefits: Array.isArray(theme.benefits)
+      ? theme.benefits.map(item => ({ ...item }))
+      : [],
 
     header_settings: {
       layout: 'double_row',
@@ -869,6 +936,30 @@ onMounted(loadTheme)
 
           <template v-if="activeSection === 'hero'">
 
+            <!-- CLASSIC HERO SLIDER MANAGEMENT -->
+
+            <HeroSliderEditor
+              v-model="form.hero_slides"
+              :disabled="saving"
+            />
+
+            <!-- CLASSIC BUSINESS BENEFITS -->
+
+            <BenefitsEditor
+              v-model="form.benefits"
+              :disabled="saving"
+            />
+
+            <!-- LEGACY HERO FALLBACK -->
+
+            <h3>Default Hero Banner</h3>
+
+            <p>
+              These settings are used when no enabled
+              hero slides are available.
+            </p>
+
+
             <label for="hero-title">
               Hero heading
             </label>
@@ -1184,34 +1275,92 @@ onMounted(loadTheme)
               :key="section.type"
             >
 
-              <section
-                v-if="section.type === 'hero'"
-                class="preview-hero"
-                :style="{
-                  background: form.secondary_colour,
-                  color: contrastColour(
-                    form.secondary_colour
-                  )
-                }"
-              >
-                <h2>
-                  {{ form.hero_title || store.name }}
-                </h2>
+              <template v-if="section.type === 'hero'">
 
-                <p>{{ form.hero_subtitle }}</p>
-
-                <span
-                  class="preview-button"
+                <section
+                  class="preview-hero"
                   :style="{
-                    background: form.primary_colour,
-                    color: contrastColour(
-                      form.primary_colour
-                    )
+                    background: form.secondary_colour,
+                    color: contrastColour(form.secondary_colour)
                   }"
                 >
-                  {{ form.hero_button_text }}
-                </span>
-              </section>
+
+                  <img
+                    v-if="previewSlide.image"
+                    :src="previewSlide.image"
+                    :alt="previewSlide.imageAlt || ''"
+                    style="
+                      width: 100%;
+                      max-height: 280px;
+                      object-fit: cover;
+                      margin-bottom: 20px;
+                    "
+                  />
+
+                  <small v-if="previewSlide.eyebrow">
+                    {{ previewSlide.eyebrow }}
+                  </small>
+
+                  <h2>{{ previewSlide.heading }}</h2>
+
+                  <p>{{ previewSlide.description }}</p>
+
+                  <span
+                    v-if="previewSlide.primaryLabel"
+                    class="preview-button"
+                    :style="{
+                      background: form.primary_colour,
+                      color: contrastColour(form.primary_colour)
+                    }"
+                  >
+                    {{ previewSlide.primaryLabel }}
+                  </span>
+
+                  <p v-if="previewSlide.secondaryLabel">
+                    {{ previewSlide.secondaryLabel }}
+                  </p>
+
+                  <div
+                    v-if="previewSlides.length > 1"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      gap: 12px;
+                      margin-top: 20px;
+                    "
+                  >
+                    <button
+                      type="button"
+                      aria-label="Previous slide"
+                      @click="changePreviewSlide(-1)"
+                    >
+                      Previous
+                    </button>
+
+                    <small>
+                      {{
+                        previewSlideIndex % previewSlides.length + 1
+                      }}
+                      / {{ previewSlides.length }}
+                    </small>
+
+                    <button
+                      type="button"
+                      aria-label="Next slide"
+                      @click="changePreviewSlide(1)"
+                    >
+                      Next
+                    </button>
+                  </div>
+
+                </section>
+
+                <TemplateBenefits
+                  :items="form.benefits || []"
+                />
+
+              </template>
 
               <section
                 v-else-if="section.type === 'categories'"

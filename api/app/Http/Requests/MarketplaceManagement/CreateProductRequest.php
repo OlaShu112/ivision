@@ -25,7 +25,8 @@ class CreateProductRequest extends FormRequest
             'category_id' => [
                 'required',
                 'integer',
-                'exists:categories,id',
+                Rule::exists('categories', 'id')
+                    ->where('is_active', true),
             ],
 
             'brand_id' => [

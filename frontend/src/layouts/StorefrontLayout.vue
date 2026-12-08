@@ -1,5 +1,10 @@
 <script setup>
 import {
+  DEFAULT_TEMPLATE,
+  resolveWebsiteTemplate
+} from '@/templates/registry'
+
+import {
   computed,
   watch,
   onBeforeUnmount
@@ -36,6 +41,11 @@ const store = computed(() =>
 const theme = computed(
   () => websiteVariables(store.value)
 )
+
+const activeTemplate = computed(() =>
+  resolveWebsiteTemplate(DEFAULT_TEMPLATE)
+)
+
 
 const originalTitle = document.title
 
@@ -110,6 +120,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     class="tenant-website"
+    :class="activeTemplate?.cssClass"
     :style="theme"
   >
     <div

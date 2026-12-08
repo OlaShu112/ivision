@@ -468,7 +468,7 @@ async function confirmSubscriptionPayment() {
       if (paymentConfirmationStopped) return
 
       if (response?.dashboard_access?.allowed === true) {
-        window.location.replace('/seller')
+        window.location.replace('/seller/login')
         return
       }
     } catch {

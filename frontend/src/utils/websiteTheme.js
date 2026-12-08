@@ -128,7 +128,12 @@ export function navigationItems(store) {
     Array.isArray(configured)
       ? configured
       : defaults
-  ).filter(item => item.enabled !== false)
+  ).filter(item =>
+    item &&
+    typeof item.label === 'string' &&
+    item.label.trim() !== '' &&
+    item.enabled !== false
+  )
 }
 
 export function navigationDestination(store, item) {

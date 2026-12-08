@@ -1066,6 +1066,39 @@ const routes = [
           },
 
           {
+            path: 'products/create',
+            name: 'admin.marketplace.products.create',
+            component: () => import(
+              '@/views/admin/marketplace-management/ProductCreateView.vue'
+            ),
+            meta: {
+              title: 'Create Product',
+            },
+          },
+
+          {
+            path: 'products/:id(\\d+)/edit',
+            name: 'admin.marketplace.products.edit',
+            component: () => import(
+              '@/views/admin/marketplace-management/ProductEditView.vue'
+            ),
+            meta: {
+              title: 'Edit Product',
+            },
+          },
+
+          {
+            path: 'products/:id(\\d+)',
+            name: 'admin.marketplace.products.show',
+            component: () => import(
+              '@/views/admin/marketplace-management/ProductDetailsView.vue'
+            ),
+            meta: {
+              title: 'Product Details',
+            },
+          },
+
+          {
             path: 'products',
             name: 'admin.marketplace.products.index',
             component: () => import(

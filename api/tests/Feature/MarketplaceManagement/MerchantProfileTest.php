@@ -234,7 +234,7 @@ class MerchantProfileTest extends MarketplaceTestCase
                 'legal_business_name' => 'IVISION Test Business Ltd',
                 'business_registration_number' => '12345678',
                 'business_email' => 'business@example.com',
-                'business_phone' => '+44 7700 900123',
+                'business_phone' => '+447400123456',
                 'country_code' => 'gb',
             ]
         )
@@ -621,4 +621,285 @@ class MerchantProfileTest extends MarketplaceTestCase
                 'business_email',
             ]);
     }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | International Business Information Validation
+    |--------------------------------------------------------------------------
+    */
+
+    public function test_invalid_country_code_is_rejected(): void
+    {
+        $this->authorizeAdministrator();
+
+        $store = $this->merchant();
+
+        $this->patchJson(
+            $this->profileUrl($store),
+            [
+                'country_code' => 'ZZ',
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'country_code',
+            ]);
+    }
+
+    public function test_null_country_code_is_rejected(): void
+    {
+        $this->authorizeAdministrator();
+
+        $store = $this->merchant();
+
+        $this->patchJson(
+            $this->profileUrl($store),
+            [
+                'country_code' => null,
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'country_code',
+            ]);
+    }
+
+    public function test_invalid_international_phone_is_rejected(): void
+    {
+        $this->authorizeAdministrator();
+
+        $store = $this->merchant();
+
+        $this->patchJson(
+            $this->profileUrl($store),
+            [
+                'business_phone' => '+44123',
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'business_phone',
+            ]);
+    }
+
+    public function test_national_only_phone_is_rejected(): void
+    {
+        $this->authorizeAdministrator();
+
+        $store = $this->merchant();
+
+        $this->patchJson(
+            $this->profileUrl($store),
+            [
+                'country_code' => 'GB',
+                'business_phone' => '07400123456',
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'business_phone',
+            ]);
+    }
+
+    public function test_uk_phone_is_persisted_in_e164_format(): void
+    {
+        $this->authorizeAdministrator();
+
+        $store = $this->merchant();
+
+        $this->patchJson(
+            $this->profileUrl($store),
+            [
+                'country_code' => 'gb',
+                'business_phone' => '+447400123456',
+            ]
+        )
+            ->assertOk()
+            ->assertJsonPath('data.country_code', 'GB')
+            ->assertJsonPath(
+                'data.business_phone',
+                '+447400123456'
+            );
+
+        $this->assertDatabaseHas(
+            'marketplace_merchant_profiles',
+            [
+                'user_id' => $store->user_id,
+                'country_code' => 'GB',
+                'business_phone' => '+447400123456',
+            ]
+        );
+    }
+
+    public function test_nigerian_business_information_is_accepted(): void
+    {
+        $this->authorizeAdministrator();
+
+        $store = $this->merchant();
+
+        $this->patchJson(
+            $this->profileUrl($store),
+            [
+                'country_code' => 'ng',
+                'business_phone' => '+2348012345678',
+            ]
+        )
+            ->assertOk()
+            ->assertJsonPath('data.country_code', 'NG')
+            ->assertJsonPath(
+                'data.business_phone',
+                '+2348012345678'
+            );
+
+        $this->assertDatabaseHas(
+            'marketplace_merchant_profiles',
+            [
+                'user_id' => $store->user_id,
+                'country_code' => 'NG',
+                'business_phone' => '+2348012345678',
+            ]
+        );
+    }
+
+    public function test_business_country_and_phone_country_are_independent(): void
+    {
+        $this->authorizeAdministrator();
+
+        $store = $this->merchant();
+
+        $this->patchJson(
+            $this->profileUrl($store),
+            [
+                'country_code' => 'GB',
+                'business_phone' => '+2348012345678',
+            ]
+        )
+            ->assertOk()
+            ->assertJsonPath('data.country_code', 'GB')
+            ->assertJsonPath(
+                'data.business_phone',
+                '+2348012345678'
+            );
+
+        $this->assertDatabaseHas(
+            'marketplace_merchant_profiles',
+            [
+                'user_id' => $store->user_id,
+                'country_code' => 'GB',
+                'business_phone' => '+2348012345678',
+            ]
+        );
+    }
+
+    public function test_optional_business_phone_can_be_cleared(): void
+    {
+        $this->authorizeAdministrator();
+
+        $store = $this->merchant();
+
+        $this->patchJson(
+            $this->profileUrl($store),
+            [
+                'country_code' => 'GB',
+                'business_phone' => '+447400123456',
+            ]
+        )->assertOk();
+
+        $this->patchJson(
+            $this->profileUrl($store),
+            [
+                'business_phone' => null,
+            ]
+        )
+            ->assertOk()
+            ->assertJsonPath('data.business_phone', null)
+            ->assertJsonPath('data.country_code', 'GB');
+
+        $this->assertDatabaseHas(
+            'marketplace_merchant_profiles',
+            [
+                'user_id' => $store->user_id,
+                'country_code' => 'GB',
+                'business_phone' => null,
+            ]
+        );
+    }
+
+    public function test_partial_update_preserves_international_information(): void
+    {
+        $this->authorizeAdministrator();
+
+        $store = $this->merchant();
+
+        $this->patchJson(
+            $this->profileUrl($store),
+            [
+                'country_code' => 'GB',
+                'business_phone' => '+447400123456',
+            ]
+        )->assertOk();
+
+        $this->patchJson(
+            $this->profileUrl($store),
+            [
+                'legal_business_name' => 'Updated International Business',
+            ]
+        )
+            ->assertOk()
+            ->assertJsonPath('data.country_code', 'GB')
+            ->assertJsonPath(
+                'data.business_phone',
+                '+447400123456'
+            );
+
+        $this->assertDatabaseHas(
+            'marketplace_merchant_profiles',
+            [
+                'user_id' => $store->user_id,
+                'legal_business_name' =>
+                    'Updated International Business',
+                'country_code' => 'GB',
+                'business_phone' => '+447400123456',
+            ]
+        );
+    }
+
+    public function test_invalid_update_preserves_existing_business_information(): void
+    {
+        $this->authorizeAdministrator();
+
+        $store = $this->merchant();
+
+        $this->patchJson(
+            $this->profileUrl($store),
+            [
+                'country_code' => 'GB',
+                'business_phone' => '+447400123456',
+            ]
+        )->assertOk();
+
+        $this->patchJson(
+            $this->profileUrl($store),
+            [
+                'country_code' => 'ZZ',
+                'business_phone' => '+44123',
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'country_code',
+                'business_phone',
+            ]);
+
+        $this->assertDatabaseHas(
+            'marketplace_merchant_profiles',
+            [
+                'user_id' => $store->user_id,
+                'country_code' => 'GB',
+                'business_phone' => '+447400123456',
+            ]
+        );
+    }
+
 }

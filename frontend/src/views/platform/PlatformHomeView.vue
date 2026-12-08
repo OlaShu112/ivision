@@ -108,7 +108,7 @@ const websiteSolutions = [
     heading: 'E-commerce Websites',
     description:
       'Sell products, manage inventory, accept payments and grow your online business.',
-    status: 'Existing foundation'
+    status: 'Available'
   },
   {
     key: 'corporate',
@@ -117,7 +117,7 @@ const websiteSolutions = [
     heading: 'Corporate Websites',
     description:
       'Establish a professional online presence, showcase your organisation and generate business enquiries.',
-    status: 'Coming soon'
+    status: 'Available to apply'
   },
   {
     key: 'services',
@@ -126,7 +126,7 @@ const websiteSolutions = [
     heading: 'Service Websites',
     description:
       'Showcase your professional services, manage appointments and connect with your customers.',
-    status: 'Coming soon'
+    status: 'Available to apply'
   },
   {
     key: 'portfolio',
@@ -135,7 +135,7 @@ const websiteSolutions = [
     heading: 'Portfolio Websites',
     description:
       'Showcase your creativity, professional projects, achievements and expertise.',
-    status: 'Coming soon'
+    status: 'Available to apply'
   }
 ]
 
@@ -156,17 +156,22 @@ const selectedWebsiteSolution = computed(() =>
 )
 
 function selectWebsiteSolution(solution) {
-  const available = websiteSolutions.some(
-    item => item.key === solution.key
-  )
+  const validTypes = [
+    'ecommerce',
+    'corporate',
+    'services',
+    'portfolio'
+  ]
 
-  if (!available) return
+  if (!validTypes.includes(solution?.key)) return
 
   selectedWebsiteType.value = solution.key
 
   router.push({
-    name: 'platform-home',
-    hash: '#pricing'
+    path: '/business/register',
+    query: {
+      website_type: solution.key
+    }
   })
 }
 
@@ -307,7 +312,7 @@ const templateConcepts = [
     headline: 'Discover something exceptional.',
     previewBrand: 'CLASSIC',
     previewButton: 'Explore Collection',
-    status: 'Existing design'
+    status: 'Available'
   },
   {
     key: 'luxe',
@@ -319,7 +324,7 @@ const templateConcepts = [
     headline: 'Elegance in every detail.',
     previewBrand: 'LUXE',
     previewButton: 'Discover More',
-    status: 'Coming soon'
+    status: 'Available to apply'
   },
   {
     key: 'corporate',
@@ -331,7 +336,7 @@ const templateConcepts = [
     headline: 'Building a better tomorrow.',
     previewBrand: 'CORPORATE',
     previewButton: 'Our Services',
-    status: 'Coming soon'
+    status: 'Available to apply'
   },
   {
     key: 'services',
@@ -343,7 +348,7 @@ const templateConcepts = [
     headline: 'Expertise you can trust.',
     previewBrand: 'SERVICES',
     previewButton: 'Book Appointment',
-    status: 'Coming soon'
+    status: 'Available to apply'
   },
   {
     key: 'studio',
@@ -355,7 +360,7 @@ const templateConcepts = [
     headline: 'Creativity without boundaries.',
     previewBrand: 'STUDIO',
     previewButton: 'View Our Work',
-    status: 'Coming soon'
+    status: 'Available to apply'
   },
   {
   key: 'portfolio',
@@ -367,7 +372,7 @@ const templateConcepts = [
   headline: 'Your experience. Your story.',
   previewBrand: 'PORTFOLIO',
   previewButton: 'View My Projects',
-  status: 'Coming soon'
+  status: 'Available to apply'
  }
 ]
 
@@ -854,11 +859,7 @@ const bars = [22, 35, 28, 45, 38, 58, 49, 68, 56, 79, 67, 92]
               :aria-pressed="selectedWebsiteType === solution.key"
               @click="selectWebsiteSolution(solution)"
             >
-              {{
-                selectedWebsiteType === solution.key
-                  ? 'Selected Solution'
-                  : 'Explore Plans'
-              }}
+              Apply Now
 
               <ArrowRight :size="17" />
             </button>

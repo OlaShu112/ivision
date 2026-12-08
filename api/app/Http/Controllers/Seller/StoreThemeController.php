@@ -348,6 +348,15 @@ class StoreThemeController extends Controller
             |--------------------------------------------------------------------------
             */
 
+            ...\App\Support\Website\HomepageContentRules::rules(),
+
+            'hero_image' => [
+                'sometimes',
+                'nullable',
+                'string',
+                'max:2048',
+            ],
+
             'hero_title' => [
                 'sometimes',
                 'nullable',
@@ -594,6 +603,9 @@ class StoreThemeController extends Controller
                 'announcement_colour',
                 'header_settings',
                 'navigation_items',
+                'hero_image',
+                'hero_slides',
+                'benefits',
                 'hero_title',
                 'hero_subtitle',
                 'hero_button_text',
@@ -673,6 +685,11 @@ class StoreThemeController extends Controller
             | Publication management
             |--------------------------------------------------------------------------
             */
+
+            $this->validateHomepageMedia(
+                $lockedStore,
+                $settings
+            );
 
             if ($publish) {
 
@@ -785,6 +802,14 @@ class StoreThemeController extends Controller
 
             $defaults = $templates->defaults($lockedStore);
 
+            $defaults['hero_image'] =
+                $defaults['hero_image'] ?? null;
+
+            $defaults['hero_slides'] = [];
+
+            $defaults['benefits'] = [];
+
+
             /*
              * Only restore editable website settings.
              */
@@ -802,6 +827,9 @@ class StoreThemeController extends Controller
                 'announcement_colour',
                 'header_settings',
                 'navigation_items',
+                'hero_image',
+                'hero_slides',
+                'benefits',
                 'hero_title',
                 'hero_subtitle',
                 'hero_button_text',
@@ -924,4 +952,52 @@ class StoreThemeController extends Controller
 
         return $normalised;
     }
+
+    /**
+     * Ensure homepage photographs belong to this business.
+     */
+    private function validateHomepageMedia(
+        Store $store,
+        array $settings
+    ): void
+    {
+        $images = [];
+
+        if (!empty($settings['hero_image'])) {
+            $images['hero_image'] =
+                $settings['hero_image'];
+        }
+
+        foreach (
+            $settings['hero_slides'] ?? []
+            as $index => $slide
+        ) {
+            if (!empty($slide['image'])) {
+                $images["hero_slides.{$index}.image"] =
+                    $slide['image'];
+            }
+        }
+
+        if (empty($images)) {
+            return;
+        }
+
+        $allowedUrls = $store->media()
+            ->where('collection', 'hero')
+            ->get()
+            ->map(fn ($media) => $media->url)
+            ->all();
+
+        foreach ($images as $field => $url) {
+
+            if (!in_array($url, $allowedUrls, true)) {
+
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    $field =>
+                        'Select an image from your business hero media library.',
+                ]);
+            }
+        }
+    }
+
 }

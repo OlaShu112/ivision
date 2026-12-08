@@ -39,7 +39,7 @@
              value="4"/>
 
         <env name="DB_CONNECTION"
-             value="mysql"
+             value="pgsql"
              force="true"/>
 
         <env name="DB_HOST"
@@ -47,7 +47,7 @@
              force="true"/>
 
         <env name="DB_PORT"
-             value="4306"
+             value="5432"
              force="true"/>
 
         <env name="DB_DATABASE"
@@ -83,13 +83,53 @@
              force="true"/>
 
         <env name="PULSE_ENABLED"
-             value="false"/>
+             value="(false)"/>
 
         <env name="TELESCOPE_ENABLED"
-             value="false"/>
+             value="(false)"/>
 
         <env name="NIGHTWATCH_ENABLED"
-             value="false"/>
+             value="(false)"/>
+
+        <env name="DB_PASSWORD"
+             value=""
+             force="true"/>
+
+        <env name="STRIPE_KEY"
+             value="pk_test_ivision_disabled"
+             force="true"/>
+
+        <env name="STRIPE_SECRET"
+             value="sk_test_ivision_disabled"
+             force="true"/>
+
+        <env name="STRIPE_WEBHOOK_SECRET"
+             value="whsec_ivision_testing"
+             force="true"/>
+
+        <env name="STRIPE_SUBSCRIPTION_WEBHOOK_SECRET"
+             value="whsec_ivision_testing"
+             force="true"/>
+
+        <env name="STRIPE_CONNECT_ENABLED"
+             value="(false)"
+             force="true"/>
+
+        <env name="SUBSCRIPTION_SETTLEMENT_READY"
+             value="(false)"
+             force="true"/>
+
+        <env name="MARKETPLACE_STRIPE_CANCELLATION_ENABLED"
+             value="(false)"
+             force="true"/>
+
+        <env name="MARKETPLACE_STRIPE_REFUNDS_ENABLED"
+             value="(false)"
+             force="true"/>
+
+        <env name="FINANCE_LIVE_OPERATIONS_ENABLED"
+             value="(false)"
+             force="true"/>
 
     </php>
 

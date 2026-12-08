@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class StoreTheme extends Model
 {
     protected $fillable = [
+        'hero_slides',
+        'benefits',
 
         // Website template.
 
@@ -66,6 +68,8 @@ class StoreTheme extends Model
     ];
 
     protected $casts = [
+        'hero_slides' => 'array',
+        'benefits' => 'array',
         'announcement_enabled' => 'boolean',
         'navigation_items' => 'array',
         'header_settings' => 'array',

@@ -44,7 +44,10 @@ class PlatformMarketplacePermissionSeeder extends Seeder
         'marketplace.business_categories.create',
         'marketplace.business_categories.update',
         'marketplace.business_categories.archive',
+        // Product Catalogue Management
         'marketplace.products.view',
+        'marketplace.products.create',
+        'marketplace.products.update',
         'marketplace.categories.view',
         'marketplace.categories.create',
         'marketplace.categories.update',
@@ -170,6 +173,23 @@ class PlatformMarketplacePermissionSeeder extends Seeder
         |--------------------------------------------------------------------------
         */
 
+        $profile = getenv('IVISION_MARKETPLACE_PERMISSION_PROFILE')
+            ?: 'default';
+
+        $permissions = match ($profile) {
+            'default' => self::PERMISSIONS,
+
+            'product_authoring' => [
+                'marketplace.products.view',
+                'marketplace.products.create',
+                'marketplace.products.update',
+            ],
+
+            default => throw new RuntimeException(
+                'Unknown marketplace permission profile.'
+            ),
+        };
+
         $created = 0;
         $existing = 0;
 
@@ -177,9 +197,10 @@ class PlatformMarketplacePermissionSeeder extends Seeder
             $administrator,
             $grantor,
             &$created,
-            &$existing
+            &$existing,
+            $permissions
         ) {
-            foreach (self::PERMISSIONS as $permission) {
+            foreach ($permissions as $permission) {
 
                 $record = PlatformAdminPermission::query()
                     ->firstOrCreate(

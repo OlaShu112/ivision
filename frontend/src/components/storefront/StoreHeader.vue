@@ -117,6 +117,7 @@ watch(
 <template>
   <header
     class="tenant-header"
+    @keydown.esc="mobileMenuOpen = false"
     :class="{
       sticky: settings.sticky_header,
       'single-row': isSingleRow,
@@ -130,7 +131,11 @@ watch(
       <button
         class="mobile-toggle"
         type="button"
-        aria-label="Toggle navigation"
+        :aria-label="
+          mobileMenuOpen
+            ? 'Close navigation'
+            : 'Open navigation'
+        "
         aria-controls="store-navigation"
         :aria-expanded="mobileMenuOpen"
         @click="mobileMenuOpen = !mobileMenuOpen"

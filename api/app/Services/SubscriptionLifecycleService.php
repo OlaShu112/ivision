@@ -22,6 +22,21 @@ class SubscriptionLifecycleService
         string $billingInterval,
         string $websiteType
     ): StoreSubscription {
+
+        if (
+            ($store->website_type ?? 'ecommerce') !== 'ecommerce' ||
+            !in_array(
+                $store->preferred_template,
+                [null, 'ivision-classic'],
+                true
+            )
+        ) {
+            throw ValidationException::withMessages([
+                'website_type' =>
+                    'Your selected website is awaiting activation.',
+            ]);
+        }
+
         if ($websiteType !== 'ecommerce') {
             throw ValidationException::withMessages([
                 'website_type' =>
@@ -187,16 +202,13 @@ class SubscriptionLifecycleService
             'checkout_enabled' =>
                 $eligible
                 && config('subscriptions.checkout_enabled', false)
-                && config('subscriptions.live_payments_enabled', false)
+                && self::paymentModeConfigured()
                 && config('subscriptions.settlement_ready', false)
                 && str_starts_with(
                     (string) config('subscriptions.webhook_secret'),
                     'whsec_'
                 )
-                && str_starts_with(
-                    (string) config('stripe.secret'),
-                    'sk_live_'
-                )
+                && self::paymentModeConfigured()
                 && str_starts_with(
                     (string) (
                         $subscription->billing_interval === 'annual'
@@ -283,7 +295,7 @@ class SubscriptionLifecycleService
             ->where('store_subscription_id', $subscription->id)
             ->where('provider', 'stripe')
             ->where('status', 'succeeded')
-            ->where('livemode', true)
+            ->where('livemode', self::expectedLiveMode())
             ->where('paid_at', '>=', $subscription->current_period_start)
             ->where('paid_at', '<=', now())
             ->exists();
@@ -297,6 +309,51 @@ class SubscriptionLifecycleService
         $result['allowed'] = true;
 
         return $result;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | IVISION Subscription Payment Mode
+    |--------------------------------------------------------------------------
+    */
+
+    public static function testPaymentMode(): bool
+    {
+        return app()->environment('local', 'testing')
+            && config('subscriptions.test_payments_enabled') === true
+            && config('subscriptions.live_payments_enabled') === false
+            && config('finance.default_livemode') === false
+            && config('finance.live_operations_enabled') === false
+            && str_starts_with(
+                (string) config('stripe.secret'),
+                'sk_test_'
+            );
+    }
+
+    public static function paymentModeConfigured(): bool
+    {
+        return self::testPaymentMode()
+            || (
+                config('subscriptions.live_payments_enabled') === true
+                && config('subscriptions.test_payments_enabled') === false
+                && str_starts_with(
+                    (string) config('stripe.secret'),
+                    'sk_live_'
+                )
+            );
+    }
+
+    public static function expectedLiveMode(): bool
+    {
+        return !self::testPaymentMode();
+    }
+
+    public static function acceptsPaymentMode($livemode): bool
+    {
+        return self::paymentModeConfigured()
+            && is_bool($livemode)
+            && $livemode === self::expectedLiveMode();
     }
 
 }

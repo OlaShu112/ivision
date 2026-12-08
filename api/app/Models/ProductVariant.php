@@ -20,6 +20,8 @@ class ProductVariant extends Model
         'size_label',
         'price',
         'stock',
+        'attributes',
+        'low_stock_threshold',
     ];
 
     /**

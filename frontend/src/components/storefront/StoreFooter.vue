@@ -172,9 +172,12 @@ const socialLinks = computed(() =>
               }}
             </a>
 
-            <p v-if="theme.contact_phone">
+            <a
+              v-if="theme.contact_phone"
+              :href="`tel:${theme.contact_phone.replace(/[^+0-9]/g, '')}`"
+            >
               {{ theme.contact_phone }}
-            </p>
+            </a>
 
           </template>
 

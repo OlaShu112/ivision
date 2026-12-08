@@ -20,7 +20,34 @@ class SubscriptionSettlementService
 
     public function handle(Event $event): void
     {
-        if (!$event->livemode) {
+        if (!SubscriptionLifecycleService::acceptsPaymentMode($event->livemode)) {
+            return;
+        }
+
+        if ($event->type === 'checkout.session.completed') {
+
+            $session = $this->stripeClient()
+                ->checkout->sessions->retrieve(
+                    $event->data->object->id
+                );
+
+            if (
+                !SubscriptionLifecycleService::acceptsPaymentMode($session->livemode)
+                || $session->mode !== 'subscription'
+                || ($session->metadata->platform ?? null) !== 'ivision'
+                || ($session->metadata->purpose ?? null) !== 'business_subscription'
+                || $session->status !== 'complete'
+                || $session->payment_status !== 'paid'
+                || !$session->subscription
+                || !$session->invoice
+            ) {
+                return;
+            }
+
+            $this->settleInvoice(
+                $session->invoice
+            );
+
             return;
         }
 
@@ -77,9 +104,9 @@ class SubscriptionSettlementService
 
         $secret = (string) config('stripe.secret');
 
-        if (!str_starts_with($secret, 'sk_live_')) {
+        if (!SubscriptionLifecycleService::paymentModeConfigured()) {
             throw new RuntimeException(
-                'Live Stripe configuration required.'
+                'Valid Stripe payment configuration required.'
             );
         }
 
@@ -119,8 +146,8 @@ class SubscriptionSettlementService
 
         if (
             !$localId
-            || !$invoice->livemode
-            || !$remote->livemode
+            || !SubscriptionLifecycleService::acceptsPaymentMode($invoice->livemode)
+            || !SubscriptionLifecycleService::acceptsPaymentMode($remote->livemode)
             || $invoice->status !== 'paid'
             || $invoice->paid_out_of_band
             || $invoice->currency !== 'gbp'
@@ -153,7 +180,7 @@ class SubscriptionSettlementService
         );
 
         if (
-            !$session->livemode
+            !SubscriptionLifecycleService::acceptsPaymentMode($session->livemode)
             || $session->mode !== 'subscription'
             || $session->status !== 'complete'
             || $session->subscription !== $remote->id
@@ -266,7 +293,7 @@ class SubscriptionSettlementService
 
         if (
             $invoicePayment->invoice !== $invoiceId
-            || !$invoicePayment->livemode
+            || !SubscriptionLifecycleService::acceptsPaymentMode($invoicePayment->livemode)
             || $invoicePayment->currency !== 'gbp'
             || $invoicePayment->amount_paid !== $expectedAmount
             || ($invoicePayment->payment->type ?? null)
@@ -295,7 +322,7 @@ class SubscriptionSettlementService
         );
 
         if (
-            !$intent->livemode
+            !SubscriptionLifecycleService::acceptsPaymentMode($intent->livemode)
             || $intent->status !== 'succeeded'
             || $intent->currency !== 'gbp'
             || $intent->amount_received !== $expectedAmount
@@ -311,7 +338,7 @@ class SubscriptionSettlementService
         if (
             !$charge
             || !is_object($charge)
-            || !$charge->livemode
+            || !SubscriptionLifecycleService::acceptsPaymentMode($charge->livemode)
             || !$charge->paid
             || !$charge->captured
             || $charge->status !== 'succeeded'
@@ -390,7 +417,7 @@ class SubscriptionSettlementService
 
                     'currency' => 'gbp',
 
-                    'livemode' => true,
+                    'livemode' => $invoice->livemode,
 
                     'paid_at' =>
                         Carbon::createFromTimestamp(
@@ -478,7 +505,7 @@ class SubscriptionSettlementService
         );
 
         if (
-            !$remote->livemode
+            !SubscriptionLifecycleService::acceptsPaymentMode($remote->livemode)
             || ($remote->metadata->platform ?? null)
                 !== 'ivision'
             || ($remote->metadata->purpose ?? null)
@@ -576,7 +603,7 @@ class SubscriptionSettlementService
             ->checkout->sessions->retrieve($sessionId);
 
         if (
-            !$session->livemode
+            !SubscriptionLifecycleService::acceptsPaymentMode($session->livemode)
             || $session->mode !== 'subscription'
             || ($session->metadata->platform ?? null)
                 !== 'ivision'
@@ -627,9 +654,9 @@ class SubscriptionSettlementService
     {
         $secret = (string) config('stripe.secret');
 
-        if (!str_starts_with($secret, 'sk_live_')) {
+        if (!SubscriptionLifecycleService::paymentModeConfigured()) {
             throw new RuntimeException(
-                'Live Stripe configuration required.'
+                'Valid Stripe payment configuration required.'
             );
         }
 

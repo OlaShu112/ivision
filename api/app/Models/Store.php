@@ -30,6 +30,8 @@ class Store extends Model
     ];
 
     protected $fillable = [
+        'preferred_template',
+        'website_type',
         'user_id',
         'brand_id',
         'business_category_id',

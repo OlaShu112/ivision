@@ -165,6 +165,62 @@ class ProductLifecycleService
                     break;
             }
 
+            // IVISION_INDEPENDENT_PRODUCT_REVIEW
+
+            if (in_array($operation, ['approve', 'reject'], true)) {
+                $submission = $product->approvalHistory()
+                    ->where('new_status', 'pending')
+                    ->orderByDesc('approval_version')
+                    ->first();
+
+                abort_unless(
+                    $submission !== null,
+                    422,
+                    'A recorded product submission is required.'
+                );
+
+                abort_if(
+                    (int) $submission->performed_by ===
+                    (int) $administrator->id,
+                    403,
+                    'The submitting administrator cannot review this product.'
+                );
+            }
+
+            if (in_array($operation, ['approve', 'reactivate'], true)) {
+                abort_unless(
+                    $product->store()
+                        ->where('status', 'active')
+                        ->exists(),
+                    422,
+                    'The storefront must be active.'
+                );
+
+                abort_unless(
+                    $product->category()
+                        ->where('is_active', true)
+                        ->exists(),
+                    422,
+                    'The product category must be active.'
+                );
+
+                abort_unless(
+                    $product->variants()->exists(),
+                    422,
+                    'The product must have at least one variant.'
+                );
+            }
+
+            if (in_array($operation, [
+                'submit',
+                'reject',
+                'suspend',
+                'archive',
+            ], true)) {
+                $product->is_active = false;
+                $product->is_featured = false;
+            }
+
             $product->forceFill($changes)->save();
 
             $history = new MarketplaceProductApprovalHistory();

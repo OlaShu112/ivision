@@ -73,7 +73,9 @@ function submit() {
 
         <div class="notice">
           This decision will be recorded in the product approval
-          history. It does not currently change public publication.
+          history. Rejected, suspended and archived products
+          cannot remain publicly available. Approval alone
+          does not publish a product.
         </div>
 
         <div v-if="error" class="error" role="alert">

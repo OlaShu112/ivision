@@ -3,6 +3,7 @@
 namespace App\Http\Requests\MarketplaceManagement;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateProductRequest extends FormRequest
 {
@@ -33,7 +34,8 @@ class UpdateProductRequest extends FormRequest
                 'sometimes',
                 'required',
                 'integer',
-                'exists:categories,id',
+                Rule::exists('categories', 'id')
+                    ->where('is_active', true),
             ],
 
             'weight_kg' => [

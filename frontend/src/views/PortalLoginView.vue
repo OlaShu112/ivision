@@ -1,4 +1,6 @@
 <script setup>
+import { onboardingQuery } from '@/utils/businessOnboarding'
+
 import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
@@ -40,31 +42,7 @@ const heading = computed(() =>
 |--------------------------------------------------------------------------
 */
 
-function onboardingQuery(query = {}) {
-  const allowedKeys = [
-    'plan',
-    'billing',
-    'interval',
-    'currency',
-    'template',
-  ]
 
-  const result = {}
-
-  for (const key of allowedKeys) {
-    const value = query[key]
-
-    if (
-      typeof value === 'string' &&
-      value.trim() !== '' &&
-      value.length <= 150
-    ) {
-      result[key] = value
-    }
-  }
-
-  return result
-}
 
 async function login() {
   if (loading.value) return
