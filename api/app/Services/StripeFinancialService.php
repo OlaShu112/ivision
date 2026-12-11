@@ -9,7 +9,7 @@ class StripeFinancialService
 {
     public function client(): StripeClient
     {
-        $secret = config('stripe.secret');
+        $secret = app(\App\Services\Payments\PlatformStripeCredentialService::class)->secretKey();
 
         if (! is_string($secret) || $secret === '') {
             throw new RuntimeException(
@@ -40,7 +40,7 @@ class StripeFinancialService
             );
         }
 
-        $secret = config('stripe.secret');
+        $secret = app(\App\Services\Payments\PlatformStripeCredentialService::class)->secretKey();
 
         if (
             ! is_string($secret) ||

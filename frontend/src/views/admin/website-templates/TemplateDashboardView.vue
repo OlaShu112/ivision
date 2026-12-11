@@ -30,6 +30,7 @@ const error = ref('')
 const message = ref('')
 
 const editingPriceId = ref(null)
+const activationReason = ref('')
 
 const form = reactive({
   price: '',
@@ -212,6 +213,7 @@ async function loadTemplates() {
 async function loadPrices(template) {
 
   selectedTemplate.value = template
+  activationReason.value = ''
 
   prices.value = []
   resetForm()
@@ -423,6 +425,92 @@ async function savePrice() {
 }
 
 onMounted(loadTemplates)
+
+async function openTemplatePricing(template) {
+  try {
+    await loadPrices(template)
+  } finally {
+    requestAnimationFrame(() => {
+      document.querySelector('.pricing-section')
+        ?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        })
+    })
+  }
+}
+
+
+async function changePriceStatus(price) {
+  if (
+    !selectedTemplate.value ||
+    saving.value ||
+    loading.value ||
+    price.livemode
+  ) {
+    return
+  }
+
+  const template = selectedTemplate.value
+  const action = price.is_active
+    ? 'deactivate'
+    : 'activate'
+
+  error.value = ''
+  message.value = ''
+
+  const reason = activationReason.value.trim()
+
+  if (
+    reason.trim().length < 5 ||
+    reason.trim().length > 500
+  ) {
+    error.value =
+      'Enter an activation or deactivation reason in the field above the pricing records.'
+    return
+  }
+
+  if (!window.confirm(
+    `Confirm ${action} of this test-mode price?`
+  )) {
+    return
+  }
+
+  saving.value = true
+  error.value = ''
+  message.value = ''
+
+  try {
+    if (price.is_active) {
+      await adminTemplatePricingApi.deactivate(
+        template.id,
+        price.id,
+        reason.trim()
+      )
+    } else {
+      await adminTemplatePricingApi.activate(
+        template.id,
+        price.id,
+        reason.trim()
+      )
+    }
+
+    await loadPrices(template)
+
+    activationReason.value = ''
+
+    message.value =
+      `Test-mode price ${action}d successfully.`
+
+  } catch (err) {
+    error.value =
+      err.message ||
+      'Unable to change the pricing status.'
+  } finally {
+    saving.value = false
+  }
+}
+
 </script>
 
 <template>
@@ -460,7 +548,7 @@ onMounted(loadTemplates)
           {{
             registering
               ? 'Registering...'
-              : 'Register Official Templates'
+              : 'Synchronise Templates'
           }}
         </button>
 
@@ -488,12 +576,12 @@ onMounted(loadTemplates)
     <section class="summary-grid">
 
       <article class="summary-card">
-        <span>Loaded templates</span>
+        <span>Total Templates</span>
         <strong>{{ templates.length }}</strong>
       </article>
 
       <article class="summary-card">
-        <span>Active templates loaded</span>
+        <span>Published Templates</span>
 
         <strong>
           {{ templates.filter(t => t.is_active).length }}
@@ -550,13 +638,13 @@ onMounted(loadTemplates)
           <p>{{ template.short_description }}</p>
 
           <span class="status-label">
-            {{ template.status }}
+            {{ template.status === 'draft' ? 'Not Published' : template.status }}
           </span>
 
           <button
             class="secondary-button full-width"
             :disabled="loading || saving || registering"
-            @click="loadPrices(template)"
+            @click="openTemplatePricing(template)"
           >
             <Tag :size="16" />
             Manage Pricing
@@ -579,7 +667,37 @@ onMounted(loadTemplates)
     <section
       v-if="selectedTemplate"
       class="pricing-section"
+      style="scroll-margin-top: 100px"
     >
+
+      <div class="panel">
+        <strong>Stripe Test Mode</strong>
+
+        <p>
+          All prices are configured in GBP.
+          No real payments will be collected.
+        </p>
+
+        <p
+          v-if="error"
+          role="alert"
+          style="color: #b91c1c"
+        >
+          {{ error }}
+        </p>
+
+        <p
+          v-if="message"
+          role="status"
+          style="color: #047857"
+        >
+          {{ message }}
+        </p>
+
+        <p v-if="loading" role="status">
+          Loading template pricing...
+        </p>
+      </div>
 
       <div class="panel">
 
@@ -714,7 +832,7 @@ onMounted(loadTemplates)
               <span>Calculated customer price</span>
 
               <strong>
-                {{ money(saleMinor ?? standardMinor) }}
+                {{ standardMinor === null ? 'Enter a price' : money(saleMinor ?? standardMinor) }}
               </strong>
 
               <small v-if="savingMinor > 0">
@@ -747,8 +865,8 @@ onMounted(loadTemplates)
                 saving
                   ? 'Saving...'
                   : editingPriceId
-                    ? 'Update Draft Price'
-                    : 'Create Draft Price'
+                    ? 'Update Price'
+                    : 'Save Price'
               }}
 
             </button>
@@ -758,7 +876,7 @@ onMounted(loadTemplates)
         </form>
 
         <p class="safety-note">
-          Prices are saved as inactive test-mode drafts.
+          New prices are saved as inactive test-mode pricing records.
           Saving a price does not activate checkout.
         </p>
 
@@ -767,6 +885,45 @@ onMounted(loadTemplates)
       <div class="panel">
 
         <h2>Existing Pricing Records</h2>
+
+        <div
+          style="
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #f8fafc;
+          "
+        >
+          <h3>Price Activation Management</h3>
+
+          <p>
+            Enter a reason before activating or
+            deactivating an existing price.
+          </p>
+
+          <label>
+            Activation or deactivation reason
+
+            <textarea
+              v-model="activationReason"
+              rows="3"
+              maxlength="500"
+              :disabled="saving || loading"
+              placeholder="Enter the reason for changing the price status..."
+              style="width: 100%; margin-top: 8px;"
+            />
+          </label>
+
+          <small>
+            {{ activationReason.trim().length }}/500 characters.
+            Minimum 5 characters.
+          </small>
+
+          <p>
+            Payment environment: <strong>Stripe Test Mode</strong>
+          </p>
+        </div>
 
         <p>
           Previous prices are retained for financial
@@ -799,7 +956,7 @@ onMounted(loadTemplates)
                 </td>
 
                 <td>
-                  {{ money(price.sale_price_minor) }}
+                  {{ price.sale_price_minor == null ? 'No promotion' : money(price.sale_price_minor) }}
                 </td>
 
                 <td>
@@ -821,7 +978,24 @@ onMounted(loadTemplates)
                     "
                     @click="editPrice(price)"
                   >
-                    Edit Draft
+                    Edit Price
+                  </button>
+
+                  <button
+                    type="button"
+                    class="secondary-button"
+                    :disabled="
+                      price.livemode ||
+                      saving ||
+                      loading
+                    "
+                    @click="changePriceStatus(price)"
+                  >
+                    {{
+                      price.is_active
+                        ? 'Deactivate Price'
+                        : 'Activate Price'
+                    }}
                   </button>
                 </td>
 

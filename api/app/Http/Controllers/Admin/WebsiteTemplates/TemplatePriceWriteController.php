@@ -120,7 +120,7 @@ class TemplatePriceWriteController extends Controller
             'success' => true,
 
             'message' =>
-                'Draft template price created successfully.',
+                'Template price saved successfully.',
 
             'data' =>
                 $this->pricing->getPriceSnapshot($price),
@@ -189,7 +189,7 @@ class TemplatePriceWriteController extends Controller
             'success' => true,
 
             'message' =>
-                'Draft template price updated successfully.',
+                'Template price updated successfully.',
 
             'data' =>
                 $this->pricing->getPriceSnapshot($updated),

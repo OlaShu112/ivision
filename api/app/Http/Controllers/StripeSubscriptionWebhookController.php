@@ -17,9 +17,7 @@ class StripeSubscriptionWebhookController extends Controller
         SubscriptionSettlementService $settlement
     ): JsonResponse {
 
-        $secret = config(
-            'subscriptions.webhook_secret'
-        );
+        $secret = app(\App\Services\Payments\PlatformStripeCredentialService::class)->subscriptionWebhookSecret();
 
         if (!$secret) {
             return response()->json([

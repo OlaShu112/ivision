@@ -34,7 +34,7 @@ class StripeCancellationService
             'Stripe cancellation is disabled.'
         );
 
-        $secret = (string) config('stripe.secret');
+        $secret = (string) app(\App\Services\Payments\PlatformStripeCredentialService::class)->secretKey();
 
         abort_unless(
             str_starts_with($secret, 'sk_test_'),

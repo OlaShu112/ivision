@@ -1,4 +1,6 @@
 <script setup>
+import StripeGatewaySettings from '@/components/admin/finance/StripeGatewaySettings.vue'
+
 import { ref, computed, onMounted } from 'vue'
 
 import {
@@ -230,6 +232,11 @@ onMounted(loadSettings)
     </div>
 
     <template v-if="settings">
+
+      <StripeGatewaySettings
+        v-if="granted.includes('finance.gateway.manage')"
+      />
+
 
       <div class="finance-settings-notice">
 

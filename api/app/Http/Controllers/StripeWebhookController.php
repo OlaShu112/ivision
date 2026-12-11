@@ -29,7 +29,7 @@ class StripeWebhookController extends Controller
          * 1. Verify webhook configuration.
          */
 
-        $secret = config('stripe.webhook_secret');
+        $secret = app(\App\Services\Payments\PlatformStripeCredentialService::class)->webhookSecret();
 
         if (! $secret) {
 

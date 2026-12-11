@@ -80,6 +80,34 @@ const routes = [
           import('@/views/platform/PlatformHomeView.vue'),
       },
 
+      {
+        path: 'domains',
+        name: 'platform-domains',
+        component: () =>
+          import('@/modules/domains/views/DomainsHomeView.vue'),
+      },
+
+      {
+        path: 'domains/search',
+        name: 'platform-domain-search',
+        component: () =>
+          import('@/modules/domains/views/DomainSearchView.vue'),
+      },
+
+      {
+        path: 'domains/pricing',
+        name: 'platform-domain-pricing',
+        component: () =>
+          import('@/modules/domains/views/DomainPricingView.vue'),
+      },
+
+      {
+        path: 'domains/connect',
+        name: 'platform-domain-connect',
+        component: () =>
+          import('@/modules/domains/views/DomainConnectView.vue'),
+      },
+
     ],
   },
 
@@ -866,6 +894,72 @@ const routes = [
           import(
             '@/views/admin/website-templates/TemplateDashboardView.vue'
           ),
+      },
+
+      /*
+      |--------------------------------------------------------------------------
+      | Domain Management
+      |--------------------------------------------------------------------------
+      */
+
+      {
+        path: 'domains',
+
+        component: () =>
+          import(
+            '@/views/admin/domain-management/DomainManagementLayout.vue'
+          ),
+
+        redirect: '/admin/domains/overview',
+
+        children: [
+
+          {
+            path: 'overview',
+            name: 'admin-domains-overview',
+            component: () =>
+              import(
+                '@/views/admin/domain-management/DomainOverviewView.vue'
+              ),
+          },
+
+          {
+            path: 'extensions',
+            name: 'admin-domains-extensions',
+            component: () =>
+              import(
+                '@/views/admin/domain-management/DomainExtensionsView.vue'
+              ),
+          },
+
+          {
+            path: 'pricing',
+            name: 'admin-domains-pricing',
+            component: () =>
+              import(
+                '@/views/admin/domain-management/DomainPricingView.vue'
+              ),
+          },
+
+          {
+            path: 'availability',
+            name: 'admin-domains-availability',
+            component: () =>
+              import(
+                '@/views/admin/domain-management/DomainAvailabilityView.vue'
+              ),
+          },
+
+          {
+            path: 'registrars',
+            name: 'admin-domains-registrars',
+            component: () =>
+              import(
+                '@/views/admin/domain-management/DomainRegistrarView.vue'
+              ),
+          },
+
+        ],
       },
 
       /*

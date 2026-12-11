@@ -29,7 +29,7 @@ class SubscriptionCheckoutService
         );
 
         abort_unless(
-            !empty(config('subscriptions.webhook_secret')),
+            !empty(app(\App\Services\Payments\PlatformStripeCredentialService::class)->subscriptionWebhookSecret()),
             503,
             'Payment confirmation is not configured.'
         );
@@ -104,7 +104,7 @@ class SubscriptionCheckoutService
             'Subscription payment pricing is not configured.'
         );
 
-        $secret = (string) config('stripe.secret');
+        $secret = (string) app(\App\Services\Payments\PlatformStripeCredentialService::class)->secretKey();
 
         abort_unless(
             SubscriptionLifecycleService::paymentModeConfigured(),

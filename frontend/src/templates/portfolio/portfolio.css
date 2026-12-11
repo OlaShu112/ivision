@@ -1,0 +1,432 @@
+/*
+|--------------------------------------------------------------------------
+| IVISION Portfolio
+|--------------------------------------------------------------------------
+| Minimalist, image-led professional portfolio template.
+|--------------------------------------------------------------------------
+*/
+
+.ivision-template-portfolio {
+    --portfolio-width: 1440px;
+    --portfolio-border: rgba(128, 128, 128, .18);
+    --portfolio-heading: Georgia, 'Times New Roman', serif;
+
+    width: 100%;
+    min-width: 0;
+    background: var(--store-background);
+    color: var(--store-text);
+}
+
+.ivision-template-portfolio *,
+.ivision-template-portfolio *::before,
+.ivision-template-portfolio *::after {
+    box-sizing: border-box;
+}
+
+/* Minimalist header */
+
+.ivision-template-portfolio .tenant-header {
+    border-bottom: 1px solid var(--portfolio-border);
+}
+
+.ivision-template-portfolio .header-main {
+    max-width: var(--portfolio-width);
+    min-height: 100px;
+    margin-inline: auto;
+    padding-inline: clamp(24px, 6vw, 90px);
+}
+
+.ivision-template-portfolio .business-brand {
+    font-family: var(--portfolio-heading);
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.ivision-template-portfolio .store-navigation a {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: .5px;
+}
+
+.ivision-template-portfolio
+.store-navigation a.router-link-exact-active {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+}
+
+/* Homepage */
+
+.ivision-template-portfolio .store-home {
+    width: 100%;
+    max-width: var(--portfolio-width);
+    margin-inline: auto;
+    padding: 40px 5% 80px;
+}
+
+/* Portfolio introduction */
+
+.ivision-template-portfolio .template-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-radius: 0;
+    background: var(--store-background);
+    color: var(--store-text);
+    overflow: hidden;
+}
+
+.ivision-template-portfolio .hero-background {
+    position: relative;
+    inset: auto;
+    order: 2;
+    width: 100%;
+    height: clamp(300px, 48vw, 680px);
+    background-position: center;
+    background-size: cover;
+}
+
+.ivision-template-portfolio .hero-overlay {
+    display: none;
+}
+
+.ivision-template-portfolio .hero-container {
+    position: relative;
+    order: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 65px 24px 75px;
+}
+
+.ivision-template-portfolio .hero-content {
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
+    text-align: center;
+    color: var(--store-text);
+}
+
+.ivision-template-portfolio .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.ivision-template-portfolio .hero-content h1 {
+    font-family: var(--portfolio-heading);
+    font-size: clamp(42px, 7vw, 105px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -3px;
+    color: inherit;
+    overflow-wrap: anywhere;
+}
+
+.ivision-template-portfolio .hero-copy {
+    max-width: 650px;
+    margin-inline: auto;
+    font-size: 18px;
+    line-height: 1.9;
+    color: inherit;
+}
+
+.ivision-template-portfolio .hero-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.ivision-template-portfolio .hero-button {
+    padding: 16px 32px;
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.ivision-template-portfolio .hero-button.secondary {
+    color: var(--store-text);
+    border-color: currentColor;
+    background: transparent;
+}
+
+.ivision-template-portfolio .slider-arrow {
+    border-radius: 0;
+}
+
+/* Professional credentials and benefits */
+
+.ivision-template-portfolio .template-benefits {
+    margin-top: 35px;
+    border-top: 1px solid var(--portfolio-border);
+    border-bottom: 1px solid var(--portfolio-border);
+    background: var(--store-background);
+}
+
+.ivision-template-portfolio .benefits-container {
+    padding: 32px 0;
+}
+
+.ivision-template-portfolio .benefit-item {
+    padding: 16px;
+}
+
+.ivision-template-portfolio .benefit-icon {
+    border-radius: 0;
+}
+
+.ivision-template-portfolio .benefit-content h3 {
+    font-family: var(--portfolio-heading);
+    font-size: 18px;
+    font-weight: 400;
+}
+
+/* Portfolio section headings */
+
+.ivision-template-portfolio .homepage-section {
+    margin: 100px auto;
+    padding: 0;
+}
+
+.ivision-template-portfolio .section-heading {
+    align-items: flex-end;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--portfolio-border);
+}
+
+.ivision-template-portfolio .section-heading h2 {
+    margin: 0;
+    font-family: var(--portfolio-heading);
+    font-size: clamp(34px, 4.5vw, 65px);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+}
+
+.ivision-template-portfolio .section-heading a {
+    font-size: 13px;
+    font-weight: 500;
+    text-underline-offset: 6px;
+}
+
+/* Collection and expertise categories */
+
+.ivision-template-portfolio .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.ivision-template-portfolio .category-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 210px;
+    padding: 40px;
+    border: 1px solid var(--portfolio-border);
+    border-radius: 0;
+    background: var(--store-background);
+    color: var(--store-text);
+    text-align: left;
+    transition: background-color 200ms ease;
+}
+
+.ivision-template-portfolio .category-card h3 {
+    font-family: var(--portfolio-heading);
+    font-size: clamp(25px, 3vw, 40px);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.ivision-template-portfolio .category-card span {
+    font-size: 13px;
+    letter-spacing: .8px;
+}
+
+.ivision-template-portfolio .category-card span::after {
+    content: ' ↗';
+}
+
+.ivision-template-portfolio .category-card:hover {
+    background: var(--store-secondary);
+    color: var(--store-secondary-text);
+}
+
+/* Portfolio gallery */
+
+.ivision-template-portfolio .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 55px 32px;
+}
+
+.ivision-template-portfolio .product-card {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-align: left;
+}
+
+.ivision-template-portfolio .product-image {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 0;
+    background: #f2f2f0;
+}
+
+.ivision-template-portfolio .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms ease;
+}
+
+.ivision-template-portfolio .product-card:hover img {
+    transform: scale(1.035);
+}
+
+.ivision-template-portfolio .product-card h3 {
+    margin: 22px 0 10px;
+    font-family: var(--portfolio-heading);
+    font-size: clamp(20px, 2.4vw, 32px);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.ivision-template-portfolio .product-card p {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Professional profile */
+
+.ivision-template-portfolio .about-section {
+    margin-top: 100px;
+    padding: 85px 8%;
+    border: 1px solid var(--portfolio-border);
+    border-radius: 0;
+    background: var(--store-background);
+    color: var(--store-text);
+    text-align: center;
+}
+
+.ivision-template-portfolio .about-section h2 {
+    font-family: var(--portfolio-heading);
+    font-size: clamp(34px, 5vw, 70px);
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.ivision-template-portfolio .about-section p {
+    max-width: 800px;
+    margin: 25px auto 0;
+    font-size: 18px;
+    line-height: 1.95;
+}
+
+/* Minimal footer */
+
+.ivision-template-portfolio .tenant-footer {
+    border-top: 1px solid var(--portfolio-border);
+    padding-block: 60px;
+}
+
+.ivision-template-portfolio .tenant-footer h3,
+.ivision-template-portfolio .tenant-footer h4 {
+    font-family: var(--portfolio-heading);
+    font-weight: 400;
+}
+
+/* Accessibility */
+
+.ivision-template-portfolio a:focus-visible,
+.ivision-template-portfolio button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+    .ivision-template-portfolio .hero-content h1 {
+        font-size: clamp(40px, 7vw, 76px);
+    }
+
+    .ivision-template-portfolio .homepage-section {
+        margin-block: 70px;
+    }
+
+    .ivision-template-portfolio .product-grid {
+        gap: 36px 24px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+    .ivision-template-portfolio .header-main {
+        min-height: 72px;
+    }
+
+    .ivision-template-portfolio .store-home {
+        padding: 16px 16px 40px;
+    }
+
+    .ivision-template-portfolio .hero-container {
+        padding: 40px 16px 45px;
+    }
+
+    .ivision-template-portfolio .hero-content h1 {
+        font-size: clamp(34px, 10vw, 56px);
+        letter-spacing: -1.5px;
+    }
+
+    .ivision-template-portfolio .hero-copy {
+        font-size: 15px;
+    }
+
+    .ivision-template-portfolio .hero-background {
+        height: 300px;
+    }
+
+    .ivision-template-portfolio .homepage-section {
+        margin-block: 45px;
+    }
+
+    .ivision-template-portfolio .section-heading h2 {
+        font-size: clamp(28px, 7vw, 42px);
+    }
+
+    .ivision-template-portfolio .category-grid,
+    .ivision-template-portfolio .product-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .ivision-template-portfolio .category-card {
+        min-height: 150px;
+        padding: 25px;
+    }
+
+    .ivision-template-portfolio .about-section {
+        margin-top: 45px;
+        padding: 40px 24px;
+    }
+
+    .ivision-template-portfolio .about-section p {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ivision-template-portfolio .category-card,
+    .ivision-template-portfolio .product-image img {
+        transition: none;
+        transform: none;
+    }
+}

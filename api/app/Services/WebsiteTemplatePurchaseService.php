@@ -117,7 +117,7 @@ class WebsiteTemplatePurchaseService
 
     public function getPaymentMode(): bool
     {
-        $secret = config('stripe.secret');
+        $secret = app(\App\Services\Payments\PlatformStripeCredentialService::class)->secretKey();
 
         if (
             !is_string($secret)

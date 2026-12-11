@@ -102,7 +102,7 @@ class SubscriptionSettlementService
         string $invoiceId
     ): void {
 
-        $secret = (string) config('stripe.secret');
+        $secret = (string) app(\App\Services\Payments\PlatformStripeCredentialService::class)->secretKey();
 
         if (!SubscriptionLifecycleService::paymentModeConfigured()) {
             throw new RuntimeException(
@@ -652,7 +652,7 @@ class SubscriptionSettlementService
 
     private function stripeClient(): StripeClient
     {
-        $secret = (string) config('stripe.secret');
+        $secret = (string) app(\App\Services\Payments\PlatformStripeCredentialService::class)->secretKey();
 
         if (!SubscriptionLifecycleService::paymentModeConfigured()) {
             throw new RuntimeException(

@@ -226,3 +226,37 @@ Route::middleware([
         ]
     )
     ->name('admin.finance.environment.show');
+
+
+/*
+|--------------------------------------------------------------------------
+| IVISION Platform Stripe Gateway
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware([
+    'auth:sanctum',
+    'admin',
+    'throttle:10,1',
+    'finance.permission',
+    \App\Http\Middleware\EnsureStripeCredentialSecurity::class,
+])
+    ->prefix('admin/finance/settings/stripe')
+    ->name('admin.finance.gateway.')
+    ->group(function () {
+
+        Route::get('/', [
+            \App\Http\Controllers\Admin\PlatformStripeSettingsController::class,
+            'show',
+        ])->name('show');
+
+        Route::post('/verify', [
+            \App\Http\Controllers\Admin\PlatformStripeSettingsController::class,
+            'verify',
+        ])->name('verify');
+
+        Route::put('/', [
+            \App\Http\Controllers\Admin\PlatformStripeSettingsController::class,
+            'update',
+        ])->name('update');
+    });

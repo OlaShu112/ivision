@@ -1,5 +1,7 @@
 
 <script setup>
+import DomainNavigation from '@/modules/domains/components/DomainNavigation.vue'
+
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { Menu, X, ArrowUpRight } from 'lucide-vue-next'
@@ -163,7 +165,15 @@ function closeMobileNavigation() {
           Templates
         </RouterLink>
 
+
+        <!-- IVISION Domains -->
+
+        <DomainNavigation
+          @navigate="closeMobileNavigation"
+        />
+
         <!-- Existing Subscription Pricing -->
+
 
         <RouterLink
           to="/#pricing"
@@ -406,7 +416,7 @@ function closeMobileNavigation() {
 |--------------------------------------------------------------------------
 */
 
-@media (max-width: 1150px) {
+@media (max-width: 1250px) {
   .iv-header-inner {
     padding: 16px 22px;
     justify-content: space-between;

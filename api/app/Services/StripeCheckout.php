@@ -248,7 +248,7 @@ class StripeCheckout
             return $this->client;
         }
 
-        $secret = config('stripe.secret');
+        $secret = app(\App\Services\Payments\PlatformStripeCredentialService::class)->secretKey();
 
         if (! $secret) {
 

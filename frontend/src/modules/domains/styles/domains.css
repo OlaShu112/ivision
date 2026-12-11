@@ -1,0 +1,484 @@
+.ivision-domains {
+  --domain-primary: #142033;
+  --domain-accent: #315fc5;
+  --domain-text: #344054;
+  --domain-muted: #667085;
+  --domain-border: #e4e7ec;
+  color: var(--domain-primary);
+  background: #fff;
+}
+
+.ivision-domains *,
+.ivision-domains *::before,
+.ivision-domains *::after {
+  box-sizing: border-box;
+}
+
+.ivision-domains .domain-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.ivision-domains .domain-section {
+  padding: 80px 0;
+}
+
+.ivision-domains .domain-section-muted {
+  background: #f5f7fa;
+}
+
+.ivision-domains .domain-hero {
+  padding: 100px 0 85px;
+  text-align: center;
+  background: linear-gradient(
+    125deg, #101828, #142033 55%, #253b5c
+  );
+  color: #fff;
+}
+
+.ivision-domains .domain-eyebrow {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--domain-accent);
+}
+
+.ivision-domains .domain-hero .domain-eyebrow,
+.ivision-domains .domain-website-section .domain-eyebrow {
+  color: #a9c2f5;
+}
+
+.ivision-domains h1 {
+  margin: 0 auto 22px;
+  max-width: 950px;
+  font-size: clamp(34px, 5vw, 60px);
+  font-weight: 750;
+  letter-spacing: -2px;
+  line-height: 1.12;
+}
+
+.ivision-domains h2 {
+  margin: 0 0 16px;
+  font-size: clamp(27px, 3.4vw, 40px);
+  letter-spacing: -1.2px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.ivision-domains h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.ivision-domains p {
+  color: var(--domain-muted);
+  line-height: 1.75;
+  margin: 0;
+}
+
+.ivision-domains .domain-hero p,
+.ivision-domains .domain-website-section p {
+  color: #cbd5e1;
+  font-size: 17px;
+}
+
+.ivision-domains .domain-heading {
+  max-width: 850px;
+  text-align: center;
+  margin: 0 auto 42px;
+}
+
+.ivision-domains .domain-search-form {
+  max-width: 900px;
+  margin: 36px auto 0;
+}
+
+.ivision-domains .domain-search-input {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 10px 10px 22px;
+  border: 1px solid var(--domain-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--domain-muted);
+  box-shadow: 0 10px 30px #1018280d;
+}
+
+.ivision-domains input {
+  font: inherit;
+  color: var(--domain-primary);
+}
+
+.ivision-domains .domain-search-input input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  padding: 12px 0;
+  font-size: 18px;
+  background: transparent;
+}
+
+.ivision-domains .domain-search-input:focus-within {
+  outline: 3px solid #91b3f2;
+  outline-offset: 3px;
+}
+
+.ivision-domains .domain-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  padding: 13px 24px;
+  border: 1px solid var(--domain-primary);
+  border-radius: 7px;
+  background: var(--domain-primary);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.ivision-domains .domain-search-input .domain-button {
+  min-height: 52px;
+  padding-inline: 36px;
+}
+
+.ivision-domains .domain-button:hover {
+  background: #253b5c;
+  color: #fff;
+}
+
+.ivision-domains .domain-button:focus-visible {
+  outline: 3px solid #91b3f2;
+  outline-offset: 3px;
+}
+
+.ivision-domains .domain-button:disabled {
+  background: #f2f4f7;
+  color: #667085;
+  border-color: #e4e7ec;
+  cursor: not-allowed;
+}
+
+.ivision-domains .domain-button-outline {
+  background: #fff;
+  color: var(--domain-primary);
+}
+
+.ivision-domains .domain-button-white {
+  background: #fff;
+  color: var(--domain-primary);
+  border-color: #fff;
+}
+
+.ivision-domains .domain-button-light-outline {
+  background: transparent;
+  color: #fff;
+  border-color: #94a3b8;
+}
+
+.ivision-domains .domain-hero-extensions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-top: 35px;
+}
+
+.ivision-domains .domain-hero-extensions span {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.ivision-domains .domain-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.ivision-domains .domain-grid-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ivision-domains .domain-grid-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ivision-domains .domain-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid var(--domain-border);
+  border-radius: 12px;
+}
+
+.ivision-domains .domain-card h3 {
+  margin: 0;
+}
+
+.ivision-domains .domain-card .domain-button {
+  width: 100%;
+  margin-top: auto;
+}
+
+.ivision-domains .domain-extension {
+  font-size: 42px;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+}
+
+.ivision-domains .domain-price-pending {
+  color: var(--domain-muted);
+  font-size: 13px;
+  padding-top: 12px;
+}
+
+.ivision-domains .domain-benefit {
+  padding: 22px;
+  text-align: center;
+}
+
+.ivision-domains .domain-benefit svg {
+  margin-bottom: 22px;
+  color: var(--domain-accent);
+}
+
+.ivision-domains .domain-pricing {
+  border: 1px solid var(--domain-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ivision-domains .domain-pricing-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+}
+
+.ivision-domains .domain-pricing-toolbar input {
+  width: min(100%, 420px);
+  padding: 13px 16px;
+  border: 1px solid var(--domain-border);
+  border-radius: 7px;
+}
+
+.ivision-domains .domain-pricing-toolbar span {
+  font-size: 14px;
+  color: var(--domain-muted);
+}
+
+.ivision-domains .domain-table-scroll {
+  overflow-x: auto;
+}
+
+.ivision-domains .domain-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+}
+
+.ivision-domains .domain-table th,
+.ivision-domains .domain-table td {
+  padding: 20px 24px;
+  text-align: left;
+  border-top: 1px solid var(--domain-border);
+  font-size: 14px;
+}
+
+.ivision-domains .domain-table th {
+  background: #f5f7fa;
+  color: var(--domain-text);
+}
+
+.ivision-domains .domain-table td strong {
+  font-size: 20px;
+}
+
+.ivision-domains .domain-table tbody tr:hover {
+  background: #fafbfc;
+}
+
+.ivision-domains .domain-show-more {
+  width: 100%;
+  padding: 20px;
+  background: #fff;
+  border: 0;
+  border-top: 1px solid var(--domain-border);
+  color: var(--domain-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ivision-domains .domain-disclaimer {
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.ivision-domains .domain-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 30px;
+  border: 1px solid var(--domain-border);
+  border-radius: 12px;
+}
+
+.ivision-domains .domain-feature svg {
+  flex-shrink: 0;
+  color: var(--domain-accent);
+}
+
+.ivision-domains .domain-website-section {
+  background: var(--domain-primary);
+  color: #fff;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.ivision-domains .domain-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.ivision-domains .domain-faq-container {
+  max-width: 950px;
+}
+
+.ivision-domains .domain-faq {
+  border-bottom: 1px solid var(--domain-border);
+}
+
+.ivision-domains .domain-faq summary {
+  padding: 24px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.ivision-domains .domain-faq p {
+  padding: 0 0 24px;
+}
+
+.ivision-domains .domain-notice {
+  background: #f5f7fa;
+  border: 1px solid var(--domain-border);
+  border-radius: 8px;
+  padding: 20px;
+  line-height: 1.7;
+  color: var(--domain-text);
+  margin: 24px 0;
+}
+
+.ivision-domains .domain-error {
+  color: #b42318;
+  margin-top: 12px;
+}
+
+.ivision-domains .domain-hero .domain-error {
+  color: #fecaca;
+}
+
+.ivision-domains .domain-results {
+  border: 1px solid var(--domain-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ivision-domains .domain-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  border-bottom: 1px solid var(--domain-border);
+}
+
+.ivision-domains .domain-result:last-child {
+  border-bottom: 0;
+}
+
+.ivision-domains .domain-result h3 {
+  overflow-wrap: anywhere;
+}
+
+.ivision-domains .domain-heading > .domain-button,
+.ivision-domains .domain-hero > div > .domain-button {
+  margin-top: 26px;
+}
+
+@media (max-width: 950px) {
+  .ivision-domains .domain-grid-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ivision-domains .domain-container {
+    padding-inline: 20px;
+  }
+
+  .ivision-domains .domain-section {
+    padding-block: 48px;
+  }
+
+  .ivision-domains .domain-hero {
+    padding-block: 60px;
+  }
+
+  .ivision-domains .domain-grid-three,
+  .ivision-domains .domain-grid-two {
+    grid-template-columns: 1fr;
+  }
+
+  .ivision-domains .domain-search-input {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .ivision-domains .domain-search-input input {
+    font-size: 14px;
+  }
+
+  .ivision-domains .domain-search-input .domain-button {
+    padding-inline: 14px;
+  }
+
+  .ivision-domains .domain-search-input > svg {
+    display: none;
+  }
+
+  .ivision-domains .domain-hero-extensions {
+    gap: 18px;
+  }
+
+  .ivision-domains .domain-hero-extensions span {
+    font-size: 20px;
+  }
+
+  .ivision-domains .domain-pricing-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ivision-domains .domain-result {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

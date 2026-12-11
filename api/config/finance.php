@@ -24,6 +24,7 @@ return [
     */
 
     'permissions' => [
+        'finance.gateway.manage',
 
         'finance.view',
 
@@ -95,6 +96,16 @@ return [
     */
 
     'route_permissions' => [
+
+        'admin.finance.gateway.show' =>
+            'finance.gateway.manage',
+
+        'admin.finance.gateway.verify' =>
+            'finance.gateway.manage',
+
+        'admin.finance.gateway.update' =>
+            'finance.gateway.manage',
+
 
         'admin.finance.environment.show'
             => 'finance.view',

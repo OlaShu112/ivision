@@ -1096,6 +1096,17 @@ class WebsiteTemplatePricingService
                 $previousValues =
                     $this->getPriceSnapshot($price);
 
+                if (
+                    $price->hasStripeProduct()
+                    || $price->hasStripePrice()
+                    || $price->hasStripeSalePrice()
+                ) {
+                    throw ValidationException::withMessages([
+                        'price' =>
+                            'Create a replacement for a synchronised Stripe price.',
+                    ]);
+                }
+
                 $price->fill(
                     $validated
                 );
@@ -1202,6 +1213,12 @@ class WebsiteTemplatePricingService
                         'starts_at' =>
                             'New pricing cannot be activated retrospectively.',
                     ]);
+                }
+
+                if ($price->price_minor > 0) {
+                    app(
+                        \App\Services\Payments\StripeTemplatePricingService::class
+                    )->synchronise($price);
                 }
 
                 $this->ensurePriceCanBeActivated(

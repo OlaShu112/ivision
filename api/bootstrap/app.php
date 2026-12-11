@@ -111,6 +111,28 @@ return Application::configure(
     ->withExceptions(
         function (Exceptions $exceptions): void {
 
+            $exceptions->dontFlash([
+            'first_name',
+            'last_name',
+            'organisation',
+            'email',
+            'telephone',
+            'address_line_one',
+            'address_line_two',
+            'city',
+            'region',
+            'postal_code',
+                'publishable_key',
+                'secret_key',
+                'webhook_secret',
+            'subscription_webhook_secret',
+            'api_username',
+            'api_key',
+            'account_username',
+            'client_ip',
+        ]);
+
+
             $exceptions->shouldRenderJsonWhen(
 
                 fn (Request $request) =>

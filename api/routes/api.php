@@ -812,3 +812,5 @@ Route::middleware([
     '/my-store/subscription/checkout',
     [\App\Http\Controllers\Seller\SubscriptionCheckoutController::class, 'store']
 )->name('seller.subscription.checkout');
+
+require __DIR__ . '/domains.php';

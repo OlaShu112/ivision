@@ -205,7 +205,7 @@ class SubscriptionLifecycleService
                 && self::paymentModeConfigured()
                 && config('subscriptions.settlement_ready', false)
                 && str_starts_with(
-                    (string) config('subscriptions.webhook_secret'),
+                    (string) app(\App\Services\Payments\PlatformStripeCredentialService::class)->subscriptionWebhookSecret(),
                     'whsec_'
                 )
                 && self::paymentModeConfigured()
@@ -326,7 +326,7 @@ class SubscriptionLifecycleService
             && config('finance.default_livemode') === false
             && config('finance.live_operations_enabled') === false
             && str_starts_with(
-                (string) config('stripe.secret'),
+                (string) app(\App\Services\Payments\PlatformStripeCredentialService::class)->secretKey(),
                 'sk_test_'
             );
     }
@@ -338,7 +338,7 @@ class SubscriptionLifecycleService
                 config('subscriptions.live_payments_enabled') === true
                 && config('subscriptions.test_payments_enabled') === false
                 && str_starts_with(
-                    (string) config('stripe.secret'),
+                    (string) app(\App\Services\Payments\PlatformStripeCredentialService::class)->secretKey(),
                     'sk_live_'
                 )
             );

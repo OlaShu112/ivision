@@ -16,7 +16,7 @@ class FinanceSettingsController extends Controller
 
         $user = $request->user();
 
-        $secret = (string) config('stripe.secret', '');
+        $secret = (string) (app(\App\Services\Payments\PlatformStripeCredentialService::class)->secretKey() ?? '');
 
         $stripeMode = match (true) {
             str_starts_with($secret, 'sk_live_'),
@@ -56,7 +56,7 @@ class FinanceSettingsController extends Controller
                     'mode' => $stripeMode,
 
                     'webhook_configured' =>
-                        !empty(config('stripe.webhook_secret')),
+                        !empty(app(\App\Services\Payments\PlatformStripeCredentialService::class)->webhookSecret()),
 
                     'connect_enabled' =>
                         (bool) config(

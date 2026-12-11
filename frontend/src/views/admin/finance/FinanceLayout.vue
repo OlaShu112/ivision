@@ -8,6 +8,10 @@ import { useFinanceStore } from '@/stores/finance'
 
 import '@/assets/platform-finance.css'
 
+import {
+  selectedFinanceEnvironment
+} from '@/stores/financeEnvironment'
+
 const finance = useFinanceStore()
 
 const navigation = [
@@ -110,7 +114,14 @@ environmentMounted(verifyFinanceEnvironment)
 </script>
 
 <template>
-  <section class="finance-module">
+  <section
+    class="finance-module"
+    :data-finance-mode="
+      verifiedEnvironment
+        ? (verifiedEnvironment.livemode ? 'live' : 'test')
+        : 'unverified'
+    "
+  >
 
     <header class="finance-module-header">
 
@@ -143,8 +154,8 @@ environmentMounted(verifyFinanceEnvironment)
             : verifiedEnvironment === null
               ? 'Mode unverified'
               : verifiedEnvironment.livemode
-                ? 'Live mode'
-                : 'Test mode'
+                ? 'Live Mode'
+                : 'Test Mode'
         }}
       </span>
 
@@ -174,7 +185,18 @@ environmentMounted(verifyFinanceEnvironment)
 
     </nav>
 
-    <div class="finance-mode-notice">
+    <div
+      class="finance-mode-notice"
+
+      v-if="
+        selectedFinanceEnvironment !== 'live' &&
+        (
+          environmentLoading ||
+          environmentError ||
+          verifiedEnvironment?.livemode === false
+        )
+      "
+    >
 
       <template v-if="environmentLoading">
         Verifying financial environment...
@@ -214,3 +236,54 @@ environmentMounted(verifyFinanceEnvironment)
 
   </section>
 </template>
+
+
+<style scoped>
+/* IVISION FINANCE MODE COLOURS */
+
+.finance-module[data-finance-mode="live"] {
+  --finance-mode-background: #ECFDF5;
+  --finance-mode-colour: #047857;
+  --finance-mode-border: #A7F3D0;
+}
+
+.finance-module[data-finance-mode="test"] {
+  --finance-mode-background: #FFFBEB;
+  --finance-mode-colour: #B45309;
+  --finance-mode-border: #FDE68A;
+}
+
+.finance-module[data-finance-mode="unverified"] {
+  --finance-mode-background: #F1F5F9;
+  --finance-mode-colour: #64748B;
+  --finance-mode-border: #CBD5E1;
+}
+
+
+.finance-module[data-finance-mode="test"]
+.finance-mode-badge {
+  background: #FFFBEB !important;
+  color: #B45309 !important;
+  border: 1px solid #FDE68A !important;
+}
+
+.finance-module[data-finance-mode="live"]
+.finance-mode-badge {
+  background: #ECFDF5 !important;
+  color: #047857 !important;
+  border: 1px solid #A7F3D0 !important;
+}
+
+.finance-module[data-finance-mode="unverified"]
+.finance-mode-badge {
+  background: #F1F5F9 !important;
+  color: #64748B !important;
+  border: 1px solid #CBD5E1 !important;
+}
+
+.finance-mode-badge {
+  font-weight: 600;
+}
+
+
+</style>

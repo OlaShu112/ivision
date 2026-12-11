@@ -42,6 +42,19 @@ const year = new Date().getFullYear()
         </div>
 
         <div>
+          <h3>Domains</h3>
+          <RouterLink to="/domains">
+            Domain Name Search
+          </RouterLink>
+          <RouterLink to="/domains/pricing">
+            Domain Prices
+          </RouterLink>
+          <RouterLink to="/domains/connect">
+            Connect Your Domain
+          </RouterLink>
+        </div>
+
+        <div>
           <h3>Company</h3>
           <RouterLink to="/#about">
             About IVISION
@@ -82,7 +95,7 @@ const year = new Date().getFullYear()
 
 .iv-footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 1.7fr repeat(4, 1fr);
   gap: 45px;
 }
 

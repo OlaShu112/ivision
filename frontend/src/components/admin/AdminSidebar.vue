@@ -147,6 +147,13 @@ const sections = [
         icon: Palette,
         to: '/admin/website-templates',
       },
+
+      {
+        label: 'Domains',
+        icon: Globe,
+        to: '/admin/domains/overview',
+        paths: ['/admin/domains'],
+      },
       {
         label: 'Finance',
         icon: Wallet,
